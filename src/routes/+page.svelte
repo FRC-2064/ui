@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop, SegmentedToggle, Toast, toasts } from '$lib/index';
+  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop, SegmentedToggle, Toast, toasts, SiteHeader, BottomNav } from '$lib/index';
+  import { LayoutDashboard, Wallet, Users } from 'lucide-svelte';
 
   let dark = $state(false);
   let modalOpen = $state(false);
@@ -8,10 +9,22 @@
   let choice = $state('a');
   let view = $state('one');
 
+  const demoItems = [
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/money', label: 'Money', icon: Wallet, badge: 3 },
+    { href: '/team', label: 'Team', icon: Users }
+  ];
+
   $effect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   });
 </script>
+
+<SiteHeader items={demoItems} pathname="/money">
+  {#snippet brand()}<span class="t-display text-xl">2064</span>{/snippet}
+  {#snippet actions()}<button class="icon-btn">A</button>{/snippet}
+</SiteHeader>
+<BottomNav items={demoItems} pathname="/money" />
 
 <div class="mx-auto max-w-4xl space-y-8 p-6">
   <header class="flex items-center justify-between">

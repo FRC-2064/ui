@@ -13,3 +13,6 @@ export { default as SegmentedToggle, type SegmentedOption } from './components/S
 export { trackPill } from './actions/pill';
 export { default as Toast } from './components/Toast.svelte';
 export { toasts, type Toast as ToastMessage, type ToastType } from './toasts.svelte';
+export { default as SiteHeader } from './components/SiteHeader.svelte';
+export { default as BottomNav } from './components/BottomNav.svelte';
+export { isActive, type NavItem } from './nav';
