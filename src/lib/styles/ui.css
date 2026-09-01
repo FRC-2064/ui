@@ -1,0 +1,7 @@
+@source "../components";
+
+@layer components {
+  .ui-source-probe {
+    color: rebeccapurple;
+  }
+}
