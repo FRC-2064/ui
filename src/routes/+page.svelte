@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop, SegmentedToggle } from '$lib/index';
+  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop, SegmentedToggle, Toast, toasts } from '$lib/index';
 
   let dark = $state(false);
   let modalOpen = $state(false);
@@ -111,5 +111,16 @@
     {/snippet}
   </M3Drawer>
 
+  <section class="space-y-2">
+    <p class="t-eyebrow">Toasts</p>
+    <div class="flex gap-2">
+      <button class="btn btn-filled" onclick={() => toasts.show('Saved')}>Success</button>
+      <button class="btn btn-tonal" onclick={() => toasts.show('Heads up', 'info')}>Info</button>
+      <button class="btn btn-danger" onclick={() => toasts.show('That failed', 'error')}>Error</button>
+    </div>
+  </section>
+
   <ScrollToTop />
 </div>
+
+<Toast />

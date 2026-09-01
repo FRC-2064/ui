@@ -11,3 +11,5 @@ export { default as ScrollToTop } from './components/ScrollToTop.svelte';
 export { initialsOf } from './initials';
 export { default as SegmentedToggle, type SegmentedOption } from './components/SegmentedToggle.svelte';
 export { trackPill } from './actions/pill';
+export { default as Toast } from './components/Toast.svelte';
+export { toasts, type Toast as ToastMessage, type ToastType } from './toasts.svelte';
