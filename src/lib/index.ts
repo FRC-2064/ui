@@ -2,3 +2,10 @@
 export * from './motion';
 export { createTheme, type ThemePreference, type ThemeOptions, type ThemeStore } from './theme.svelte';
 export { prepaint } from './prepaint';
+export { default as M3Modal } from './components/M3Modal.svelte';
+export { default as M3Drawer } from './components/M3Drawer.svelte';
+export { default as M3Input } from './components/M3Input.svelte';
+export { default as M3Select } from './components/M3Select.svelte';
+export { default as PageHeader } from './components/PageHeader.svelte';
+export { default as ScrollToTop } from './components/ScrollToTop.svelte';
+export { initialsOf } from './initials';

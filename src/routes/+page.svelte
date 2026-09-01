@@ -1,5 +1,11 @@
 <script lang="ts">
+  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop } from '$lib/index';
+
   let dark = $state(false);
+  let modalOpen = $state(false);
+  let drawerOpen = $state(false);
+  let text = $state('');
+  let choice = $state('a');
 
   $effect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -62,4 +68,34 @@
     </div>
     <div class="panel p-4"><p class="panel-title">Panel</p></div>
   </section>
+
+  <section class="space-y-2">
+    <p class="t-eyebrow">Primitives</p>
+    <PageHeader title="Page header" stat="with a stat line" />
+    <div class="grid gap-4 sm:grid-cols-2">
+      <M3Input label="Input" bind:value={text} helper="helper text" />
+      <M3Select label="Select" bind:value={choice}
+        options={[{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }]} />
+    </div>
+    <div class="flex gap-2">
+      <button class="btn btn-filled" onclick={() => (modalOpen = true)}>Modal</button>
+      <button class="btn btn-tonal" onclick={() => (drawerOpen = true)}>Drawer</button>
+    </div>
+  </section>
+
+  <div style="height: 120vh"></div>
+
+  <M3Modal bind:open={modalOpen} title="Modal" description="scales in, fades out"
+    onclose={() => (modalOpen = false)}>
+    <p class="type-body">Body.</p>
+  </M3Modal>
+
+  <M3Drawer bind:open={drawerOpen} title="Drawer" onclose={() => (drawerOpen = false)}>
+    <p class="type-body">Body.</p>
+    {#snippet footer()}
+      <button class="btn btn-text" onclick={() => (drawerOpen = false)}>Close</button>
+    {/snippet}
+  </M3Drawer>
+
+  <ScrollToTop />
 </div>
