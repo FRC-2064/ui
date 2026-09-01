@@ -1,0 +1,45 @@
+{
+  "name": "@frc2064/ui",
+  "version": "0.1.0",
+  "description": "Material 3 Expressive design system for FRC Team 2064's web apps",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/FRC-2064/ui.git" },
+  "type": "module",
+  "files": ["src/lib", "assets", "README.md"],
+  "exports": {
+    ".": { "svelte": "./src/lib/index.ts", "types": "./src/lib/index.ts", "default": "./src/lib/index.ts" },
+    "./ui.css": "./src/lib/styles/ui.css",
+    "./fonts.css": "./src/lib/styles/fonts.css",
+    "./motion": { "types": "./src/lib/motion.ts", "default": "./src/lib/motion.ts" },
+    "./theme": { "svelte": "./src/lib/theme.svelte.ts", "types": "./src/lib/theme.svelte.ts", "default": "./src/lib/theme.svelte.ts" },
+    "./nav": { "types": "./src/lib/nav.ts", "default": "./src/lib/nav.ts" },
+    "./components/*": { "svelte": "./src/lib/components/*", "default": "./src/lib/components/*" },
+    "./assets/*": "./assets/*"
+  },
+  "peerDependencies": {
+    "svelte": "^5.20.0",
+    "tailwindcss": "^4.0.0",
+    "lucide-svelte": "^0.475.0"
+  },
+  "scripts": {
+    "dev": "vite dev --port 5174",
+    "build": "vite build",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.8",
+    "@sveltejs/kit": "^2.17.3",
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^26.4.0",
+    "jsdom": "^26.0.0",
+    "lucide-svelte": "^0.475.0",
+    "svelte": "^5.20.2",
+    "svelte-check": "^4.1.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1",
+    "vitest": "^3.2.7"
+  }
+}
