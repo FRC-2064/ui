@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Opens the font connections before the CSS that needs them has even
+         been parsed. The stylesheet request itself comes from fonts.css. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>@frc2064/ui</title>
     %sveltekit.head%
   </head>

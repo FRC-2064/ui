@@ -1,0 +1,7 @@
+/* The demo app is itself a consumer, so it wires Tailwind exactly the way the
+   README tells everyone else to. `fonts.css` has to come first: it is a remote
+   `@import url()`, and CSS only honours those before any rule-producing import.
+   Put it after `ui.css` and the bundler silently drops it. */
+@import "./fonts.css";
+@import "tailwindcss";
+@import "./ui.css";
