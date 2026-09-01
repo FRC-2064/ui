@@ -3,17 +3,42 @@
   "version": "0.1.0",
   "description": "Material 3 Expressive design system for FRC Team 2064's web apps",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/FRC-2064/ui.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FRC-2064/ui.git"
+  },
   "type": "module",
-  "files": ["src/lib", "assets", "README.md"],
+  "files": [
+    "src/lib",
+    "!src/lib/**/*.test.ts",
+    "assets",
+    "README.md"
+  ],
   "exports": {
-    ".": { "svelte": "./src/lib/index.ts", "types": "./src/lib/index.ts", "default": "./src/lib/index.ts" },
+    ".": {
+      "svelte": "./src/lib/index.ts",
+      "types": "./src/lib/index.ts",
+      "default": "./src/lib/index.ts"
+    },
     "./ui.css": "./src/lib/styles/ui.css",
     "./fonts.css": "./src/lib/styles/fonts.css",
-    "./motion": { "types": "./src/lib/motion.ts", "default": "./src/lib/motion.ts" },
-    "./theme": { "svelte": "./src/lib/theme.svelte.ts", "types": "./src/lib/theme.svelte.ts", "default": "./src/lib/theme.svelte.ts" },
-    "./nav": { "types": "./src/lib/nav.ts", "default": "./src/lib/nav.ts" },
-    "./components/*": { "svelte": "./src/lib/components/*", "default": "./src/lib/components/*" },
+    "./motion": {
+      "types": "./src/lib/motion.ts",
+      "default": "./src/lib/motion.ts"
+    },
+    "./theme": {
+      "svelte": "./src/lib/theme.svelte.ts",
+      "types": "./src/lib/theme.svelte.ts",
+      "default": "./src/lib/theme.svelte.ts"
+    },
+    "./nav": {
+      "types": "./src/lib/nav.ts",
+      "default": "./src/lib/nav.ts"
+    },
+    "./components/*": {
+      "svelte": "./src/lib/components/*",
+      "default": "./src/lib/components/*"
+    },
     "./assets/*": "./assets/*"
   },
   "peerDependencies": {
