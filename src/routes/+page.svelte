@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop, SegmentedToggle, Toast, toasts, SiteHeader, BottomNav } from '$lib/index';
+  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop, SegmentedToggle, Toast, toasts, SiteHeader, BottomNav, ThemeToggle, ThemePicker } from '$lib/index';
+  import { createTheme } from '$lib/theme.svelte';
   import { LayoutDashboard, Wallet, Users } from 'lucide-svelte';
 
-  let dark = $state(false);
+  const theme = createTheme({ key: 'ui_demo_theme' });
   let modalOpen = $state(false);
   let drawerOpen = $state(false);
   let text = $state('');
@@ -14,25 +15,24 @@
     { href: '/money', label: 'Money', icon: Wallet, badge: 3 },
     { href: '/team', label: 'Team', icon: Users }
   ];
-
-  $effect(() => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  });
 </script>
 
 <SiteHeader items={demoItems} pathname="/money">
   {#snippet brand()}<span class="t-display text-xl">2064</span>{/snippet}
-  {#snippet actions()}<button class="icon-btn">A</button>{/snippet}
+  {#snippet actions()}<ThemeToggle {theme} />{/snippet}
 </SiteHeader>
 <BottomNav items={demoItems} pathname="/money" />
 
 <div class="mx-auto max-w-4xl space-y-8 p-6">
   <header class="flex items-center justify-between">
     <h1 class="t-display text-3xl">@frc2064/ui</h1>
-    <button type="button" class="btn btn-outlined" onclick={() => (dark = !dark)}>
-      {dark ? 'Light' : 'Dark'}
-    </button>
+    <ThemeToggle {theme} />
   </header>
+
+  <section class="space-y-2">
+    <p class="t-eyebrow">Theme</p>
+    <ThemePicker {theme} />
+  </section>
 
   <section class="space-y-2">
     <p class="t-eyebrow">Type</p>

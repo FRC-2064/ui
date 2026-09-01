@@ -16,3 +16,5 @@ export { toasts, type Toast as ToastMessage, type ToastType } from './toasts.sve
 export { default as SiteHeader } from './components/SiteHeader.svelte';
 export { default as BottomNav } from './components/BottomNav.svelte';
 export { isActive, type NavItem } from './nav';
+export { default as ThemeToggle } from './components/ThemeToggle.svelte';
+export { default as ThemePicker } from './components/ThemePicker.svelte';
