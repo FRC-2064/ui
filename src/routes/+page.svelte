@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop } from '$lib/index';
+  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop, SegmentedToggle } from '$lib/index';
 
   let dark = $state(false);
   let modalOpen = $state(false);
   let drawerOpen = $state(false);
   let text = $state('');
   let choice = $state('a');
+  let view = $state('one');
 
   $effect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -67,6 +68,19 @@
       <p class="stat-note">note</p>
     </div>
     <div class="panel p-4"><p class="panel-title">Panel</p></div>
+  </section>
+
+  <section class="space-y-2">
+    <p class="t-eyebrow">Segmented</p>
+    <SegmentedToggle
+      options={[
+        { value: 'one', label: 'One' },
+        { value: 'two', label: 'Two' },
+        { value: 'three', label: 'Three, a longer one' }
+      ]}
+      bind:value={view}
+      ariaLabel="Demo view"
+    />
   </section>
 
   <section class="space-y-2">

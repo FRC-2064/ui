@@ -1,7 +1,7 @@
 /**
  * Setup for the `dom` vitest project (see vitest.config.ts).
  *
- * Two gaps between real browsers and this environment, both patched here
+ * Three gaps between real browsers and this environment, all patched here
  * rather than in the code under test:
  *
  * 1. jsdom implements no `window.matchMedia` at all. `ThemeStore#resolved`
@@ -20,6 +20,17 @@
  *    `--localstorage-file` it resolves to `undefined`, not a Storage.
  *    Replaced here with a minimal in-memory Storage so `localStorage.clear()`
  *    etc. work the way they do in a real browser tab.
+ *
+ * 3. jsdom implements no `ResizeObserver` at all -- not even a stub, unlike
+ *    matchMedia which at least exists as `undefined`. `trackPill`
+ *    (src/lib/actions/pill.ts) constructs one unconditionally, so without
+ *    this the `dom` project throws `ReferenceError: ResizeObserver is not
+ *    defined` the moment any test imports it. The stub's `observe` is a
+ *    no-op: `trackPill` already runs its own initial measurement pass
+ *    synchronously before calling `observe`, so tests don't need the
+ *    callback to fire on resize -- only `disconnect` needs to be a real,
+ *    inspectable call, and a test that needs to see it can `vi.stubGlobal`
+ *    its own fake over this one.
  */
 if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
   window.matchMedia = (query: string) => ({
@@ -71,4 +82,20 @@ for (const target of [globalThis, window] as const) {
     writable: true,
     enumerable: true
   });
+}
+
+if (typeof window !== 'undefined' && typeof window.ResizeObserver !== 'function') {
+  class ResizeObserverStub {
+    observe(): void {}
+    unobserve(): void {}
+    disconnect(): void {}
+  }
+  for (const target of [globalThis, window] as const) {
+    Object.defineProperty(target, 'ResizeObserver', {
+      value: ResizeObserverStub,
+      configurable: true,
+      writable: true,
+      enumerable: true
+    });
+  }
 }

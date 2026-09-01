@@ -9,3 +9,5 @@ export { default as M3Select } from './components/M3Select.svelte';
 export { default as PageHeader } from './components/PageHeader.svelte';
 export { default as ScrollToTop } from './components/ScrollToTop.svelte';
 export { initialsOf } from './initials';
+export { default as SegmentedToggle, type SegmentedOption } from './components/SegmentedToggle.svelte';
+export { trackPill } from './actions/pill';
