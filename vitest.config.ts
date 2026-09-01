@@ -11,7 +11,12 @@ export default defineConfig({
       {
         plugins: [svelte()],
         // Anything needing a document, or runes compiled -- `*.dom.test.ts`.
-        test: { name: 'dom', include: ['src/lib/**/*.dom.test.ts'], environment: 'jsdom' }
+        test: {
+          name: 'dom',
+          include: ['src/lib/**/*.dom.test.ts'],
+          environment: 'jsdom',
+          setupFiles: ['./vitest.setup.dom.ts']
+        }
       }
     ]
   }
