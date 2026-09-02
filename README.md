@@ -10,7 +10,7 @@ so it runs in both.
 ## Installation
 
 ```bash
-npm install github:FRC-2064/ui#v0.1.0
+npm install github:FRC-2064/ui#v0.1.1
 ```
 
 Add exactly two lines to the app's own stylesheet:
@@ -147,3 +147,20 @@ messages) is the app's business, not the library's. `pathname` is
 `page.url.pathname` in SvelteKit or `Astro.url.pathname` in Astro; both
 components normalise trailing slashes on both sides before comparing, so the
 same nav lights up correctly under either router.
+
+## Building
+
+The package publishes `dist/`, built by `svelte-package` (`npm run build`).
+It is not committed -- `prepack` and `prepare` both run the build, so both a
+tarball and a `github:` install produce it.
+
+This is not optional polish. In dev, `vite-plugin-svelte` prebundles every
+Svelte dependency and feeds any `.svelte.ts` it finds straight to
+`svelte.compileModule`, whose parser is JavaScript-only. A library that ships
+`theme.svelte.ts` as TypeScript source therefore breaks its consumer's dev
+server on startup -- `Unexpected token` on the first `export type` -- while
+`vite build`, which does not prebundle, succeeds and hides it. Shipping the
+compiled `theme.svelte.js` is what makes the two agree.
+
+Work is still done in `src/lib`; `dist/` is output. `npm run dev` serves the
+demo app from source, and `npm run build:demo` builds that site.
