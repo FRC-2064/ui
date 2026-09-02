@@ -1,139 +1,51 @@
 <script lang="ts">
-  import { M3Modal, M3Drawer, M3Input, M3Select, PageHeader, ScrollToTop, SegmentedToggle, Toast, toasts, SiteHeader, BottomNav, ThemeToggle, ThemePicker } from '$lib/index';
-  import { createTheme } from '$lib/theme.svelte';
-  import { LayoutDashboard, Wallet, Users } from 'lucide-svelte';
+  import type { Component } from 'svelte';
+  import { createTheme } from '$lib/index';
+  import index from '../../examples/index.json';
 
+  // The demo IS the examples -- every folder under examples/ is rendered
+  // here, so an example that stops compiling stops the dev server, and the
+  // preview images in examples/README.md are screenshots of this page.
+  const modules = import.meta.glob('../../examples/*/Example.svelte', {
+    eager: true
+  }) as Record<string, { default: Component<Record<string, unknown>> }>;
+
+  const byName: Record<string, Component<Record<string, unknown>>> = Object.fromEntries(
+    Object.entries(modules).map(([path, mod]) => [path.split('/').at(-2)!, mod.default])
+  );
+
+  // One store for the whole page. The theme and shell examples default to
+  // making their own, which is right when you copy them into an app, but two
+  // independent stores here would leave their two toggles disagreeing.
   const theme = createTheme({ key: 'ui_demo_theme' });
-  let modalOpen = $state(false);
-  let drawerOpen = $state(false);
-  let text = $state('');
-  let choice = $state('a');
-  let view = $state('one');
 
-  const demoItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/money', label: 'Money', icon: Wallet, badge: 3 },
-    { href: '/team', label: 'Team', icon: Users }
-  ];
+  const propsFor = (needsTheme?: boolean) => (needsTheme ? { theme } : {});
+
+  const pageLevel = index.examples.filter((e) => e.pageLevel);
+  const inline = index.examples.filter((e) => !e.pageLevel);
 </script>
 
-<SiteHeader items={demoItems} pathname="/money">
-  {#snippet brand()}<span class="t-display text-xl">2064</span>{/snippet}
-  {#snippet actions()}<ThemeToggle {theme} />{/snippet}
-</SiteHeader>
-<BottomNav items={demoItems} pathname="/money" />
+<!-- Fixed and sticky things: the shell, the back-to-top button. -->
+{#each pageLevel as example (example.name)}
+  {@const Example = byName[example.name]}
+  <Example {...propsFor(example.needsTheme)} />
+{/each}
 
-<div class="mx-auto max-w-4xl space-y-8 p-6">
-  <header class="flex items-center justify-between">
+<div class="mx-auto max-w-4xl space-y-10 p-6 pb-28">
+  <header>
     <h1 class="t-display text-3xl">@frc2064/ui</h1>
-    <ThemeToggle {theme} />
+    <p class="type-body-sm">Every example in <code>examples/</code>, rendered from source.</p>
   </header>
 
-  <section class="space-y-2">
-    <p class="t-eyebrow">Theme</p>
-    <ThemePicker {theme} />
-  </section>
-
-  <section class="space-y-2">
-    <p class="t-eyebrow">Type</p>
-    <p class="type-display">Display</p>
-    <p class="type-headline">Headline</p>
-    <p class="type-title">Title</p>
-    <p class="type-body">Body</p>
-    <p class="type-label">Label</p>
-    <p class="type-num">1,234.56</p>
-  </section>
-
-  <section class="space-y-2">
-    <p class="t-eyebrow">Buttons</p>
-    <div class="flex flex-wrap gap-2">
-      <button class="btn btn-filled">Filled</button>
-      <button class="btn btn-tonal">Tonal</button>
-      <button class="btn btn-outlined">Outlined</button>
-      <button class="btn btn-text">Text</button>
-      <button class="btn btn-danger">Danger</button>
-      <button class="btn btn-filled" disabled>Disabled</button>
-    </div>
-  </section>
-
-  <section class="space-y-2">
-    <p class="t-eyebrow">Chips</p>
-    <div class="flex flex-wrap gap-2">
-      <span class="chip">Neutral</span>
-      <span class="chip chip-primary">Primary</span>
-      <span class="chip chip-secondary">Secondary</span>
-      <span class="chip chip-tertiary">Tertiary</span>
-      <span class="chip chip-success">Success</span>
-      <span class="chip chip-error">Error</span>
-    </div>
-  </section>
-
-  <section class="space-y-2">
-    <p class="t-eyebrow">Surfaces</p>
-    <div class="grid gap-3 sm:grid-cols-3">
-      <div class="card p-4">card</div>
-      <div class="card card-elevated p-4">card-elevated</div>
-      <div class="card card-outlined p-4">card-outlined</div>
-    </div>
-    <div class="stat-tile">
-      <p class="stat-label">Stat tile</p>
-      <p class="stat-value type-num">$12,345</p>
-      <p class="stat-note">note</p>
-    </div>
-    <div class="panel p-4"><p class="panel-title">Panel</p></div>
-  </section>
-
-  <section class="space-y-2">
-    <p class="t-eyebrow">Segmented</p>
-    <SegmentedToggle
-      options={[
-        { value: 'one', label: 'One' },
-        { value: 'two', label: 'Two' },
-        { value: 'three', label: 'Three, a longer one' }
-      ]}
-      bind:value={view}
-      ariaLabel="Demo view"
-    />
-  </section>
-
-  <section class="space-y-2">
-    <p class="t-eyebrow">Primitives</p>
-    <PageHeader title="Page header" stat="with a stat line" />
-    <div class="grid gap-4 sm:grid-cols-2">
-      <M3Input label="Input" bind:value={text} helper="helper text" />
-      <M3Select label="Select" bind:value={choice}
-        options={[{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }]} />
-    </div>
-    <div class="flex gap-2">
-      <button class="btn btn-filled" onclick={() => (modalOpen = true)}>Modal</button>
-      <button class="btn btn-tonal" onclick={() => (drawerOpen = true)}>Drawer</button>
-    </div>
-  </section>
-
-  <div style="height: 120vh"></div>
-
-  <M3Modal bind:open={modalOpen} title="Modal" description="scales in, fades out"
-    onclose={() => (modalOpen = false)}>
-    <p class="type-body">Body.</p>
-  </M3Modal>
-
-  <M3Drawer bind:open={drawerOpen} title="Drawer" onclose={() => (drawerOpen = false)}>
-    <p class="type-body">Body.</p>
-    {#snippet footer()}
-      <button class="btn btn-text" onclick={() => (drawerOpen = false)}>Close</button>
-    {/snippet}
-  </M3Drawer>
-
-  <section class="space-y-2">
-    <p class="t-eyebrow">Toasts</p>
-    <div class="flex gap-2">
-      <button class="btn btn-filled" onclick={() => toasts.show('Saved')}>Success</button>
-      <button class="btn btn-tonal" onclick={() => toasts.show('Heads up', 'info')}>Info</button>
-      <button class="btn btn-danger" onclick={() => toasts.show('That failed', 'error')}>Error</button>
-    </div>
-  </section>
-
-  <ScrollToTop />
+  {#each inline as example (example.name)}
+    {@const Example = byName[example.name]}
+    <section>
+      <p class="t-eyebrow">{example.title}</p>
+      <p class="type-body-sm mb-3">{example.blurb}</p>
+      <!-- data-shot is what scripts/capture-examples.mjs photographs. -->
+      <div data-shot={example.name} class="p-4">
+        <Example {...propsFor(example.needsTheme)} />
+      </div>
+    </section>
+  {/each}
 </div>
-
-<Toast />

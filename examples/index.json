@@ -1,0 +1,18 @@
+{
+  "$comment": "The examples, in the order the demo page and examples/README.md list them. `capture` tells scripts/capture-examples.mjs how to photograph each one; see CONTRIBUTING.md.",
+  "examples": [
+    { "name": "type", "title": "Type", "blurb": "The type scale, and the brand layer on top of it.", "capture": "element" },
+    { "name": "buttons", "title": "Buttons", "blurb": "Five variants, two sizes, and the icon-only forms.", "capture": "element" },
+    { "name": "chips", "title": "Chips", "blurb": "Status and category labels.", "capture": "element" },
+    { "name": "surfaces", "title": "Surfaces", "blurb": "Cards, stat tiles and panels.", "capture": "element" },
+    { "name": "inputs", "title": "Inputs", "blurb": "M3Input and M3Select, with helper and error text.", "capture": "element" },
+    { "name": "page-header", "title": "Page header", "blurb": "Title, stat line and an actions slot.", "capture": "element" },
+    { "name": "segmented", "title": "Segmented toggle", "blurb": "A two-or-more-way switch with a sliding pill.", "capture": "element" },
+    { "name": "modal-drawer", "title": "Modal and drawer", "blurb": "The modal scales in; the drawer slides from the edge.", "capture": "gif-modal" },
+    { "name": "toasts", "title": "Toasts", "blurb": "A queue, not a stack: one snackbar at a time.", "capture": "viewport-toast" },
+    { "name": "theme", "title": "Theme controls", "blurb": "ThemeToggle and ThemePicker, both driven by your own store.", "capture": "element", "needsTheme": true },
+    { "name": "motion", "title": "Motion", "blurb": "The shared durations and easings, on a reordering list.", "capture": "gif-motion" },
+    { "name": "shell", "title": "App shell", "blurb": "SiteHeader on desktop, BottomNav on phones.", "capture": "shell", "pageLevel": true, "needsTheme": true },
+    { "name": "scroll-to-top", "title": "Scroll to top", "blurb": "Back-to-top for long list views.", "capture": "none", "pageLevel": true }
+  ]
+}

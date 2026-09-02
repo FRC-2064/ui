@@ -7,28 +7,34 @@ Consumers are SvelteKit apps and the Astro `2064.team` site; every component
 takes what it needs as a prop rather than reaching into a router or a store,
 so it runs in both.
 
-## Installation
+![The library in its light and dark themes, side by side](media/hero.png)
+
+**[Browse the examples →](examples/)** — every component, with the code that
+drew it.
+
+## Install
 
 ```bash
 npm install github:FRC-2064/ui#v0.1.2
 ```
 
-Add exactly two lines to the app's own stylesheet:
+`svelte`, `tailwindcss` and `lucide-svelte` are peer dependencies, so the app
+supplies its own.
+
+Add two lines to the app's stylesheet:
 
 ```css
 @import "tailwindcss";
 @import "@frc2064/ui/ui.css";
 ```
 
-`ui.css` carries its own `@source` directive, so Tailwind scans this
-package's components and generates the utility classes their markup uses
-with no further configuration required on the consumer's side.
+`ui.css` carries its own `@source` directive, so Tailwind scans this package
+and generates the utility classes its components need — no further config.
 
 ## Fonts
 
-The preferred path is a `<link>` pair in the consumer's own `<head>` -- it
-lets the browser open the font connection before any CSS has even been
-parsed, and it is what Cacao uses (`src/app.html`):
+Put this pair in the app's `<head>`. It opens the font connection before the
+CSS that needs it has been parsed:
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,71 +45,48 @@ parsed, and it is what Cacao uses (`src/app.html`):
 />
 ```
 
-For less effort, `@frc2064/ui/fonts.css` ships the same three font families
-as a single remote `@import url(...)`. **If you use it, it must be the
-first import in your stylesheet.** CSS only honours a rule-producing
-`@import` when it precedes every other rule, so this ordering:
+`@frc2064/ui/fonts.css` ships the same three families as one `@import`, if
+you would rather not touch the head. **It has to come first in the
+stylesheet** — a rule-producing `@import` is only honoured before every other
+rule, so putting it after `@import "tailwindcss"` makes Lightning CSS drop it
+with no build error. The app then renders in fallback fonts and nothing says
+why:
 
 ```css
-@import "tailwindcss";
-@import "@frc2064/ui/ui.css";
-@import "@frc2064/ui/fonts.css";
-```
-
-silently drops the font request -- Lightning CSS (the bundler behind
-Tailwind v4 and Vite) emits `@import rules must precede all rules aside from
-@charset and @layer statements` and drops the import, with no build error.
-The app renders in fallback fonts and nothing tells you why. Put it first
-instead:
-
-```css
-@import "@frc2064/ui/fonts.css";
+@import "@frc2064/ui/fonts.css";   /* first, or not at all */
 @import "tailwindcss";
 @import "@frc2064/ui/ui.css";
 ```
 
 ## Theme
 
-`createTheme({ key })` returns a per-app theme store. Give it your own
-`localStorage` key so two apps on one origin never collide:
+`createTheme({ key })` returns a per-app store. Give it your own
+`localStorage` key so two apps on one origin cannot collide:
 
 ```ts
 import { createTheme } from '@frc2064/ui/theme';
 
-const theme = createTheme({ key: 'ui_demo_theme' });
+const theme = createTheme({ key: 'cacao_theme_v1' });
 ```
 
-`theme.preference` is `'light' | 'dark' | 'system'`; `theme.resolved` is
-`'light' | 'dark'`, resolving `'system'` against the OS. `theme.set(pref)`
-and `theme.toggle()` write through to both `localStorage` and
-`<html data-theme>`.
-
-Hand the store to the two controls -- both take it as a prop rather than
-importing a singleton, because the storage key belongs to the app, not the
-library:
-
-```svelte
-<ThemeToggle {theme} />
-<ThemePicker {theme} />
-```
+`theme.preference` is `'light' | 'dark' | 'system'`, `theme.resolved` is
+`'light' | 'dark'` with `'system'` resolved against the OS, and `theme.set()`
+/ `theme.toggle()` write through to both `localStorage` and
+`<html data-theme>`. Hand the store to `ThemeToggle` or `ThemePicker` — see
+[the theme example](examples/#theme-controls).
 
 ### Avoiding the flash of the wrong theme
 
-Stamp `data-theme` before the app's own bundle loads, or the first paint
-uses the default theme and then jumps once the store hydrates.
-`prepaint(key)` returns the script text that does this.
-
-**Astro** can emit it inline, since Astro evaluates the function at build
-time:
+`data-theme` has to be stamped before the app's bundle loads, or the first
+paint uses the default theme and jumps once the store hydrates. Astro can
+call `prepaint(key)` inline, because it runs the function at build time:
 
 ```astro
 <script is:inline set:html={prepaint('site_theme')}></script>
 ```
 
-**SvelteKit's `app.html` is static and cannot call a function**, so a
-SvelteKit app keeps a literal copy of the script `prepaint` generates. This
-is the canonical form, copied verbatim from Cacao's own `src/app.html`
-(replace `'cacao_theme_v1'` with whatever key you pass to `createTheme`):
+SvelteKit's `app.html` is static and cannot call a function, so it keeps a
+literal copy of what `prepaint` generates:
 
 ```html
 <script>
@@ -117,58 +100,40 @@ is the canonical form, copied verbatim from Cacao's own `src/app.html`
 </script>
 ```
 
-**The two copies must be changed together.** The literal script exists only
-because SvelteKit's `app.html` cannot call `prepaint`, but it must produce
-exactly what `prepaint(key)` produces. If they drift -- the key changes in
-`createTheme({ key })` but not in `app.html`, say -- the inline script paints
-the stale key's theme (or nothing, if it no longer matches anything stored),
-and the real store swaps it to the correct theme a moment after hydration:
-the exact flash this script exists to prevent, just moved from "always" to
+**Change that key and `createTheme`'s together.** If they drift, the inline
+script paints the stale key's theme and the store corrects it after
+hydration — the exact flash this exists to prevent, moved from "always" to
 "only for whoever forgot."
 
-## Shell
-
-`SiteHeader` (desktop: a segmented strip with a brand slot and a right-hand
-actions slot) and `BottomNav` (phone: a Material 3 nav bar) both take the
-current route and item list as props. Neither can read a router itself --
-`$app/state` does not exist inside an Astro island:
+## Brand assets
 
 ```svelte
-<SiteHeader items={demoItems} pathname="/money">
-  {#snippet brand()}<span class="t-display text-xl">2064</span>{/snippet}
-  {#snippet actions()}<ThemeToggle {theme} />{/snippet}
-</SiteHeader>
-<BottomNav items={demoItems} pathname="/money" />
+<script>
+  import wordmark from '@frc2064/ui/assets/wordmark.png';
+</script>
+
+<img src={wordmark} alt="Panther Project 2064" />
 ```
 
-`items` is `NavItem[]` -- `{ href, label, icon?, badge? }`. `badge` is a
-resolved count, not a key: what it counts (pending expenses, unread
-messages) is the app's business, not the library's. `pathname` is
-`page.url.pathname` in SvelteKit or `Astro.url.pathname` in Astro; both
-components normalise trailing slashes on both sides before comparing, so the
-same nav lights up correctly under either router.
+`@frc2064/ui/assets/favicon.svg` is the team mark, for `<link rel="icon">`.
 
-## Building
+## Helpers
 
-The package publishes `dist/`, built by `svelte-package` (`npm run build`).
-It is not committed -- `prepack` and `prepare` both run the build, so both a
-tarball and a `github:` install produce it.
+```ts
+import { initialsOf, isActive } from '@frc2064/ui';
 
-`tsconfig.json` pins `target` and `module` explicitly rather than
-inheriting them. It extends `.svelte-kit/tsconfig.json`, which
-`svelte-kit sync` generates and `.gitignore` excludes; npm builds a
-`github:` dependency in a fresh clone where that file does not exist yet,
-the `extends` quietly resolves to nothing, and tsc falls back to ES5 --
-downlevelling `#private` fields into `__classPrivateFieldGet` helpers.
-Pinning the target makes the output identical either way.
+initialsOf('Ada Lovelace');    // 'AL' — avatars, where there is no photo
+initialsOf('Unnamed member');  // 'UM'
+initialsOf('');                // '?'
 
-This is not optional polish. In dev, `vite-plugin-svelte` prebundles every
-Svelte dependency and feeds any `.svelte.ts` it finds straight to
-`svelte.compileModule`, whose parser is JavaScript-only. A library that ships
-`theme.svelte.ts` as TypeScript source therefore breaks its consumer's dev
-server on startup -- `Unexpected token` on the first `export type` -- while
-`vite build`, which does not prebundle, succeeds and hides it. Shipping the
-compiled `theme.svelte.js` is what makes the two agree.
+isActive('/money/', '/money'); // true — trailing slashes normalised
+```
 
-Work is still done in `src/lib`; `dist/` is output. `npm run dev` serves the
-demo app from source, and `npm run build:demo` builds that site.
+`trackPill(container, indicator, onReady)` is the action behind the segmented
+strip's sliding pill, exported for anything that needs the same behaviour.
+
+## Contributing
+
+Work happens in `src/lib`; `dist/` is built output. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the build, the publishing rules, and
+how to add an example.
