@@ -10,7 +10,7 @@ so it runs in both.
 ## Installation
 
 ```bash
-npm install github:FRC-2064/ui#v0.1.1
+npm install github:FRC-2064/ui#v0.1.2
 ```
 
 Add exactly two lines to the app's own stylesheet:
@@ -153,6 +153,14 @@ same nav lights up correctly under either router.
 The package publishes `dist/`, built by `svelte-package` (`npm run build`).
 It is not committed -- `prepack` and `prepare` both run the build, so both a
 tarball and a `github:` install produce it.
+
+`tsconfig.json` pins `target` and `module` explicitly rather than
+inheriting them. It extends `.svelte-kit/tsconfig.json`, which
+`svelte-kit sync` generates and `.gitignore` excludes; npm builds a
+`github:` dependency in a fresh clone where that file does not exist yet,
+the `extends` quietly resolves to nothing, and tsc falls back to ES5 --
+downlevelling `#private` fields into `__classPrivateFieldGet` helpers.
+Pinning the target makes the output identical either way.
 
 This is not optional polish. In dev, `vite-plugin-svelte` prebundles every
 Svelte dependency and feeds any `.svelte.ts` it finds straight to

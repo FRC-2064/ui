@@ -1,6 +1,6 @@
 {
   "name": "@frc2064/ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Material 3 Expressive design system for FRC Team 2064's web apps",
   "license": "MIT",
   "repository": {
@@ -50,12 +50,12 @@
   },
   "scripts": {
     "dev": "vite dev --port 5174",
-    "build": "svelte-package",
+    "build": "svelte-kit sync && svelte-package",
     "build:demo": "vite build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
-    "prepack": "svelte-package",
-    "prepare": "svelte-package"
+    "prepack": "svelte-kit sync && svelte-package",
+    "prepare": "svelte-kit sync && svelte-package"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.8",
