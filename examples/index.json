@@ -1,18 +1,25 @@
 {
   "$comment": "The examples, in the order the demo page and examples/README.md list them. `capture` tells scripts/capture-examples.mjs how to photograph each one; see CONTRIBUTING.md.",
   "examples": [
-    { "name": "type", "title": "Type", "blurb": "The type scale, and the brand layer on top of it.", "capture": "element" },
-    { "name": "buttons", "title": "Buttons", "blurb": "Five variants, two sizes, and the icon-only forms.", "capture": "element" },
-    { "name": "chips", "title": "Chips", "blurb": "Status and category labels.", "capture": "element" },
-    { "name": "surfaces", "title": "Surfaces", "blurb": "Cards, stat tiles and panels.", "capture": "element" },
-    { "name": "inputs", "title": "Inputs", "blurb": "M3Input and M3Select, with helper and error text.", "capture": "element" },
-    { "name": "page-header", "title": "Page header", "blurb": "Title, stat line and an actions slot.", "capture": "element" },
-    { "name": "segmented", "title": "Segmented toggle", "blurb": "A two-or-more-way switch with a sliding pill.", "capture": "element" },
-    { "name": "modal-drawer", "title": "Modal and drawer", "blurb": "The modal scales in; the drawer slides from the edge.", "capture": "gif-modal" },
+    { "name": "cacao-preview", "title": "Cacao composite preview", "blurb": "Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finance & operations.", "capture": "element" },
+    { "name": "banyan-preview", "title": "Banyan composite preview", "blurb": "Mission control ring gauge, 14-day capsule bars, student cap range meters, system status tiles, and expandable activity stream.", "capture": "element" },
+    { "name": "type", "title": "Type", "blurb": "Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono for code.", "capture": "element" },
+    { "name": "buttons", "title": "Buttons", "blurb": "Seven tonal emphasis levels, press corner-morph physics, and icon buttons.", "capture": "element" },
+    { "name": "chips", "title": "Status pills", "blurb": "Filled semantic pills that auto-recess inside cards — zero outlined chips.", "capture": "element" },
+    { "name": "surfaces", "title": "Surfaces & hero band", "blurb": "Borderless tonal card layering and ambient domain-tinted HeroBand transitions.", "capture": "element" },
+    { "name": "segmented-list", "title": "Segmented list", "blurb": "Google Health stacked rows (20px outer / 4px inner / 3px gap) with expandable detail and trailing pill CTA.", "capture": "element" },
+    { "name": "data-grid", "title": "Responsive DataGrid & filters", "blurb": "Borderless sortable multi-column segmented grid replacing bordered tables, paired with FilterBar and FilterPopover.", "capture": "element" },
+    { "name": "metrics", "title": "Metrics, rings & sparklines", "blurb": "Bento KPI tiles, filled progress cards, circular ring gauges, status tiles, and proportion ribbons with Google Health load-in motion.", "capture": "gif-viz" },
+    { "name": "range-bars", "title": "Range meters & capsule bars", "blurb": "Target-zone range meters for caps/headroom and stacked pill bar charts with staggered sweep-in and goal-met badges.", "capture": "gif-viz" },
+    { "name": "controls-feedback", "title": "Controls & feedback", "blurb": "M3 Expressive switches, checkboxes, banners, avatars, copyable code blocks, wavy dividers, empty states, and FAB.", "capture": "element" },
+    { "name": "inputs", "title": "Inputs", "blurb": "Filled tonal M3Input, M3Select, and M3Textarea with helper and validation states.", "capture": "element" },
+    { "name": "page-header", "title": "Page header", "blurb": "Calm sentence-case display title, stat line, and actions slot.", "capture": "element" },
+    { "name": "segmented", "title": "Segmented toggle", "blurb": "A two-or-more-way switch with a spring-driven sliding pill.", "capture": "element" },
+    { "name": "modal-drawer", "title": "Modal and drawer", "blurb": "Borderless 28px overlays with built-in focus trapping, Escape dismissal, and asymmetric M3E motion.", "capture": "gif-modal" },
     { "name": "toasts", "title": "Toasts", "blurb": "A queue, not a stack: one snackbar at a time.", "capture": "viewport-toast" },
-    { "name": "theme", "title": "Theme controls", "blurb": "ThemeToggle and ThemePicker, both driven by your own store.", "capture": "element", "needsTheme": true },
-    { "name": "motion", "title": "Motion", "blurb": "The shared durations and easings, on a reordering list.", "capture": "gif-motion" },
-    { "name": "shell", "title": "App shell", "blurb": "SiteHeader on desktop, BottomNav on phones.", "capture": "shell", "pageLevel": true, "needsTheme": true },
-    { "name": "scroll-to-top", "title": "Scroll to top", "blurb": "Back-to-top for long list views.", "capture": "none", "pageLevel": true }
+    { "name": "theme", "title": "Theme controls", "blurb": "ThemeToggle and ThemePicker, both driven by your own per-app store.", "capture": "element", "needsTheme": true },
+    { "name": "motion", "title": "Motion", "blurb": "Shared M3 Expressive spatial and effects easings on a reordering segmented list.", "capture": "gif-motion" },
+    { "name": "shell", "title": "App shell", "blurb": "Borderless SiteHeader on desktop, BottomNav on phones.", "capture": "shell", "pageLevel": true, "needsTheme": true },
+    { "name": "scroll-to-top", "title": "Scroll to top", "blurb": "Back-to-top FAB for long list views.", "capture": "none", "pageLevel": true }
   ]
 }

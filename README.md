@@ -1,25 +1,24 @@
 # @frc2064/ui
 
-Material 3 Expressive design system for FRC Team 2064's web apps: tokens,
-motion, primitives, an app shell and a brand layer, shared so a button, a
-modal, and a tab strip move and read identically wherever they appear.
-Consumers are SvelteKit apps and the Astro `2064.team` site; every component
-takes what it needs as a prop rather than reaching into a router or a store,
-so it runs in both.
+Google Health-inspired **Material 3 Expressive** design system and Svelte 5 component library for FRC Team 2064's web apps (**Cacao**, **Banyan**, and future tools): borderless tonal surfaces, expressive segmented lists, Google Sans Flex typography, spring motion, and SVG data-visualization primitives.
 
 ![The library in its light and dark themes, side by side](media/hero.png)
 
-**[Browse the examples →](examples/)** — every component, with the code that
-drew it.
+- **[Design System Spec (`DESIGN.md`)](DESIGN.md)** — palette tokens, typography, shape/motion rules, and component selection matrix.
+- **[Agent Playbook (`AGENTS.md`)](AGENTS.md)** — strict rules and copy-paste Svelte 5 recipes for AI coding agents working in any 2064 app.
+- **[Browse the Examples →](examples/)** — every component, plus full Cacao and Banyan composite previews, rendered from source.
 
 ## Install
 
+Install from a GitHub release tarball (works in both `npm` and `bun` with no build step required):
+
 ```bash
-npm install github:FRC-2064/ui#v0.1.2
+npm install https://github.com/FRC-2064/ui/releases/download/v1.0.0/frc2064-ui-1.0.0.tgz
+# or via git specifier (npm):
+npm install github:FRC-2064/ui#v1.0.0
 ```
 
-`svelte`, `tailwindcss` and `lucide-svelte` are peer dependencies, so the app
-supplies its own.
+`svelte`, `tailwindcss` (v4), and `lucide-svelte` are peer dependencies supplied by the consuming app.
 
 Add two lines to the app's stylesheet:
 
@@ -28,40 +27,26 @@ Add two lines to the app's stylesheet:
 @import "@frc2064/ui/ui.css";
 ```
 
-`ui.css` carries its own `@source` directive, so Tailwind scans this package
-and generates the utility classes its components need — no further config.
+`ui.css` carries its own `@source` directive so Tailwind v4 scans this package automatically.
 
 ## Fonts
 
-Put this pair in the app's `<head>`. It opens the font connection before the
-CSS that needs it has been parsed:
+Place this in the app's `<head>` so **Google Sans Flex** and **JetBrains Mono** preconnect before CSS parses:
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,300..700,0..100&family=JetBrains+Mono:wght@400;500;600&display=swap"
   rel="stylesheet"
 />
 ```
 
-`@frc2064/ui/fonts.css` ships the same three families as one `@import`, if
-you would rather not touch the head. **It has to come first in the
-stylesheet** — a rule-producing `@import` is only honoured before every other
-rule, so putting it after `@import "tailwindcss"` makes Lightning CSS drop it
-with no build error. The app then renders in fallback fonts and nothing says
-why:
-
-```css
-@import "@frc2064/ui/fonts.css";   /* first, or not at all */
-@import "tailwindcss";
-@import "@frc2064/ui/ui.css";
-```
+Or import `@frc2064/ui/fonts.css` as the **very first line** of your main stylesheet (before `@import "tailwindcss";`).
 
 ## Theme
 
-`createTheme({ key })` returns a per-app store. Give it your own
-`localStorage` key so two apps on one origin cannot collide:
+`createTheme({ key })` returns a per-app reactive store backed by `localStorage` and `<html data-theme>`:
 
 ```ts
 import { createTheme } from '@frc2064/ui/theme';
@@ -69,71 +54,24 @@ import { createTheme } from '@frc2064/ui/theme';
 const theme = createTheme({ key: 'cacao_theme_v1' });
 ```
 
-`theme.preference` is `'light' | 'dark' | 'system'`, `theme.resolved` is
-`'light' | 'dark'` with `'system'` resolved against the OS, and `theme.set()`
-/ `theme.toggle()` write through to both `localStorage` and
-`<html data-theme>`. Hand the store to `ThemeToggle` or `ThemePicker` — see
-[the theme example](examples/#theme-controls).
+Prevent first-paint flash by running `prepaint(key)` (or its inline equivalent in SvelteKit's `app.html`) in `<head>` with the exact same `key`.
 
-### Avoiding the flash of the wrong theme
+## Component Overview
 
-`data-theme` has to be stamped before the app's bundle loads, or the first
-paint uses the default theme and jumps once the store hydrates. Astro can
-call `prepaint(key)` inline, because it runs the function at build time:
+- **Surfaces & Structure:** `Card`, `HeroBand`, `PageHeader`, `SectionHeader`, `WavyDivider`, `EmptyState`, `SiteHeader`, `BottomNav`, `ScrollToTop`
+- **Lists & Filtering:** `SegmentedList`, `SegmentedRow`, `DataGrid`, `FilterBar`, `FilterPopover`, `SegmentedToggle`
+- **Metrics & Data-Viz:** `MetricTile`, `ProgressTile`, `RingGauge`, `RangeMeter`, `CapsuleBarChart`, `Sparkline`, `StatusTile`, `ProportionBar`
+- **Controls & Forms:** `M3Input`, `M3Select`, `M3Textarea`, `Switch`, `Checkbox`, `Fab`, `ThemeToggle`, `ThemePicker`
+- **Feedback & Overlays:** `StatusPill`, `Banner`, `Avatar`, `CodeBlock`, `M3Modal`, `M3Drawer`, `Toast`
 
-```astro
-<script is:inline set:html={prepaint('site_theme')}></script>
+## Using `AGENTS.md` in Consumer Repos
+
+`@frc2064/ui` ships `AGENTS.md` and `DESIGN.md` inside the published package (`@frc2064/ui/AGENTS.md`). Add a one-line pointer in your app's `AGENTS.md` / `CLAUDE.md` so coding agents automatically follow the system:
+
+```markdown
+Before creating or modifying any UI, read `node_modules/@frc2064/ui/AGENTS.md` and `node_modules/@frc2064/ui/DESIGN.md`.
 ```
-
-SvelteKit's `app.html` is static and cannot call a function, so it keeps a
-literal copy of what `prepaint` generates:
-
-```html
-<script>
-  // Apply the stored theme before first paint so the toggle never flashes.
-  try {
-    var t = localStorage.getItem('cacao_theme_v1');
-    if (t === 'light' || t === 'dark') {
-      document.documentElement.setAttribute('data-theme', t);
-    }
-  } catch (e) {}
-</script>
-```
-
-**Change that key and `createTheme`'s together.** If they drift, the inline
-script paints the stale key's theme and the store corrects it after
-hydration — the exact flash this exists to prevent, moved from "always" to
-"only for whoever forgot."
-
-## Brand assets
-
-```svelte
-<script>
-  import wordmark from '@frc2064/ui/assets/wordmark.png';
-</script>
-
-<img src={wordmark} alt="Panther Project 2064" />
-```
-
-`@frc2064/ui/assets/favicon.svg` is the team mark, for `<link rel="icon">`.
-
-## Helpers
-
-```ts
-import { initialsOf, isActive } from '@frc2064/ui';
-
-initialsOf('Ada Lovelace');    // 'AL' — avatars, where there is no photo
-initialsOf('Unnamed member');  // 'UM'
-initialsOf('');                // '?'
-
-isActive('/money/', '/money'); // true — trailing slashes normalised
-```
-
-`trackPill(container, indicator, onReady)` is the action behind the segmented
-strip's sliding pill, exported for anything that needs the same behaviour.
 
 ## Contributing
 
-Work happens in `src/lib`; `dist/` is built output. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the build, the publishing rules, and
-how to add an example.
+Work happens in `src/lib`; `dist/` is built output. See [CONTRIBUTING.md](CONTRIBUTING.md) for dev commands, tests, and example screenshot generation.

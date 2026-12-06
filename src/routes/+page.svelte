@@ -1,11 +1,8 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { createTheme } from '$lib/index';
+  import { createTheme, ThemePicker, WavyDivider } from '$lib/index';
   import index from '../../examples/index.json';
 
-  // The demo IS the examples -- every folder under examples/ is rendered
-  // here, so an example that stops compiling stops the dev server, and the
-  // preview images in examples/README.md are screenshots of this page.
   const modules = import.meta.glob('../../examples/*/Example.svelte', {
     eager: true
   }) as Record<string, { default: Component<Record<string, unknown>> }>;
@@ -14,38 +11,65 @@
     Object.entries(modules).map(([path, mod]) => [path.split('/').at(-2)!, mod.default])
   );
 
-  // One store for the whole page. The theme and shell examples default to
-  // making their own, which is right when you copy them into an app, but two
-  // independent stores here would leave their two toggles disagreeing.
   const theme = createTheme({ key: 'ui_demo_theme' });
-
   const propsFor = (needsTheme?: boolean) => (needsTheme ? { theme } : {});
 
   const pageLevel = index.examples.filter((e) => e.pageLevel);
   const inline = index.examples.filter((e) => !e.pageLevel);
 </script>
 
-<!-- Fixed and sticky things: the shell, the back-to-top button. -->
-{#each pageLevel as example (example.name)}
-  {@const Example = byName[example.name]}
-  <Example {...propsFor(example.needsTheme)} />
-{/each}
-
-<div class="mx-auto max-w-4xl space-y-10 p-6 pb-28">
-  <header>
-    <h1 class="t-display text-3xl">@frc2064/ui</h1>
-    <p class="type-body-sm">Every example in <code>examples/</code>, rendered from source.</p>
-  </header>
-
-  {#each inline as example (example.name)}
+<div class="app-shell">
+  {#each pageLevel as example (example.name)}
     {@const Example = byName[example.name]}
-    <section>
-      <p class="t-eyebrow">{example.title}</p>
-      <p class="type-body-sm mb-3">{example.blurb}</p>
-      <!-- data-shot is what scripts/capture-examples.mjs photographs. -->
-      <div data-shot={example.name} class="p-4">
-        <Example {...propsFor(example.needsTheme)} />
-      </div>
-    </section>
+    {#if Example}
+      <Example {...propsFor(example.needsTheme)} />
+    {/if}
   {/each}
+
+  <main class="mx-auto max-w-5xl space-y-12 px-4 py-8 pb-28 sm:px-6">
+    <header class="flex flex-wrap items-end justify-between gap-4">
+      <div class="min-w-0">
+        <div class="mb-2 flex items-center gap-2.5">
+          <span class="brand-mark">2064</span>
+          <span class="chip chip-on-canvas chip-sm">v1.0 · Google Health M3 Expressive</span>
+        </div>
+        <h1 class="type-display">@frc2064/ui</h1>
+        <p class="type-body mt-1 max-w-2xl" style="color: var(--color-on-surface-variant)">
+          Every component and composite reference page in <code class="type-mono text-xs">examples/</code>, rendered directly from source in Google Sans Flex.
+        </p>
+      </div>
+      <div class="w-full sm:w-64">
+        <ThemePicker {theme} />
+      </div>
+    </header>
+
+    <nav class="flex flex-wrap gap-1.5" aria-label="Jump to section">
+      {#each inline as example (example.name)}
+        <a href={`#${example.name}`} class="filter-chip no-underline">
+          {example.title}
+        </a>
+      {/each}
+    </nav>
+
+    {#each inline as example, i (example.name)}
+      {@const Example = byName[example.name]}
+      {#if Example}
+        {#if i === 2}
+          <WavyDivider label="Component primitives" />
+        {/if}
+        <section id={example.name} class="scroll-mt-20 space-y-3">
+          <div>
+            <h2 class="type-headline">{example.title}</h2>
+            <p class="type-body-sm mt-0.5" style="color: var(--color-on-surface-variant)">
+              {example.blurb}
+            </p>
+          </div>
+          <!-- data-shot is what scripts/capture-examples.mjs photographs. -->
+          <div data-shot={example.name} class="py-2">
+            <Example {...propsFor(example.needsTheme)} />
+          </div>
+        </section>
+      {/if}
+    {/each}
+  </main>
 </div>

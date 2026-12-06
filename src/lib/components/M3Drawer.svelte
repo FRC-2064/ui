@@ -3,6 +3,7 @@
   import { X } from 'lucide-svelte';
   import { fade, fly } from 'svelte/transition';
   import { dur, defaultSpatial, fastEffects, emphasizedAccel } from '../motion';
+  import { focusTrap } from '../actions/focusTrap';
 
   interface Props {
     open: boolean;
@@ -18,11 +19,6 @@
   function handleKeydown(e: KeyboardEvent) {
     if (e.key === 'Escape' && open) onclose();
   }
-
-  // The offset is `100%` rather than a pixel figure: the panel is `w-screen`
-  // capped at `max-w-xl`, so a fixed 420px left a slice of it already on screen
-  // at the start of the transition on wider viewports, and the drawer appeared
-  // to pop rather than slide.
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
@@ -33,7 +29,7 @@
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
       class="fixed inset-0"
-      style="background: color-mix(in srgb, var(--color-scrim) 40%, transparent)"
+      style="background: color-mix(in srgb, var(--color-scrim) 52%, transparent)"
       in:fade={{ duration: dur.defaultEffects, easing: fastEffects }}
       out:fade={{ duration: dur.fastEffects, easing: emphasizedAccel }}
       onclick={onclose}
@@ -41,21 +37,22 @@
 
     <div class="fixed inset-y-0 right-0 flex max-w-full sm:pl-10">
       <div
+        use:focusTrap
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        class="z-10 flex w-screen max-w-xl flex-col"
-        style="background: var(--color-surface-container-low); color: var(--color-on-surface); box-shadow: var(--elev-3);"
+        class="z-10 flex w-screen max-w-xl flex-col focus:outline-none sm:rounded-l-[28px] overflow-hidden"
+        style="background: var(--color-surface); color: var(--color-on-surface); box-shadow: var(--elev-3);"
         in:fly={{ x: '100%', duration: dur.defaultSpatial, easing: defaultSpatial }}
         out:fly={{ x: '100%', duration: dur.slowEffects, easing: emphasizedAccel }}
       >
         <div
-          class="flex items-start justify-between gap-4 px-5 pt-5 pb-4"
+          class="flex items-start justify-between gap-4 px-6 pt-5 pb-4"
           style="background: var(--color-surface-container)"
         >
           <div class="min-w-0">
             {#if title}
-              <h2 class="type-title-lg">{title}</h2>
+              <h2 class="type-headline">{title}</h2>
             {/if}
             {#if description}
               <p class="type-body mt-1" style="color: var(--color-on-surface-variant)">
@@ -63,19 +60,25 @@
               </p>
             {/if}
           </div>
-          <button type="button" onclick={onclose} class="icon-btn icon-btn-sm shrink-0" title="Close">
+          <button
+            type="button"
+            onclick={onclose}
+            class="icon-btn icon-btn-sm shrink-0"
+            aria-label="Close drawer"
+            title="Close"
+          >
             <X size={20} />
           </button>
         </div>
 
-        <div class="flex-1 space-y-6 overflow-y-auto p-5">
+        <div class="flex-1 space-y-5 overflow-y-auto p-6">
           {@render children?.()}
         </div>
 
         {#if footer}
           <div
-            class="flex items-center justify-end gap-2 p-4"
-            style="background: var(--color-surface-container); border-top: 1px solid var(--color-outline-variant)"
+            class="flex items-center justify-end gap-2 px-6 py-4"
+            style="background: var(--color-surface-container)"
           >
             {@render footer()}
           </div>

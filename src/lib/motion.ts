@@ -19,7 +19,9 @@ export const dur = {
   slowEffects: 300,
   fastSpatial: 350,
   defaultSpatial: 500,
-  slowSpatial: 650
+  slowSpatial: 650,
+  vizBar: 620,
+  vizEnter: 750
 } as const;
 
 /**

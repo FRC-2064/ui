@@ -10,6 +10,7 @@ export default defineConfig({
       },
       {
         plugins: [svelte()],
+        resolve: { conditions: ['browser'] },
         // Anything needing a document, or runes compiled -- `*.dom.test.ts`.
         test: {
           name: 'dom',

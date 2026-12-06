@@ -1,4 +1,4 @@
 /* The convenience path. The faster one is the <link rel="preconnect"> block in
    the README, which lets the browser open the connection before it has parsed
    any CSS -- an @import cannot start until this file has been fetched. */
-@import url("https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,300..700,0..100&family=JetBrains+Mono:wght@400;500;600&display=swap");

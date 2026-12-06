@@ -88,15 +88,42 @@ const preview = (name, ext = 'png') => join(root, 'examples', name, `preview.${e
 
 // --- one screenshot per plain example -----------------------------------
 {
-  const { context, page } = await open(browser, { width: 900, height: 1000 });
+  const { context, page } = await open(browser, { theme: 'dark', width: 980, height: 1000 });
+  await page.addStyleTag({ content: HIDE_CHROME });
   for (const example of index.examples.filter((e) => e.capture === 'element')) {
     const el = page.locator(`[data-shot="${example.name}"]`);
     await el.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(200);
+    // Wait past the 750ms chart load-in sweep so static previews show settled values.
+    await page.waitForTimeout(950);
     await el.screenshot({ path: preview(example.name), animations: 'disabled' });
     console.log(`${example.name}: preview.png`);
   }
   await context.close();
+}
+
+// --- gif-viz: data-visualization load-in sweeps -------------------------
+for (const example of index.examples.filter((e) => e.capture === 'gif-viz')) {
+  const height = example.name === 'metrics' ? 680 : 480;
+  const { context, page } = await open(browser, {
+    theme: 'dark',
+    width: 1120,
+    height,
+    video: true
+  });
+  await page.addStyleTag({ content: HIDE_CHROME });
+  await anchor(page, example.name);
+  await page.waitForTimeout(1150);
+  const btn = page.locator(`[data-shot="${example.name}"]`).getByRole('button', {
+    name: 'Replay load-in'
+  });
+  await btn.click();
+  await page.waitForTimeout(1600);
+  await btn.click();
+  await page.waitForTimeout(1600);
+  const video = page.video();
+  await context.close();
+  toGif(await video.path(), preview(example.name, 'gif'), { fps: 20, width: 920, startAt: 1.2 });
+  console.log(`${example.name}: preview.gif`);
 }
 
 // --- toasts: the snackbar is fixed to the viewport, not to the example ---
@@ -176,15 +203,21 @@ const preview = (name, ext = 'png') => join(root, 'examples', name, `preview.${e
   const halves = [];
   let cut = 0;
   for (const theme of ['light', 'dark']) {
-    const { context, page } = await open(browser, { theme, width: 720, height: 1000 });
-    // The fixed nav bar would sit over the bottom of the hero.
-    await page.addStyleTag({ content: '.bottom-nav { display: none !important; }' });
-    // Cut below the last example that reads well at a glance, measured rather
-    // than hardcoded so reordering examples cannot silently crop one in half.
+    const { context, page } = await open(browser, { theme, width: 1040, height: 1000 });
+    // Keep desktop SiteHeader visible, hide mobile bottom nav & back-to-top FAB.
+    await page.addStyleTag({ content: '.bottom-nav, .scroll-top-fab { display: none !important; }' });
     cut = await page.evaluate(() => {
-      const el = document.querySelector('[data-shot="segmented"]');
+      const el = document.querySelector('[data-shot="banyan-preview"]');
       return Math.round(el.getBoundingClientRect().bottom + window.scrollY + 24);
     });
+    // Scroll through the hero band so IntersectionObserver triggers every chart load-in.
+    for (let y = 0; y <= cut; y += 500) {
+      await page.evaluate((pos) => window.scrollTo(0, pos), y);
+      await page.waitForTimeout(120);
+    }
+    await page.waitForTimeout(900);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(150);
     const full = join(tmp, `hero-${theme}.png`);
     await page.screenshot({ path: full, fullPage: true, animations: 'disabled' });
     await context.close();
@@ -192,7 +225,7 @@ const preview = (name, ext = 'png') => join(root, 'examples', name, `preview.${e
     magick(full, '-crop', `x${cut * 2}+0+0`, '+repage', cropped);
     halves.push(cropped);
   }
-  magick(halves[0], halves[1], '+append', '-resize', '1600x', '-strip', join(root, 'media/hero.png'));
+  magick(halves[0], halves[1], '+append', '-resize', '1800x', '-strip', join(root, 'media/hero.png'));
   console.log('hero: media/hero.png');
 }
 

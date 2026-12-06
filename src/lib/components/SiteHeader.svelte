@@ -6,14 +6,12 @@
   interface Props {
     items: NavItem[];
     /**
-     * The current path. SvelteKit passes `page.url.pathname`, Astro passes
-     * `Astro.url.pathname` -- the component cannot read either itself,
-     * because Astro has no SvelteKit runtime to read it from.
+     * Current path (`page.url.pathname` in SvelteKit or `Astro.url.pathname`).
      */
     pathname: string;
-    /** The wordmark, and whatever it links to. */
+    /** Brand lockup slot (e.g. 2064 crest + app name). */
     brand?: Snippet;
-    /** Right-hand controls: theme toggle, avatar, role chip. */
+    /** Right-hand controls: status pill, theme toggle, avatar, sign-out. */
     actions?: Snippet;
   }
 
@@ -22,10 +20,11 @@
   let segEl = $state<HTMLElement | null>(null);
   let indEl = $state<HTMLElement | null>(null);
   let indReady = $state(false);
+  let scrollY = $state(0);
+
+  const scrolled = $derived(scrollY > 8);
 
   $effect(() => {
-    // Tracked so the pill follows navigation, and re-measures when a tab
-    // appears -- an admin signing in adds one.
     pathname;
     items.length;
 
@@ -36,10 +35,9 @@
   });
 </script>
 
-<header
-  class="site-header sticky top-0 z-30"
-  style="background: var(--color-surface); border-bottom: 1px solid var(--color-outline-variant)"
->
+<svelte:window bind:scrollY />
+
+<header class="site-header sticky top-0 z-30" class:is-scrolled={scrolled}>
   <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
     {#if brand}
       <div class="shrink-0">{@render brand()}</div>
@@ -48,7 +46,12 @@
     <!-- Primary navigation. Hidden below `md`, where BottomNav takes over. -->
     <nav class="hidden overflow-x-auto md:flex md:items-center" aria-label="Views">
       <div class="segmented" bind:this={segEl}>
-        <div class="segmented-indicator" class:is-ready={indReady} bind:this={indEl} aria-hidden="true"></div>
+        <div
+          class="segmented-indicator"
+          class:is-ready={indReady}
+          bind:this={indEl}
+          aria-hidden="true"
+        ></div>
         {#each items as item (item.href)}
           {@const active = isActive(pathname, item.href)}
           <a
