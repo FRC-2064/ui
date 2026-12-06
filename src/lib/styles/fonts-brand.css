@@ -1,0 +1,4 @@
+/* Convenience font loader for FRC 2064 public marketing & brand websites
+   (2064.team, docs.2064.team). Import as the very first line of CSS, or use
+   the <link rel="preconnect"> block in <head> for faster first paint. */
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,700;1,900&family=JetBrains+Mono:wght@400;500;600&display=swap");

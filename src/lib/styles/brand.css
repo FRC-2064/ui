@@ -1,0 +1,315 @@
+/* ============================================================================
+   @frc2064/ui — Panther Brand Website Preset (brand.css)
+   ----------------------------------------------------------------------------
+   Optional additive layer for public-facing FRC Team 2064 websites (2064.team,
+   docs.2064.team, outreach microsites). Import AFTER `@frc2064/ui/ui.css`.
+
+   Preserves v1's borderless M3 Expressive tonal surface ladder, segmented
+   lists, spring motion, and accessible overlays while layering Team 2064's
+   public brand identity: Roboto + Roboto Flex display voice, Panther Red
+   (#CD2030) primary accents, Charcoal (#414143) neutral surfaces, isogrid
+   pattern flair, and sponsor marquee utilities.
+
+   Internal dashboards (Cacao, Banyan) should NOT import this file — they use
+   `ui.css` alone (Google Sans Flex + calm Google Health cool blue).
+   ============================================================================ */
+
+:root {
+  --font-sans: "Roboto Flex", "Roboto", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-brand: "Roboto", "Roboto Flex", ui-sans-serif, system-ui, sans-serif;
+
+  /* Official FRC 2064 Brand Constants */
+  --color-brand-red: #CD2030;
+  --color-brand-red-deep: #A4111F;
+  --color-brand-charcoal: #414143;
+  --color-brand-grey: #808285;
+  --color-brand-ink: #121213;
+
+  /* Light Theme — Crisp Studio Neutral + Panther Red */
+  --color-surface: #F4F4F6;
+  --color-surface-container-lowest: #EAEAEF;
+  --color-surface-container-low: #ECECF0;
+  --color-surface-container: #FFFFFF;
+  --color-surface-container-high: #E7E7EC;
+  --color-surface-container-highest: #DCDCE2;
+
+  --color-on-surface: #18181A;
+  --color-on-surface-variant: #4A4A4F;
+  --color-on-surface-subtle: #707276;
+  --color-outline: #707276;
+  --color-outline-variant: #CFCFD6;
+
+  --color-primary: #CD2030;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #FDE7EA;
+  --color-on-primary-container: #7F111C;
+
+  --color-secondary: #414143;
+  --color-secondary-container: #E7E7EC;
+  --color-on-secondary-container: #18181A;
+
+  --color-brand-accent-text: #CD2030;
+  --color-logo-plate: #FFFFFF;
+
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A4A4F' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-surface: #121213;
+    --color-surface-container-lowest: #0B0B0C;
+    --color-surface-container-low: #171719;
+    --color-surface-container: #1C1C1E;
+    --color-surface-container-high: #262629;
+    --color-surface-container-highest: #323236;
+
+    --color-on-surface: #F2F2F5;
+    --color-on-surface-variant: #B4B5BA;
+    --color-on-surface-subtle: #808285;
+    --color-outline: #808285;
+    --color-outline-variant: #323236;
+
+    --color-primary: #CD2030;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #5C0E17;
+    --color-on-primary-container: #FFDAD9;
+
+    --color-secondary: #B4B5BA;
+    --color-secondary-container: #262629;
+    --color-on-secondary-container: #F2F2F5;
+
+    --color-brand-accent-text: #FF898E;
+    --color-logo-plate: #F4F4F6;
+
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B4B5BA' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-surface: #121213;
+  --color-surface-container-lowest: #0B0B0C;
+  --color-surface-container-low: #171719;
+  --color-surface-container: #1C1C1E;
+  --color-surface-container-high: #262629;
+  --color-surface-container-highest: #323236;
+
+  --color-on-surface: #F2F2F5;
+  --color-on-surface-variant: #B4B5BA;
+  --color-on-surface-subtle: #808285;
+  --color-outline: #808285;
+  --color-outline-variant: #323236;
+
+  --color-primary: #CD2030;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #5C0E17;
+  --color-on-primary-container: #FFDAD9;
+
+  --color-secondary: #B4B5BA;
+  --color-secondary-container: #262629;
+  --color-on-secondary-container: #F2F2F5;
+
+  --color-brand-accent-text: #FF898E;
+  --color-logo-plate: #F4F4F6;
+
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B4B5BA' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-brand-red) 85%, transparent);
+  color: #FFFFFF;
+}
+
+@layer components {
+  /* ── Brand Display & Editorial Typography ────────────────────────────── */
+  .brand-display {
+    font-family: var(--font-brand);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 0.94;
+  }
+
+  .brand-heading {
+    font-family: var(--font-brand);
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+
+  .brand-title {
+    font-family: var(--font-brand);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+  }
+
+  .brand-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-brand-accent-text);
+  }
+
+  .brand-rule {
+    display: inline-block;
+    width: 28px;
+    height: 3.5px;
+    border-radius: var(--shape-full);
+    background: var(--color-brand-red);
+    flex-shrink: 0;
+  }
+
+  /* ── Isogrid Geometric Flair (per FRC 2064 Branding Standards) ───────── */
+  .flair-iso {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='90' viewBox='0 0 104 90'%3E%3Cdefs%3E%3Cg id='h' stroke='%23000' stroke-width='0.9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolygon points='0,-30 26,-15 26,15 0,30 -26,15 -26,-15'/%3E%3Cline x1='0' y1='-3' x2='0' y2='-30'/%3E%3Cline x1='2.6' y1='-1.5' x2='26' y2='-15'/%3E%3Cline x1='2.6' y1='1.5' x2='26' y2='15'/%3E%3Cline x1='0' y1='3' x2='0' y2='30'/%3E%3Cline x1='-2.6' y1='1.5' x2='-26' y2='15'/%3E%3Cline x1='-2.6' y1='-1.5' x2='-26' y2='-15'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23h' transform='translate(0,-15)'/%3E%3Cuse href='%23h' transform='translate(52,-15)'/%3E%3Cuse href='%23h' transform='translate(104,-15)'/%3E%3Cuse href='%23h' transform='translate(26,30)'/%3E%3Cuse href='%23h' transform='translate(78,30)'/%3E%3Cuse href='%23h' transform='translate(0,75)'/%3E%3Cuse href='%23h' transform='translate(52,75)'/%3E%3Cuse href='%23h' transform='translate(104,75)'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='90' viewBox='0 0 104 90'%3E%3Cdefs%3E%3Cg id='h' stroke='%23000' stroke-width='0.9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolygon points='0,-30 26,-15 26,15 0,30 -26,15 -26,-15'/%3E%3Cline x1='0' y1='-3' x2='0' y2='-30'/%3E%3Cline x1='2.6' y1='-1.5' x2='26' y2='-15'/%3E%3Cline x1='2.6' y1='1.5' x2='26' y2='15'/%3E%3Cline x1='0' y1='3' x2='0' y2='30'/%3E%3Cline x1='-2.6' y1='1.5' x2='-26' y2='15'/%3E%3Cline x1='-2.6' y1='-1.5' x2='-26' y2='-15'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23h' transform='translate(0,-15)'/%3E%3Cuse href='%23h' transform='translate(52,-15)'/%3E%3Cuse href='%23h' transform='translate(104,-15)'/%3E%3Cuse href='%23h' transform='translate(26,30)'/%3E%3Cuse href='%23h' transform='translate(78,30)'/%3E%3Cuse href='%23h' transform='translate(0,75)'/%3E%3Cuse href='%23h' transform='translate(52,75)'/%3E%3Cuse href='%23h' transform='translate(104,75)'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: repeat;
+            mask-repeat: repeat;
+    -webkit-mask-size: 104px 90px;
+            mask-size: 104px 90px;
+    background-color: color-mix(in srgb, var(--color-brand-charcoal) 18%, transparent);
+  }
+
+  .flair-iso-on-dark {
+    background-color: rgb(255 255 255 / 0.11);
+  }
+
+  .flair-iso-on-red {
+    background-color: rgb(255 255 255 / 0.16);
+  }
+
+  .flair-iso-subtle {
+    background-color: color-mix(in srgb, var(--color-on-surface) 7%, transparent);
+  }
+
+  /* ── Marketing Hero & CTA Surfaces (borderless M3E) ──────────────────── */
+  .brand-hero-band {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--shape-xl);
+    background: #141416;
+    color: #FFFFFF;
+  }
+
+  .brand-hero-glow {
+    position: absolute;
+    pointer-events: none;
+    border-radius: var(--shape-full);
+    background: radial-gradient(circle, rgb(205 32 48 / 0.28) 0%, rgb(205 32 48 / 0) 70%);
+  }
+
+  .brand-cta-band {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--shape-xl);
+    background: var(--color-brand-red);
+    color: #FFFFFF;
+  }
+
+  /* ── Brand Button Contrast Refinements ───────────────────────────────── */
+  .btn-filled:hover:not(:disabled) {
+    background: var(--color-brand-red-deep);
+  }
+
+  .btn-text {
+    color: var(--color-brand-accent-text);
+  }
+
+  .btn-on-dark {
+    background: rgb(255 255 255 / 0.12);
+    color: #FFFFFF;
+  }
+
+  .btn-on-dark:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .btn-on-dark:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+  }
+
+  .btn-white {
+    background: #FFFFFF;
+    color: #18181A;
+  }
+
+  .btn-white:hover:not(:disabled) {
+    background: #F4F4F6;
+  }
+
+  .btn-white:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+  }
+
+  .btn-on-brand {
+    background: rgb(0 0 0 / 0.22);
+    color: #FFFFFF;
+  }
+
+  .btn-on-brand:hover:not(:disabled) {
+    background: rgb(0 0 0 / 0.34);
+  }
+
+  .btn-on-brand:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+  }
+
+  /* ── Scrolling Sponsor Marquee & Theme-Safe Logo Plates ──────────────── */
+  @keyframes brand-marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .brand-marquee-window {
+    position: relative;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .brand-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 14px;
+    animation: brand-marquee-scroll 34s linear infinite;
+  }
+
+  .brand-marquee-window:hover .brand-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: auto;
+      justify-content: center;
+    }
+  }
+
+  .brand-logo-plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--shape-l);
+    background: var(--color-logo-plate);
+    transition: transform var(--dur-fast-spatial) var(--ease-fast-spatial);
+  }
+
+  .brand-logo-plate:hover {
+    transform: translateY(-2px);
+  }
+}

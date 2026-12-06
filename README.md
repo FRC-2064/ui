@@ -13,9 +13,9 @@ Google Health-inspired **Material 3 Expressive** design system and Svelte 5 comp
 Install from a GitHub release tarball (works in both `npm` and `bun` with no build step required):
 
 ```bash
-npm install https://github.com/FRC-2064/ui/releases/download/v1.0.0/frc2064-ui-1.0.0.tgz
+npm install https://github.com/FRC-2064/ui/releases/download/v1.1.0/frc2064-ui-1.1.0.tgz
 # or via git specifier (npm):
-npm install github:FRC-2064/ui#v1.0.0
+npm install github:FRC-2064/ui#v1.1.0
 ```
 
 `svelte`, `tailwindcss` (v4), and `lucide-svelte` are peer dependencies supplied by the consuming app.
@@ -28,6 +28,18 @@ Add two lines to the app's stylesheet:
 ```
 
 `ui.css` carries its own `@source` directive so Tailwind v4 scans this package automatically.
+
+### Public Marketing Websites (`2064.team`)
+
+For public-facing Team 2064 sites that pair the borderless M3 Expressive surface system with the official **Panther Red (`#CD2030`) + Charcoal (`#414143`) + Roboto** brand identity (including `.flair-iso` isogrid texture and `.brand-marquee-*` sponsor rails), layer `brand.css` right after `ui.css`:
+
+```css
+@import "tailwindcss";
+@import "@frc2064/ui/ui.css";
+@import "@frc2064/ui/brand.css";
+```
+
+And load `Roboto Flex` + `Roboto` + `JetBrains Mono` via `<link>` or `@import "@frc2064/ui/fonts-brand.css";`.
 
 ## Fonts
 

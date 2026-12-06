@@ -117,3 +117,19 @@ Canonical visual specification for **FRC Team 2064** web applications ([Cacao](h
 - **Responsive shell:** `SiteHeader` (`md+`) + `BottomNav` (`<md`) inside `.app-shell` (which adds bottom safe-area clearance automatically).
 - **Touch targets:** `@media (pointer: coarse)` automatically lifts interactive controls to `40px–48px` minimum hit areas without inflating desktop density.
 - **Keyboard & Focus:** Every interactive primitive ships `:focus-visible` `2px solid var(--color-primary)` rings; `M3Modal` and `M3Drawer` trap Tab focus, mark background siblings `inert`, close on `Escape`, and restore focus to the trigger element on close.
+
+---
+
+## 7. Dashboard Mode vs. Public Website Mode (`brand.css`)
+
+`@frc2064/ui` serves two distinct surfaces of Team 2064 from one shared component library:
+
+| Mode | Where Used | Stylesheets | Typography | Primary Accent | Surface Neutral |
+|---|---|---|---|---|---|
+| **Dashboard (default)** | Cacao, Banyan, internal ops tools | `@frc2064/ui/ui.css` | `Google Sans Flex` + `JetBrains Mono` | Cool Google Health Blue (`#A8C7FA` / `#0B57D0`); Panther Red on logo lockup only | Cool graphite (`#131314`) / cool daylight (`#F3F6FA`) |
+| **Public Website (`brand.css`)** | `2064.team`, `docs.2064.team`, outreach sites | `@frc2064/ui/ui.css` **+** `@frc2064/ui/brand.css` | `Roboto Flex` + `Roboto` (`Roboto Black Italic` display/section headings) + `JetBrains Mono` | **Panther Red** (`#CD2030` fills, `#FF898E` dark accent ink, `#5C0E17`/`#FDE7EA` tonal containers) | Neutral charcoal (`#121213`, grounded in `#414143`) / crisp studio light (`#F4F4F6`) |
+
+**Shared invariants in both modes:**
+- Borderless M3 Expressive tonal elevation (zero `1px` card/list/header borders, zero card drop shadows).
+- Same shape scale (`20px` cards, `28px` hero/modal/CTA bands, `999px` pill controls), spring motion, accessible focus trapping, and viewport load-in reveals.
+- Website-only brand helpers shipped in `brand.css`: `.brand-display`, `.brand-heading`, `.brand-title`, `.brand-eyebrow`, `.brand-rule`, `.flair-iso` (embedded `#414143` geometric isogrid pattern), `.brand-hero-band`, `.brand-cta-band`, `.btn-on-dark`, `.btn-white`, `.btn-on-brand`, `.brand-marquee-window` / `.brand-marquee-track`, and `.brand-logo-plate`.

@@ -1,6 +1,6 @@
 {
   "name": "@frc2064/ui",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Google Health-inspired Material 3 Expressive design system & Svelte 5 component library for FRC Team 2064",
   "license": "MIT",
   "repository": {
@@ -25,6 +25,8 @@
     },
     "./ui.css": "./dist/styles/ui.css",
     "./fonts.css": "./dist/styles/fonts.css",
+    "./brand.css": "./dist/styles/brand.css",
+    "./fonts-brand.css": "./dist/styles/fonts-brand.css",
     "./DESIGN.md": "./DESIGN.md",
     "./AGENTS.md": "./AGENTS.md",
     "./motion": {

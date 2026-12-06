@@ -22,6 +22,7 @@
 - **NO Roboto, NO ALL-CAPS eyebrows, NO italic display headings.** Use calm sentence-case **Google Sans Flex** (`.type-display`, `.type-headline`, `.type-title`, `.type-body`, `.type-label`) and `.type-num` on every number. Keep `JetBrains Mono` (`.type-mono`) strictly for code, slugs, branches, model IDs, and JSON.
 - **NO Panther Red (`#CD2030`) on UI controls, badges, active tabs, or focus rings.** Reserve `.brand-mark` / `#CD2030` exclusively for the 2064 crest/wordmark lockup.
 - **NO outlined status chips and NO emojis as UI icons.** Use filled `StatusPill` variants (`success`, `warning`, `error`, `info`, `primary`, `teal`, `violet`, `neutral`) and `lucide-svelte` vector icons.
+- **NO `auto` tracks in `DataGrid` `gridTemplate`.** Because each `SegmentedRow` is an independent CSS Grid, an `auto` column computes different widths per row and misaligns columns. Always use fixed `px` or `minmax(0, Nfr)` tracks (e.g. `172px` for an Actions column).
 - **NO app-local `.panel`, `.banner-*`, `.table-input`, `.m3-checkbox`, or `.hero-surface` CSS.** Use the library components (`Card`, `Banner`, `M3Input`, `Checkbox`, `Switch`, `HeroBand`). If a pattern genuinely repeats across apps, add it upstream in `@frc2064/ui`.
 - **NO custom chart animation timers or counting-number gimmicks.** `RingGauge`, `ProgressTile`, `RangeMeter`, `CapsuleBarChart`, `Sparkline`, and `ProportionBar` ship built-in viewport-triggered Google Health sweep-in animations (`animate={true}` by default, `prefers-reduced-motion` aware). Keep numerals calm and steady while strokes/fills sweep in.
 
@@ -199,3 +200,12 @@ Before finishing any UI change, verify all 8 checks:
 6. **Panther Red discipline:** `#CD2030` appears only on the 2064 logo lockup.
 7. **Accessibility:** Visible keyboard focus rings, icon-only buttons carry `title` + `aria-label`, dialogs use `M3Modal` / `M3Drawer` (built-in focus trap + Escape).
 8. **Typecheck & tests:** Run `npm run check` and `npm test`.
+
+---
+
+## 6. Public Marketing Websites (`@frc2064/ui/brand.css`)
+
+For public-facing FRC 2064 sites (`2064.team`, `docs.2064.team`, outreach sites), layer `@frc2064/ui/brand.css` right after `@frc2064/ui/ui.css` and load `Roboto Flex` + `Roboto` (`@frc2064/ui/fonts-brand.css`):
+
+- **Allowed in website mode:** Panther Red (`#CD2030`) on primary CTAs, active nav pills, and `.brand-rule` accents; **`Roboto Black Italic`** (`.brand-display`, `.brand-heading`, `.brand-title`) on display/section headings and robot names; subtle `.flair-iso` geometric isogrid pattern on hero, CTA, and footer bands; `.brand-marquee-window` / `.brand-marquee-track` scrolling sponsor rails; `.brand-logo-plate` theme-safe logo frames.
+- **Still strictly enforced:** Zero `1px` card/list/header borders, zero card drop shadows, borderless tonal surfaces, sentence-case buttons & nav pills (no ALL-CAPS italic buttons), `Roboto Regular (400)` / `Medium (500)` for body and captions (never `300` Light on small UI copy), and Dark + Light parity.
