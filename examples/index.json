@@ -3,6 +3,7 @@
   "examples": [
     { "name": "cacao-preview", "title": "Cacao composite preview", "blurb": "Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finance & operations.", "capture": "element" },
     { "name": "banyan-preview", "title": "Banyan composite preview", "blurb": "Mission control ring gauge, 14-day capsule bars, student cap range meters, system status tiles, and expandable activity stream.", "capture": "element" },
+    { "name": "landscapes", "title": "Dashboard landscapes", "blurb": "Each app pairs a responsive landscape with a circular mark drawn from the same scene.", "capture": "element" },
     { "name": "type", "title": "Type", "blurb": "Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono for code.", "capture": "element" },
     { "name": "buttons", "title": "Buttons", "blurb": "Seven tonal emphasis levels, press corner-morph physics, and icon buttons.", "capture": "element" },
     { "name": "chips", "title": "Status pills", "blurb": "Filled semantic pills that auto-recess inside cards — zero outlined chips.", "capture": "element" },

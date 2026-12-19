@@ -83,9 +83,9 @@ vector ever turns up, replacing that one file is the whole migration.
 
 The package publishes `dist/`, built by `svelte-package` (`npm run build`).
 It is not committed — `prepack` and `prepare` both run the build, so a
-tarball and a `github:` install produce it alike. `examples/`, `media/`,
-`scripts/` and the tests are all outside the `files` list, so none of them
-reach a consumer.
+tarball and a `github:` install produce it alike. The package includes the
+landscape gallery preview referenced by `DESIGN.md`. Other examples, media,
+scripts and tests stay in the repository.
 
 `tsconfig.json` pins `target` and `module` explicitly rather than inheriting
 them. It extends `.svelte-kit/tsconfig.json`, which `svelte-kit sync`

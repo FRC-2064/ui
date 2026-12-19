@@ -8,7 +8,7 @@
     M3Modal,
     M3Select,
     MetricTile,
-    PageHeader,
+    LandscapeBand,
     ProgressTile,
     Sparkline,
     StatusPill,
@@ -307,11 +307,12 @@
 </script>
 
 <div class="space-y-6">
-  <PageHeader
+  <LandscapeBand
     title="Expenses & balances"
-    stat="$21,230 across 2 accounts · 2026–2027 season"
+    variant="cacao"
+    description="$21,230 across 2 accounts · 2026–2027 season"
   >
-    {#snippet actions()}
+    <div class="flex flex-wrap items-center gap-2">
       <button type="button" class="btn btn-tonal" onclick={syncBank}>
         <RefreshCw size={16} aria-hidden="true" />
         <span>Sync bank</span>
@@ -320,8 +321,8 @@
         <Plus size={18} aria-hidden="true" />
         <span>New request</span>
       </button>
-    {/snippet}
-  </PageHeader>
+    </div>
+  </LandscapeBand>
 
   <div class="grid gap-3 sm:grid-cols-3">
     <MetricTile

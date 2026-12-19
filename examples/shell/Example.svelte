@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BottomNav, SiteHeader, StatusPill, ThemeToggle, createTheme, type NavItem } from '$lib/index';
+  import { BottomNav, LandscapeMark, SiteHeader, StatusPill, ThemeToggle, createTheme, type NavItem } from '$lib/index';
   import { LayoutDashboard, Users, Wallet, GitBranch } from 'lucide-svelte';
 
   let { theme = createTheme({ key: 'ui_demo_theme' }) } = $props();
@@ -17,12 +17,13 @@
 <SiteHeader {items} {pathname}>
   {#snippet brand()}
     <a href="/" class="flex items-center gap-2.5 no-underline" style="color: var(--color-on-surface)">
-      <span class="brand-mark">2064</span>
+      <LandscapeMark />
+      <span class="brand-mark type-num">2064</span>
       <span class="type-title">UI Library</span>
     </a>
   {/snippet}
   {#snippet actions()}
-    <StatusPill tone="success" size="sm">v1.0</StatusPill>
+    <StatusPill tone="success" size="sm"><span class="type-num">v1.2</span></StatusPill>
     <ThemeToggle {theme} />
   {/snippet}
 </SiteHeader>

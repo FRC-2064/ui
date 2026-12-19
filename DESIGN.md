@@ -133,3 +133,67 @@ Canonical visual specification for **FRC Team 2064** web applications ([Cacao](h
 - Borderless M3 Expressive tonal elevation (zero `1px` card/list/header borders, zero card drop shadows).
 - Same shape scale (`20px` cards, `28px` hero/modal/CTA bands, `999px` pill controls), spring motion, accessible focus trapping, and viewport load-in reveals.
 - Website-only brand helpers shipped in `brand.css`: `.brand-display`, `.brand-heading`, `.brand-title`, `.brand-eyebrow`, `.brand-rule`, `.flair-iso` (embedded `#414143` geometric isogrid pattern), `.brand-hero-band`, `.brand-cta-band`, `.btn-on-dark`, `.btn-white`, `.btn-on-brand`, `.brand-marquee-window` / `.brand-marquee-track`, and `.brand-logo-plate`.
+
+---
+
+## 8. Botanical dashboard artwork
+
+Pair an overview banner with a circular app mark. Draw the plant the app is named for. Keep Canopy’s original pines. Use a different silhouette for each plant so the marks remain recognizable without color. Keep equipment, interface symbols, lettering and metrics out of the drawing.
+
+![Five landscape banners paired with their circular marks](examples/landscapes/preview.png)
+
+| `variant` | Distinguishing shape | Palette |
+|---|---|---|
+| `canopy` (default) | Layered pine forest and pointed peaks | Blue and deep teal |
+| `cacao` | Ribbed cacao pods hanging from a leafy branch | Amber and cocoa |
+| `bromeliad` | Arching rosette with a central flower spike | Violet and pink |
+| `liana` | Twisting vine with alternating broad leaves | Jade and mint |
+| `banyan` | Wide crown, branching trunk and aerial roots | Indigo and periwinkle |
+
+### Composition
+
+- Start with a 720 × 220 SVG. Use a soft sky, a round sun, a few flat layers of distant terrain and one clear foreground plant. Keep fine details sparse. Use the `--color-landscape-*` roles from `ui.css` for both themes.
+- Place the main silhouette near the right edge, around x = 640. The artwork fades out toward the text and crops from the left in narrow containers. Keep the plant recognizable at 390px and 1280px and check longer titles and wrapped actions in both themes.
+- Simplify the same plant for a square 512 × 512 SVG. Keep its defining shape inside the central circle and extend the sky and ground to every edge. Check the circular crop at 32px and the favicon at 16px. Use a stable palette in standalone icons so they also work outside the app.
+- Keep the 2064 wordmark separate. Give the home link a clear accessible name. Leave `LandscapeMark` decorative beside visible text, or pass `alt` when it stands alone.
+
+### Overview with a home link and an action
+
+```svelte
+<script lang="ts">
+  import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
+
+  const variant = 'cacao';
+</script>
+
+<!-- Place this link in the SiteHeader brand snippet. -->
+<a href="/dashboard" class="flex items-center gap-2">
+  <LandscapeMark {variant} />
+  <span class="type-title">Cacao</span>
+</a>
+
+<!-- Use as the page's h1. Actions wrap below the description. -->
+<LandscapeBand {variant} title="Dashboard" description="Income and expenses">
+  <div class="flex flex-wrap gap-2">
+    <a href="/money" class="btn btn-tonal">View expenses</a>
+  </div>
+</LandscapeBand>
+```
+
+### A compact card without a second heading
+
+```svelte
+<script lang="ts">
+  import { Card, LandscapeScene } from '@frc2064/ui';
+</script>
+
+<Card class="@container relative overflow-hidden">
+  <LandscapeScene variant="liana" class="opacity-75" />
+  <div class="relative">
+    <p class="type-label">Match time</p>
+    <p class="type-metric-hero type-num">1:42</p>
+  </div>
+</Card>
+```
+
+Use `@frc2064/ui/landscapes/<variant>.svg` for the favicon and as the source for manifest and home-screen icons. Keep the square source intact for operating-system masks. To add a plant, create its scene and icon in `src/lib/landscapes`, register both and the ambient tone in the landscape components, then add a gallery entry in `examples/landscapes/Example.svelte`.

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Cacao</title>
+  <rect width="512" height="512" fill="#ffe8c9"/>
+  <circle cx="365" cy="181" r="67" fill="#ffae3f"/>
+  <path fill="#eda873" d="M0 309Q131 204 265 279T512 241V512H0Z"/>
+  <path fill="#c4724b" d="M0 300Q225 305 319 409L512 328V512H0Z"/>
+  <path fill="#87463c" d="M0 512Q240 317 512 290V512Z"/>
+  <g fill="#522d34">
+    <path d="M256 161Q191 58 80 136Q137 216 246 169Q248 183 229 203L256 210Q267 188 272 166Q328 164 359 91Q293 70 256 161Z"/>
+    <g transform="translate(243 173) rotate(14)">
+      <path d="M0 0C-114 8-99 169 0 266C99 169 114 8 0 0Z"/>
+      <path fill="#ffc65a" d="M0 27Q-104 88 0 225Q-49 94 0 27M8 27Q102 88 8 225Q55 94 8 27"/>
+    </g>
+  </g>
+</svg>

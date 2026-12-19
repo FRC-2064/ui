@@ -182,6 +182,60 @@
   color-scheme: light;
 }
 
+/* LandscapeBand artwork follows the same color-scheme as its host surface. */
+[data-landscape] {
+  --color-landscape-base: var(--color-ambient-blue);
+  --color-landscape-sky: light-dark(#b7dfff, #223c5d);
+  --color-landscape-sun: light-dark(#ffc65a, #ffe5ab);
+  --color-landscape-mist: light-dark(#ffffffce, #b2d7ff54);
+  --color-landscape-far: light-dark(#a1c8ec, #345578);
+  --color-landscape-middle: light-dark(#73b6ce, #2f6377);
+  --color-landscape-ridge: light-dark(#438aa2, #377f89);
+  --color-landscape-forest: light-dark(#17687a, #164f63);
+  --color-landscape-foreground: light-dark(#103e59, #092537);
+}
+
+[data-landscape="banyan"] {
+  --color-landscape-sky: light-dark(#c1cafa, #28295c);
+  --color-landscape-sun: light-dark(#fff1bb, #ffedb5);
+  --color-landscape-far: light-dark(#a0ade4, #454781);
+  --color-landscape-middle: light-dark(#7d91d2, #5966a3);
+  --color-landscape-ridge: light-dark(#5675b1, #697fcc);
+  --color-landscape-forest: light-dark(#3a528b, #353d79);
+  --color-landscape-foreground: light-dark(#1c315f, #131733);
+}
+
+[data-landscape="cacao"] {
+  --color-landscape-base: var(--color-surface-container);
+  --color-landscape-sky: light-dark(#ffdeb4, #594037);
+  --color-landscape-far: light-dark(#f4c38f, #835345);
+  --color-landscape-middle: light-dark(#e89a6e, #985f4a);
+  --color-landscape-ridge: light-dark(#be7050, #af7959);
+  --color-landscape-forest: light-dark(#8d4f41, #623c37);
+  --color-landscape-foreground: light-dark(#543139, #321f29);
+}
+
+[data-landscape="bromeliad"] {
+  --color-landscape-bloom: light-dark(#bd467e, #f292b3);
+  --color-landscape-base: var(--color-ambient-violet);
+  --color-landscape-sky: light-dark(#f3ccf0, #4a345a);
+  --color-landscape-far: light-dark(#d7b8ea, #714c84);
+  --color-landscape-middle: light-dark(#bb91d5, #795198);
+  --color-landscape-ridge: light-dark(#956eb9, #9163af);
+  --color-landscape-forest: light-dark(#64438e, #533573);
+  --color-landscape-foreground: light-dark(#39295d, #271c40);
+}
+
+[data-landscape="liana"] {
+  --color-landscape-base: var(--color-ambient-teal);
+  --color-landscape-sky: light-dark(#bcebd9, #204845);
+  --color-landscape-far: light-dark(#a0d7c3, #32625e);
+  --color-landscape-middle: light-dark(#75bea6, #37766c);
+  --color-landscape-ridge: light-dark(#43977d, #438f81);
+  --color-landscape-forest: light-dark(#23664f, #1c5348);
+  --color-landscape-foreground: light-dark(#103e39, #082d2b);
+}
+
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
     --ease-emphasized: linear(

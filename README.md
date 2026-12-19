@@ -13,9 +13,9 @@ Google Health-inspired **Material 3 Expressive** design system and Svelte 5 comp
 Install from a GitHub release tarball (works in both `npm` and `bun` with no build step required):
 
 ```bash
-npm install https://github.com/FRC-2064/ui/releases/download/v1.1.0/frc2064-ui-1.1.0.tgz
+npm install https://github.com/FRC-2064/ui/releases/download/v1.2.0/frc2064-ui-1.2.0.tgz
 # or via git specifier (npm):
-npm install github:FRC-2064/ui#v1.1.0
+npm install github:FRC-2064/ui#v1.2.0
 ```
 
 `svelte`, `tailwindcss` (v4), and `lucide-svelte` are peer dependencies supplied by the consuming app.
@@ -70,11 +70,32 @@ Prevent first-paint flash by running `prepaint(key)` (or its inline equivalent i
 
 ## Component Overview
 
-- **Surfaces & Structure:** `Card`, `HeroBand`, `PageHeader`, `SectionHeader`, `WavyDivider`, `EmptyState`, `SiteHeader`, `BottomNav`, `ScrollToTop`
+- **Surfaces & Structure:** `Card`, `HeroBand`, `LandscapeBand`, `LandscapeScene`, `LandscapeMark`, `PageHeader`, `SectionHeader`, `WavyDivider`, `EmptyState`, `SiteHeader`, `BottomNav`, `ScrollToTop`
 - **Lists & Filtering:** `SegmentedList`, `SegmentedRow`, `DataGrid`, `FilterBar`, `FilterPopover`, `SegmentedToggle`
 - **Metrics & Data-Viz:** `MetricTile`, `ProgressTile`, `RingGauge`, `RangeMeter`, `CapsuleBarChart`, `Sparkline`, `StatusTile`, `ProportionBar`
 - **Controls & Forms:** `M3Input`, `M3Select`, `M3Textarea`, `Switch`, `Checkbox`, `Fab`, `ThemeToggle`, `ThemePicker`
 - **Feedback & Overlays:** `StatusPill`, `Banner`, `Avatar`, `CodeBlock`, `M3Modal`, `M3Drawer`, `Toast`
+
+## Dashboard landscapes
+
+Use the same `variant` on the header mark and the overview band. Choose `canopy` (default), `cacao`, `bromeliad`, `liana`, or `banyan`. See [the plant gallery and drawing guidelines](DESIGN.md#8-botanical-dashboard-artwork) for examples.
+
+```svelte
+<script lang="ts">
+  import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
+</script>
+
+<a href="/" class="flex items-center gap-2">
+  <LandscapeMark variant="cacao" />
+  <span class="type-title">Cacao</span>
+</a>
+
+<LandscapeBand variant="cacao" title="Dashboard" description="Season finances">
+  <a href="/money" class="btn btn-tonal">View expenses</a>
+</LandscapeBand>
+```
+
+`LandscapeBand` provides the page heading and accepts optional actions as children. Its illustration adapts to the width of the band and the active theme. `LandscapeMark` crops the app icon to a circle, defaults to 32px, and accepts `size` and `alt`. Supply `alt` when the mark is the only label. For artwork alone, place `<LandscapeScene variant="liana" />` in a `relative @container overflow-hidden` card with its content positioned above it. The square originals are available for favicons and install icons at `@frc2064/ui/landscapes/<variant>.svg`.
 
 ## Using `AGENTS.md` in Consumer Repos
 

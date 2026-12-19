@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Banyan</title>
+  <rect width="512" height="512" fill="#dce3ff"/>
+  <circle cx="359" cy="169" r="68" fill="#ffcf70"/>
+  <path fill="#a0ade4" d="M0 329Q116 218 289 303T512 208V512H0Z"/>
+  <path fill="#5675b1" d="M0 329Q215 308 512 412V512H0Z"/>
+  <path fill="#3a528b" d="M0 415Q247 345 512 356V512H0Z"/>
+  <path fill="#1c315f" d="M126 242Q41 209 130 158Q144 117 179 133Q225 60 303 127Q359 120 365 176Q443 244 337 251L273 314Q258 373 332 404H146Q226 368 203 314L145 244V313H126ZM189 240L229 285V237ZM263 240V283L307 240ZM335 239V323H353V239Z" fill-rule="evenodd"/>
+</svg>

@@ -174,6 +174,27 @@
 
 ---
 
+### 3.5 Botanical dashboard identity
+
+Pair `LandscapeMark` in the `SiteHeader` brand snippet with `LandscapeBand` in place of the overview `PageHeader`. Use the same variant for both. Each design depicts its namesake plant, with pines for Canopy. Keep tools, robots, cameras and other activity symbols out of the art. Preserve a separate 2064 wordmark.
+
+```svelte
+<script lang="ts">
+  import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
+</script>
+
+<a href="/" class="flex items-center gap-2">
+  <LandscapeMark variant="bromeliad" />
+  <span class="type-title">Bromeliad</span>
+</a>
+
+<LandscapeBand variant="bromeliad" title="Pit dashboard" description="Competition schedule" />
+```
+
+For a dense board, use `LandscapeScene` behind existing content in a positioned, clipped card. See **DESIGN.md §8** for all five plant pairs, compact usage and icon export guidance. Verify the mark at 32px and check that the plant stays visible without obscuring text or actions at phone and desktop widths.
+
+---
+
 ## 4. Button Emphasis Hierarchy
 
 Use one primary button per header/modal. Pair it with calmer tonal or text controls:

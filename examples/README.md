@@ -14,6 +14,7 @@ examples or `examples/index.json`, not this file.
 
 - [Cacao composite preview](#cacao-composite-preview) — Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finance & operations.
 - [Banyan composite preview](#banyan-composite-preview) — Mission control ring gauge, 14-day capsule bars, student cap range meters, system status tiles, and expandable activity stream.
+- [Dashboard landscapes](#dashboard-landscapes) — Each app pairs a responsive landscape with a circular mark drawn from the same scene.
 - [Type](#type) — Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono for code.
 - [Buttons](#buttons) — Seven tonal emphasis levels, press corner-morph physics, and icon buttons.
 - [Status pills](#status-pills) — Filled semantic pills that auto-recess inside cards — zero outlined chips.
@@ -50,7 +51,7 @@ Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finan
     M3Modal,
     M3Select,
     MetricTile,
-    PageHeader,
+    LandscapeBand,
     ProgressTile,
     Sparkline,
     StatusPill,
@@ -349,11 +350,12 @@ Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finan
 </script>
 
 <div class="space-y-6">
-  <PageHeader
+  <LandscapeBand
     title="Expenses & balances"
-    stat="$21,230 across 2 accounts · 2026–2027 season"
+    variant="cacao"
+    description="$21,230 across 2 accounts · 2026–2027 season"
   >
-    {#snippet actions()}
+    <div class="flex flex-wrap items-center gap-2">
       <button type="button" class="btn btn-tonal" onclick={syncBank}>
         <RefreshCw size={16} aria-hidden="true" />
         <span>Sync bank</span>
@@ -362,8 +364,8 @@ Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finan
         <Plus size={18} aria-hidden="true" />
         <span>New request</span>
       </button>
-    {/snippet}
-  </PageHeader>
+    </div>
+  </LandscapeBand>
 
   <div class="grid gap-3 sm:grid-cols-3">
     <MetricTile
@@ -668,7 +670,7 @@ Mission control ring gauge, 14-day capsule bars, student cap range meters, syste
     Card,
     CodeBlock,
     MetricTile,
-    PageHeader,
+    LandscapeBand,
     ProportionBar,
     RangeMeter,
     RingGauge,
@@ -853,11 +855,12 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
 </script>
 
 <div class="space-y-6">
-  <PageHeader
+  <LandscapeBand
+    variant="banyan"
     title="Banyan mission control"
     description="Live Vertex AI telemetry, student caps, and #banyan forum activity for FRC-2064."
   >
-    {#snippet actions()}
+    <div class="flex flex-wrap items-center gap-2">
       <button type="button" class="btn btn-tonal" onclick={syncGitHubOrg}>
         <RefreshCw size={16} aria-hidden="true" />
         <span>Sync GitHub org</span>
@@ -874,8 +877,8 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
           <span>Emergency pause</span>
         </button>
       {/if}
-    {/snippet}
-  </PageHeader>
+    </div>
+  </LandscapeBand>
 
   {#snippet resumeBannerAction()}
     <button type="button" class="btn btn-sm btn-filled" onclick={togglePause}>
@@ -1137,6 +1140,37 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
 ```
 
 [banyan-preview/Example.svelte](banyan-preview/Example.svelte)
+
+## Dashboard landscapes
+
+Each app pairs a responsive landscape with a circular mark drawn from the same scene.
+
+![Dashboard landscapes](landscapes/preview.png)
+
+```svelte
+<script lang="ts">
+  import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
+
+  const apps = [
+    { variant: 'canopy', title: 'Canopy', description: 'Discord bot and calendar sync' },
+    { variant: 'cacao', title: 'Cacao', description: 'Income and expenses' },
+    { variant: 'bromeliad', title: 'Bromeliad', description: 'Match footage and scouting' },
+    { variant: 'liana', title: 'Liana', description: 'Robot controls and telemetry' },
+    { variant: 'banyan', title: 'Banyan', description: 'Code reviews and agent activity' }
+  ] as const;
+</script>
+
+<div class="space-y-3">
+  {#each apps as app (app.variant)}
+    <div class="flex items-center gap-3 sm:gap-6">
+      <LandscapeMark variant={app.variant} size={56} />
+      <LandscapeBand {...app} class="min-w-0 flex-1" />
+    </div>
+  {/each}
+</div>
+```
+
+[landscapes/Example.svelte](landscapes/Example.svelte)
 
 ## Type
 
@@ -2765,7 +2799,7 @@ Borderless SiteHeader on desktop, BottomNav on phones.
 
 ```svelte
 <script lang="ts">
-  import { BottomNav, SiteHeader, StatusPill, ThemeToggle, createTheme, type NavItem } from '@frc2064/ui';
+  import { BottomNav, LandscapeMark, SiteHeader, StatusPill, ThemeToggle, createTheme, type NavItem } from '@frc2064/ui';
   import { LayoutDashboard, Users, Wallet, GitBranch } from 'lucide-svelte';
 
   let { theme = createTheme({ key: 'ui_demo_theme' }) } = $props();
@@ -2783,12 +2817,13 @@ Borderless SiteHeader on desktop, BottomNav on phones.
 <SiteHeader {items} {pathname}>
   {#snippet brand()}
     <a href="/" class="flex items-center gap-2.5 no-underline" style="color: var(--color-on-surface)">
-      <span class="brand-mark">2064</span>
+      <LandscapeMark />
+      <span class="brand-mark type-num">2064</span>
       <span class="type-title">UI Library</span>
     </a>
   {/snippet}
   {#snippet actions()}
-    <StatusPill tone="success" size="sm">v1.0</StatusPill>
+    <StatusPill tone="success" size="sm"><span class="type-num">v1.2</span></StatusPill>
     <ThemeToggle {theme} />
   {/snippet}
 </SiteHeader>

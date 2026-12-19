@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Canopy</title>
+  <rect width="512" height="512" fill="#d3eafe"/>
+  <circle cx="348" cy="168" r="66" fill="#ffbf55"/>
+  <path fill="#7ebddc" d="M0 326 128 200l146 140 153-136 85 60v248H0Z"/>
+  <path fill="#268d98" d="M0 276q178 10 334 130l178-107v213H0Z"/>
+  <path fill="#124466" d="M512 303Q334 313 223 390T0 435v77h512Z"/>
+  <path fill="#073858" stroke="#073858" stroke-linejoin="round" stroke-width="16"
+    d="M225 79 151 201h42l-75 112h82v106h50V313h82l-75-112h42Z"/>
+</svg>

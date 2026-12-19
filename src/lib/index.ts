@@ -36,6 +36,9 @@ export {
   type CardPadding,
   type CardTag
 } from './components/Card.svelte';
+export { default as LandscapeScene } from './components/LandscapeScene.svelte';
+export { default as LandscapeBand } from './components/LandscapeBand.svelte';
+export { default as LandscapeMark, type LandscapeVariant } from './components/LandscapeMark.svelte';
 export { default as HeroBand, type HeroTone } from './components/HeroBand.svelte';
 export {
   default as SectionHeader,
