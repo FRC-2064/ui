@@ -140,7 +140,7 @@ Canonical visual specification for **FRC Team 2064** web applications ([Cacao](h
 
 Pair an overview banner with a circular app mark. Draw the plant the app is named for. Keep Canopy’s original pines. Use a different silhouette for each plant so the marks remain recognizable without color. Keep equipment, interface symbols, lettering and metrics out of the drawing.
 
-![Five landscape banners paired with their circular marks](examples/landscapes/preview.png)
+![Seven landscape banners paired with their circular marks](examples/landscapes/preview.png)
 
 | `variant` | Distinguishing shape | Palette |
 |---|---|---|
@@ -149,6 +149,8 @@ Pair an overview banner with a circular app mark. Draw the plant the app is name
 | `bromeliad` | Arching rosette with a central flower spike | Violet and pink |
 | `liana` | Twisting vine with alternating broad leaves | Jade and mint |
 | `banyan` | Wide crown, branching trunk and aerial roots | Indigo and periwinkle |
+| `kapok` | Tall umbrella crown and flared buttress roots | Rainforest green and honey |
+| `rhizome` | Ginger shoot and branching underground stem | Terracotta, plum and gold |
 
 ### Composition
 

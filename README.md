@@ -13,9 +13,9 @@ Google Health-inspired **Material 3 Expressive** design system and Svelte 5 comp
 Install from a GitHub release tarball (works in both `npm` and `bun` with no build step required):
 
 ```bash
-npm install https://github.com/FRC-2064/ui/releases/download/v1.2.0/frc2064-ui-1.2.0.tgz
+npm install https://github.com/FRC-2064/ui/releases/download/v1.3.0/frc2064-ui-1.3.0.tgz
 # or via git specifier (npm):
-npm install github:FRC-2064/ui#v1.2.0
+npm install github:FRC-2064/ui#v1.3.0
 ```
 
 `svelte`, `tailwindcss` (v4), and `lucide-svelte` are peer dependencies supplied by the consuming app.
@@ -78,7 +78,7 @@ Prevent first-paint flash by running `prepaint(key)` (or its inline equivalent i
 
 ## Dashboard landscapes
 
-Use the same `variant` on the header mark and the overview band. Choose `canopy` (default), `cacao`, `bromeliad`, `liana`, or `banyan`. See [the plant gallery and drawing guidelines](DESIGN.md#8-botanical-dashboard-artwork) for examples.
+Use the same `variant` on the header mark and the overview band. Choose `canopy` (default), `cacao`, `bromeliad`, `liana`, `banyan`, `kapok`, or `rhizome`. See [the plant gallery and drawing guidelines](DESIGN.md#8-botanical-dashboard-artwork) for examples.
 
 ```svelte
 <script lang="ts">

@@ -5,7 +5,10 @@
   import bromeliad from '../landscapes/bromeliad.svg';
   import liana from '../landscapes/liana.svg';
 
-  const icons = { canopy, cacao, bromeliad, liana, banyan };
+  import kapok from '../landscapes/kapok.svg';
+  import rhizome from '../landscapes/rhizome.svg';
+
+  const icons = { canopy, cacao, bromeliad, liana, banyan, kapok, rhizome };
   export type LandscapeVariant = keyof typeof icons;
 </script>
 

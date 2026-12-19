@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Rhizome</title>
+  <rect width="512" height="512" fill="#ffe5cb"/>
+  <circle cx="152" cy="167" r="80" fill="#ffb451"/>
+  <path fill="#da8b76" d="M0 264Q99 202 230 253T512 177V512H0Z"/>
+  <path fill="#543755" d="M0 293Q206 330 512 261V512H0Z"/>
+  <path fill="#214f43" d="M241 313V262Q141 252 104 166Q187 161 241 237V182Q168 165 156 93Q224 107 242 164Q242 87 300 48Q310 120 269 168V211Q309 118 404 130Q366 206 269 231V265Q334 193 415 212Q354 277 269 285V313Z"/>
+  <g fill="none" stroke="#ffcb76" stroke-linecap="round">
+    <path stroke-width="40" d="M255 307Q258 351 205 350L157 383L100 375M239 345Q277 397 332 356L398 331M336 359L367 397"/>
+    <path stroke-width="10" d="M171 390L151 418M224 358L212 407M297 382Q298 409 276 441"/>
+  </g>
+</svg>

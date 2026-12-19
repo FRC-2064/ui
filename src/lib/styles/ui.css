@@ -226,6 +226,30 @@
   --color-landscape-foreground: light-dark(#39295d, #271c40);
 }
 
+[data-landscape="kapok"] {
+  --color-landscape-base: var(--color-ambient-teal);
+  --color-landscape-sky: light-dark(#c7eedc, #174850);
+  --color-landscape-sun: light-dark(#ffbf59, #ffda8d);
+  --color-landscape-far: light-dark(#aedfc0, #36635e);
+  --color-landscape-middle: light-dark(#7bc6a8, #427e70);
+  --color-landscape-ridge: light-dark(#58ab87, #489178);
+  --color-landscape-forest: light-dark(#308675, #21665b);
+  --color-landscape-foreground: light-dark(#103f3d, #072d30);
+}
+
+[data-landscape="rhizome"] {
+  --color-landscape-base: var(--color-surface-container);
+  --color-landscape-sky: light-dark(#ffe5cb, #61405a);
+  --color-landscape-sun: light-dark(#ffb451, #ffcf8c);
+  --color-landscape-far: light-dark(#efb79a, #985c66);
+  --color-landscape-middle: light-dark(#da8b76, #bc7267);
+  --color-landscape-ridge: light-dark(#a65f62, #995b59);
+  --color-landscape-forest: light-dark(#66405b, #593651);
+  --color-landscape-foreground: light-dark(#47304e, #301f3a);
+  --color-landscape-leaf: light-dark(#214f43, #a1e4bf);
+  --color-landscape-root: light-dark(#ffcb76, #ffcf8c);
+}
+
 [data-landscape="liana"] {
   --color-landscape-base: var(--color-ambient-teal);
   --color-landscape-sky: light-dark(#bcebd9, #204845);

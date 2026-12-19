@@ -19,7 +19,9 @@
     banyan: 'blue',
     cacao: 'neutral',
     bromeliad: 'violet',
-    liana: 'teal'
+    liana: 'teal',
+    kapok: 'teal',
+    rhizome: 'neutral'
   };
 </script>
 

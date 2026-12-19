@@ -23,7 +23,7 @@
     </a>
   {/snippet}
   {#snippet actions()}
-    <StatusPill tone="success" size="sm"><span class="type-num">v1.2</span></StatusPill>
+    <StatusPill tone="success" size="sm"><span class="type-num">v1.3</span></StatusPill>
     <ThemeToggle {theme} />
   {/snippet}
 </SiteHeader>

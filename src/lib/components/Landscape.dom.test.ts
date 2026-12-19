@@ -4,7 +4,7 @@ import LandscapeBand from './LandscapeBand.svelte';
 import LandscapeMark from './LandscapeMark.svelte';
 import LandscapeScene from './LandscapeScene.svelte';
 
-const variants = ['canopy', 'cacao', 'bromeliad', 'liana', 'banyan'] as const;
+const variants = ['canopy', 'cacao', 'bromeliad', 'liana', 'banyan', 'kapok', 'rhizome'] as const;
 
 describe('dashboard landscapes', () => {
   it('keeps each gradient and tree reference inside its own band', async () => {
@@ -48,14 +48,14 @@ describe('dashboard landscapes', () => {
     const target = document.createElement('div');
     const marks = [
       mount(LandscapeMark, { target }),
-      ...(['bromeliad', 'cacao', 'liana', 'banyan'] as const).map(variant =>
+      ...variants.slice(1).map(variant =>
         mount(LandscapeMark, { target, props: { variant, size: 48, alt: variant } })
       )
     ];
     const icons = [...target.querySelectorAll('img')];
-    expect(new Set(icons.map(icon => icon.src)).size).toBe(5);
-    expect(icons.map(icon => icon.alt)).toEqual(['', 'bromeliad', 'cacao', 'liana', 'banyan']);
-    expect(icons.map(icon => [icon.width, icon.height])).toEqual([[32, 32], [48, 48], [48, 48], [48, 48], [48, 48]]);
+    expect(new Set(icons.map(icon => icon.src)).size).toBe(variants.length);
+    expect(icons.map(icon => icon.alt)).toEqual(['', ...variants.slice(1)]);
+    expect(icons.map(icon => [icon.width, icon.height])).toEqual([[32, 32], ...variants.slice(1).map(() => [48, 48])]);
     for (const mark of marks) await unmount(mark);
   });
 });

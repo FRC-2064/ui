@@ -184,14 +184,14 @@ Pair `LandscapeMark` in the `SiteHeader` brand snippet with `LandscapeBand` in p
 </script>
 
 <a href="/" class="flex items-center gap-2">
-  <LandscapeMark variant="bromeliad" />
-  <span class="type-title">Bromeliad</span>
+  <LandscapeMark variant="kapok" />
+  <span class="type-title">Kapok</span>
 </a>
 
-<LandscapeBand variant="bromeliad" title="Pit dashboard" description="Competition schedule" />
+<LandscapeBand variant="kapok" title="Pit dashboard" description="Competition schedule" />
 ```
 
-For a dense board, use `LandscapeScene` behind existing content in a positioned, clipped card. See **DESIGN.md §8** for all five plant pairs, compact usage and icon export guidance. Verify the mark at 32px and check that the plant stays visible without obscuring text or actions at phone and desktop widths.
+For a dense board, use `LandscapeScene` behind existing content in a positioned, clipped card. See **DESIGN.md §8** for all seven plant pairs, compact usage and icon export guidance. Verify the mark at 32px and check that the plant stays visible without obscuring text or actions at phone and desktop widths.
 
 ---
 
