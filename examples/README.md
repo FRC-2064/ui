@@ -1,16 +1,10 @@
 # Examples
 
-Every example here is a real component that the demo app renders: run
-`npm run dev` and the page at :5174 is exactly this list, in this order.
-The previews are screenshots of that page, so the code below each image
-is the code that produced it.
+If you're trying to figure out how to do something like sort a list of expenses, I'd start with the [Cacao example](#cacao-composite-preview). If you just want to see how one component works, the smaller examples are further down the page.
 
-The sources import from `$lib` because they compile inside this repo;
-the snippets below show the `@frc2064/ui` specifier you would write in an
-app. That is the only difference.
+Run `npm run dev` from the root of this repo and open [the demo](http://localhost:5174) to try these out. The screenshots come from the same files linked below each example. We use `$lib` here so we can edit the components as we go. The snippets use `@frc2064/ui` so you can copy them into your app.
 
-**This file is generated** by `scripts/capture-examples.mjs` -- edit the
-examples or `examples/index.json`, not this file.
+We [generate this page](../CONTRIBUTING.md#updating-the-screenshots) from the examples and [index.json](index.json). Make changes there so they stick around the next time we take screenshots.
 
 - [Cacao composite preview](#cacao-composite-preview) — Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finance & operations.
 - [Banyan composite preview](#banyan-composite-preview) — Mission control ring gauge, 14-day capsule bars, student cap range meters, system status tiles, and expandable activity stream.
@@ -18,12 +12,12 @@ examples or `examples/index.json`, not this file.
 - [Type](#type) — Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono for code.
 - [Buttons](#buttons) — Seven tonal emphasis levels, press corner-morph physics, and icon buttons.
 - [Status pills](#status-pills) — Filled semantic pills that auto-recess inside cards — zero outlined chips.
-- [Surfaces & hero band](#surfaces-hero-band) — Borderless tonal card layering and ambient domain-tinted HeroBand transitions.
+- [Surfaces & hero band](#surfaces--hero-band) — Borderless tonal card layering and ambient domain-tinted HeroBand transitions.
 - [Segmented list](#segmented-list) — Google Health stacked rows (20px outer / 4px inner / 3px gap) with expandable detail and trailing pill CTA.
-- [Responsive DataGrid & filters](#responsive-datagrid-filters) — Borderless sortable multi-column segmented grid replacing bordered tables, paired with FilterBar and FilterPopover.
-- [Metrics, rings & sparklines](#metrics-rings-sparklines) — Bento KPI tiles, filled progress cards, circular ring gauges, status tiles, and proportion ribbons with Google Health load-in motion.
-- [Range meters & capsule bars](#range-meters-capsule-bars) — Target-zone range meters for caps/headroom and stacked pill bar charts with staggered sweep-in and goal-met badges.
-- [Controls & feedback](#controls-feedback) — M3 Expressive switches, checkboxes, banners, avatars, copyable code blocks, wavy dividers, empty states, and FAB.
+- [Responsive DataGrid & filters](#responsive-datagrid--filters) — Borderless sortable multi-column segmented grid replacing bordered tables, paired with FilterBar and FilterPopover.
+- [Metrics, rings & sparklines](#metrics-rings--sparklines) — Bento KPI tiles, filled progress cards, circular ring gauges, status tiles, and proportion ribbons with Google Health load-in motion.
+- [Range meters & capsule bars](#range-meters--capsule-bars) — Target-zone range meters for caps/headroom and stacked pill bar charts with staggered sweep-in and goal-met badges.
+- [Controls & feedback](#controls--feedback) — M3 Expressive switches, checkboxes, banners, avatars, copyable code blocks, wavy dividers, empty states, and FAB.
 - [Inputs](#inputs) — Filled tonal M3Input, M3Select, and M3Textarea with helper and validation states.
 - [Page header](#page-header) — Calm sentence-case display title, stat line, and actions slot.
 - [Segmented toggle](#segmented-toggle) — A two-or-more-way switch with a spring-driven sliding pill.

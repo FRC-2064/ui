@@ -1,108 +1,71 @@
-# Contributing
+# Working on @frc2064/ui
 
-```bash
-npm install
-npm run dev      # the demo app on :5174 -- it renders every example
-npm test         # vitest
-npm run check    # svelte-check, including examples/
+The easiest way to work on something in here is to find an [example](examples/README.md) that uses it. Say the dollar amounts in a list of expenses don't line up. You can reproduce that with the [Cacao example](examples/cacao-preview/Example.svelte) without having to set up Cacao or connect to a database.
+
+From the root of this repo, run
+
+```sh
+npm ci
+npm run dev
 ```
 
-Work happens in `src/lib`. `dist/` is build output and is not committed.
+Open [the demo](http://localhost:5174) and make your changes in [src/lib](src/lib). If you're changing a component, try it in light and dark mode and at both phone and desktop widths. For the expense list, I'd also try a long vendor name and a dollar amount with a couple extra digits. A lot of spacing issues are easy to miss when all of the test data is about the same length.
+
+Before submitting a change, run
+
+```sh
+npm run check
+npm test
+npm run build
+```
+
+`check` runs Svelte's type checker on the library and the examples. `test` runs Vitest. `build` packages the library in `dist/`. To build the demo itself, run `npm run build:demo`.
 
 ## Adding an example
 
-`examples/` is the documentation. Each example is a real component that the
-demo app renders, so an example that stops compiling breaks `npm run dev` and
-fails `npm run check` — it cannot quietly rot into describing an API that no
-longer exists.
+The [demo page](src/routes/+page.svelte) imports the same Svelte files we use for the examples in the README. This is nice when we change a prop, since we get a type error in the example just like we would in an app.
 
-1. Create `examples/<name>/Example.svelte`. Import from `$lib`, not from
-   `@frc2064/ui` — it has to compile inside this repo. The published snippet
-   is rewritten to the `@frc2064/ui` specifier automatically.
-2. Add an entry to `examples/index.json`. That file drives the order of both
-   the demo page and `examples/README.md`:
+1. Make an `examples/<name>/Example.svelte`. Import components from `$lib/index` in this repo. The [capture script](scripts/capture-examples.mjs) changes that to `@frc2064/ui` in the published snippet.
+2. Add an entry to [examples/index.json](examples/index.json) where you want it to show up in the list. The `name` has to match the folder. Give it a `title`, a short `blurb` and a `capture` method from the table below.
+3. Set `pageLevel` to `true` for things that live outside the list, like the fixed navigation. Set `needsTheme` to `true` if the example needs the demo's theme store. See [the theme example](examples/theme/Example.svelte) for how to default to a separate store when someone copies the code into their app.
+4. Check the example on the demo page, regenerate the previews and include the updated images and generated README with your change.
 
-   | field | meaning |
-   | --- | --- |
-   | `name` | the folder name |
-   | `title`, `blurb` | heading and one-line description |
-   | `capture` | how to photograph it (below) |
-   | `pageLevel` | render outside the example list — for `position: fixed` things |
-   | `needsTheme` | receive the demo page's shared theme store as a prop |
-
-3. Regenerate the previews (below). Commit the new `preview.*` alongside the
-   source.
-
-`capture` is one of:
-
-| value | what it does |
+| `capture` | What gets saved |
 | --- | --- |
-| `element` | screenshots `[data-shot="<name>"]` — the default for anything static |
-| `viewport-toast` | viewport shot with the snackbar showing; it is `position: fixed` and not inside the example |
-| `shell` | the header at 1280px over the nav bar at 390px, since each only exists at one width |
-| `gif-modal`, `gif-motion` | records the transitions a still cannot show |
-| `none` | code only, no image |
+| `element` | A screenshot of the element with `data-shot="<name>"`. This works for most examples. |
+| `gif-viz` | A recording of a chart as it comes into view. |
+| `viewport-toast` | The whole viewport, since the toast sits outside the example. |
+| `shell` | The desktop header at 1280px and the phone navigation at 390px in one image. |
+| `gif-modal`, `gif-motion` | Recordings of the modal and drawer or of the list changing order. |
+| `none` | Just the code. |
 
-Two examples default their `theme` prop to a store of their own
-(`let { theme = createTheme(...) } = $props()`). That is what you want when
-copying the snippet into an app; inside the demo page they take the shared
-store instead, so the toggles cannot disagree with each other.
+The script looks up `element` and `gif-viz` examples in the index. The toast, shell, modal and motion captures each have their own code in the script. If you're adding another interaction like those, you'll need to tell the script what to click.
 
-## Regenerating the previews and the hero image
+## Updating the screenshots
 
-The images in `examples/*/preview.*` and `media/hero.png` are screenshots of
-the demo app. Regenerate them when an example or a component's appearance
-changes:
+Leave the demo running. You'll need ImageMagick (`magick`) and `ffmpeg` on your path. We leave Playwright out of the package dependencies since most people using the library won't be taking screenshots. If you don't already have it, run this in a second terminal in the repo.
 
-```bash
-npm run dev                            # in one terminal
-npx playwright@latest install chromium # once per machine
-node scripts/capture-examples.mjs      # in another
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node scripts/capture-examples.mjs
 ```
 
-It also rewrites `examples/README.md`, which is generated — edit the examples
-or `index.json`, never that file.
+If the dev server picked a different port, set `ORIGIN` to the address Vite printed. You can also point the script at an existing Playwright module and Chromium executable.
 
-Playwright is deliberately **not** a dependency: nobody installing
-`@frc2064/ui` should be made to download a browser. ImageMagick and ffmpeg
-also need to be on `PATH`. If you already have a chromium elsewhere:
-
-```bash
-PW_MODULE=/path/to/playwright-core CHROME_PATH=/path/to/chrome \
+```sh
+PW_MODULE=/path/to/playwright-core/index.js CHROME_PATH=/path/to/chrome \
   node scripts/capture-examples.mjs
 ```
 
-## The favicon
+The script updates `examples/*/preview.*`, `media/hero.png` and [the examples README](examples/README.md). Changes made directly to that README will disappear the next time the script runs. Edit the example, the index or the introduction in the script.
 
-`assets/favicon.svg` wraps a 256px PNG in an SVG, because the official 2064
-mark only exists as raster art — there has never been a vector original. The
-`magick` command that regenerates it is a comment inside the file. If the
-vector ever turns up, replacing that one file is the whole migration.
+## What ends up in the package
 
-## Building and publishing
+`prepare` and `prepack` both run `svelte-kit sync` and `svelte-package`. This lets us install from a Git tag or a release archive without checking `dist/` into Git. The package includes the assets, the README, the design guide, the agent instructions and the landscape preview used by the design guide. The rest of the examples, the tests, the demo styles and the scripts stay here. Run `npm pack --dry-run` to see the file list.
 
-The package publishes `dist/`, built by `svelte-package` (`npm run build`).
-It is not committed — `prepack` and `prepare` both run the build, so a
-tarball and a `github:` install produce it alike. The package includes the
-landscape gallery preview referenced by `DESIGN.md`. Other examples, media,
-scripts and tests stay in the repository.
+One issue you can run into is getting a successful production build and then getting an `Unexpected token` on the first `export type` when you start an app in dev mode. Vite can pass a dependency's `.svelte.ts` file to Svelte's JavaScript parser while prebundling. Check that the app is getting the compiled `dist/theme.svelte.js` file.
 
-`tsconfig.json` pins `target` and `module` explicitly rather than inheriting
-them. It extends `.svelte-kit/tsconfig.json`, which `svelte-kit sync`
-generates and `.gitignore` excludes; npm builds a `github:` dependency in a
-fresh clone where that file does not exist yet, the `extends` quietly
-resolves to nothing, and tsc falls back to ES5 — downlevelling `#private`
-fields into `__classPrivateFieldGet` helpers. Pinning the target makes the
-output identical either way.
+[tsconfig.json](tsconfig.json) sets `target` to `ES2022` and `module` to `ESNext` explicitly. That keeps the compiler from rewriting private fields as ES5 helpers if the generated SvelteKit config is missing in a fresh clone. The `include` list replaces the one in the generated config, so keep both `src/` and `examples/` in it.
 
-It also restates `include`, which the generated config would otherwise limit
-to `src/**`. An extending tsconfig replaces `include` rather than adding to
-it, so this is what puts `examples/` under `svelte-check`.
-
-This is not optional polish. In dev, `vite-plugin-svelte` prebundles every
-Svelte dependency and feeds any `.svelte.ts` it finds straight to
-`svelte.compileModule`, whose parser is JavaScript-only. A library that ships
-`theme.svelte.ts` as TypeScript source therefore breaks its consumer's dev
-server on startup — `Unexpected token` on the first `export type` — while
-`vite build`, which does not prebundle, succeeds and hides it. Shipping the
-compiled `theme.svelte.js` is what makes the two agree.
+The [team favicon](assets/favicon.svg) is a 256px PNG inside an SVG. The command for regenerating it is in a comment in the file. If we get a vector copy of the mark, replacing that file keeps the same import path for every app.

@@ -241,6 +241,9 @@ const IMPORT_MAP = [
   [/from '\$lib\/([a-z.-]+)'/g, "from '@frc2064/ui/$1'"]
 ];
 
+// GitHub keeps the spaces on either side of an ampersand as two hyphens.
+const headingId = (title) => title.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-');
+
 const sections = [];
 for (const example of index.examples) {
   const file = join('examples', example.name, 'Example.svelte');
@@ -262,16 +265,17 @@ for (const example of index.examples) {
 await writeFile(
   join(root, 'examples/README.md'),
   `# Examples\n\n` +
-    `Every example here is a real component that the demo app renders: run\n` +
-    `\`npm run dev\` and the page at :5174 is exactly this list, in this order.\n` +
-    `The previews are screenshots of that page, so the code below each image\n` +
-    `is the code that produced it.\n\n` +
-    `The sources import from \`$lib\` because they compile inside this repo;\n` +
-    `the snippets below show the \`@frc2064/ui\` specifier you would write in an\n` +
-    `app. That is the only difference.\n\n` +
-    `**This file is generated** by \`scripts/capture-examples.mjs\` -- edit the\n` +
-    `examples or \`examples/index.json\`, not this file.\n\n` +
-    `${index.examples.map((e) => `- [${e.title}](#${e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}) — ${e.blurb}`).join('\n')}\n\n` +
+    `If you're trying to figure out how to do something like sort a list of expenses, ` +
+    `I'd start with the [Cacao example](#cacao-composite-preview). If you just want to ` +
+    `see how one component works, the smaller examples are further down the page.\n\n` +
+    `Run \`npm run dev\` from the root of this repo and open [the demo](http://localhost:5174) ` +
+    `to try these out. The screenshots come from the same files linked below each example. ` +
+    `We use \`$lib\` here so we can edit the components as we go. The snippets use ` +
+    `\`@frc2064/ui\` so you can copy them into your app.\n\n` +
+    `We [generate this page](../CONTRIBUTING.md#updating-the-screenshots) from the examples ` +
+    `and [index.json](index.json). Make changes there so they stick around the next time ` +
+    `we take screenshots.\n\n` +
+    `${index.examples.map((e) => `- [${e.title}](#${headingId(e.title)}) — ${e.blurb}`).join('\n')}\n\n` +
     sections.join('\n'),
   'utf8'
 );
