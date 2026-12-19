@@ -1149,7 +1149,8 @@ Each app pairs a responsive landscape with a circular mark drawn from the same s
     { variant: 'canopy', title: 'Canopy', description: 'Discord bot and calendar sync' },
     { variant: 'cacao', title: 'Cacao', description: 'Income and expenses' },
     { variant: 'bromeliad', title: 'Bromeliad', description: 'Robot recording' },
-    { variant: 'kapok', title: 'Kapok', description: 'Pit operations and scouting' },
+    { variant: 'kapok', title: 'Kapok', description: 'Pit operations and transfers' },
+    { variant: 'monstera', title: 'Monstera', description: 'Match scouting and team analysis' },
     { variant: 'rhizome', title: 'Rhizome', description: 'Autonomous route planning' },
     { variant: 'liana', title: 'Liana', description: 'Robot controls and telemetry' },
     { variant: 'banyan', title: 'Banyan', description: 'Code reviews and agent activity' }
@@ -2819,7 +2820,7 @@ Borderless SiteHeader on desktop, BottomNav on phones.
     </a>
   {/snippet}
   {#snippet actions()}
-    <StatusPill tone="success" size="sm"><span class="type-num">v1.3</span></StatusPill>
+    <StatusPill tone="success" size="sm"><span class="type-num">v1.4</span></StatusPill>
     <ThemeToggle {theme} />
   {/snippet}
 </SiteHeader>

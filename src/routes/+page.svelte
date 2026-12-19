@@ -31,7 +31,7 @@
       <div class="min-w-0">
         <div class="mb-2 flex items-center gap-2.5">
           <span class="brand-mark">2064</span>
-          <span class="chip chip-on-canvas chip-sm type-num">v1.3 · Google Health M3 Expressive</span>
+          <span class="chip chip-on-canvas chip-sm type-num">v1.4 · Google Health M3 Expressive</span>
         </div>
         <h1 class="type-display">@frc2064/ui</h1>
         <p class="type-body mt-1 max-w-2xl" style="color: var(--color-on-surface-variant)">

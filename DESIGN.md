@@ -141,7 +141,7 @@ For `2064.team`, `docs.2064.team` and outreach sites, load [brand.css](src/lib/s
 
 You should be able to tell which app you're opening from the shape of the plant, even if you take the color out of the icon. We use the plant the app is named after for both the banner and the icon, with pines for Canopy. Leave the robot, tools, text and numbers out of the drawing.
 
-![Seven landscape banners paired with their circular marks](examples/landscapes/preview.png)
+![Eight landscape banners paired with their circular marks](examples/landscapes/preview.png)
 
 | `variant` | Distinguishing shape | Palette |
 |---|---|---|
@@ -151,6 +151,7 @@ You should be able to tell which app you're opening from the shape of the plant,
 | `liana` | Twisting vine with alternating broad leaves | Jade and mint |
 | `banyan` | Wide crown, branching trunk and aerial roots | Indigo and periwinkle |
 | `kapok` | Tall umbrella crown and flared buttress roots | Rainforest green and honey |
+| `monstera` | Heart-shaped split leaf with interior openings | Lime and deep forest green |
 | `rhizome` | Ginger shoot and branching underground stem | Terracotta, plum and gold |
 
 ### Composition

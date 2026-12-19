@@ -19,13 +19,13 @@ The [examples](examples/README.md) have the code for each of the components on t
 
 ## Using it in an app
 
-The app needs Svelte 5, Tailwind CSS 4 and `lucide-svelte`. You can check the exact peer dependency versions in [package.json](package.json). Pick the version you need from the [releases](https://github.com/FRC-2064/ui/releases). For example, this installs 1.3.0 with npm.
+The app needs Svelte 5, Tailwind CSS 4 and `lucide-svelte`. You can check the exact peer dependency versions in [package.json](package.json). Pick the version you need from the [releases](https://github.com/FRC-2064/ui/releases). For example, this installs 1.4.0 with npm.
 
 ```sh
-npm install https://github.com/FRC-2064/ui/releases/download/v1.3.0/frc2064-ui-1.3.0.tgz
+npm install https://github.com/FRC-2064/ui/releases/download/v1.4.0/frc2064-ui-1.4.0.tgz
 ```
 
-You can also use `npm install github:FRC-2064/ui#v1.3.0` to build from that tag. To try the version in this checkout, run `npm pack` here and install the resulting `.tgz` in your app.
+You can also use `npm install github:FRC-2064/ui#v1.4.0` to build from that tag. To try the version in this checkout, run `npm pack` here and install the resulting `.tgz` in your app.
 
 In the app's main stylesheet, put the font import first. If you already have Tailwind set up, you only need to import it once. The `@source` in `ui.css` tells Tailwind where to find our components in `node_modules`.
 
@@ -108,7 +108,7 @@ In Astro you can import `prepaint` from `@frc2064/ui` and use `<script is:inline
 
 ### The picture at the top of each dashboard
 
-Use the same plant for the home link and the page heading. The choices are `canopy` (the default), `cacao`, `bromeliad`, `liana`, `banyan`, `kapok` and `rhizome`.
+Use the same plant for the home link and the page heading. The choices are `canopy` (the default), `cacao`, `bromeliad`, `liana`, `banyan`, `kapok`, `monstera` and `rhizome`.
 
 ```svelte
 <script lang="ts">

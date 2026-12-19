@@ -8,9 +8,10 @@
   import Banyan from '../landscapes/Banyan.svelte';
 
   import Kapok from '../landscapes/Kapok.svelte';
+  import Monstera from '../landscapes/Monstera.svelte';
   import Rhizome from '../landscapes/Rhizome.svelte';
 
-  const scenes = { canopy: Canopy, cacao: Cacao, bromeliad: Bromeliad, liana: Liana, banyan: Banyan, kapok: Kapok, rhizome: Rhizome };
+  const scenes = { canopy: Canopy, cacao: Cacao, bromeliad: Bromeliad, liana: Liana, banyan: Banyan, kapok: Kapok, rhizome: Rhizome, monstera: Monstera };
 
   /** Decorative artwork for a positioned, clipped container. */
   let { variant = 'canopy', class: className = '' }: {

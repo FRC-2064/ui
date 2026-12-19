@@ -21,6 +21,7 @@
     bromeliad: 'violet',
     liana: 'teal',
     kapok: 'teal',
+    monstera: 'teal',
     rhizome: 'neutral'
   };
 </script>

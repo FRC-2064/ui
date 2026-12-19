@@ -237,6 +237,17 @@
   --color-landscape-foreground: light-dark(#103f3d, #072d30);
 }
 
+[data-landscape="monstera"] {
+  --color-landscape-base: var(--color-ambient-teal);
+  --color-landscape-sky: light-dark(#e9f8be, #30472e);
+  --color-landscape-sun: light-dark(#ffbf55, #ffe39b);
+  --color-landscape-far: light-dark(#cce997, #557438);
+  --color-landscape-middle: light-dark(#b7dc78, #78963f);
+  --color-landscape-ridge: light-dark(#75b255, #638c42);
+  --color-landscape-forest: light-dark(#388253, #326341);
+  --color-landscape-foreground: light-dark(#114937, #0e3023);
+}
+
 [data-landscape="rhizome"] {
   --color-landscape-base: var(--color-surface-container);
   --color-landscape-sky: light-dark(#ffe5cb, #61405a);

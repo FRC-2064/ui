@@ -6,9 +6,10 @@
   import liana from '../landscapes/liana.svg';
 
   import kapok from '../landscapes/kapok.svg';
+  import monstera from '../landscapes/monstera.svg';
   import rhizome from '../landscapes/rhizome.svg';
 
-  const icons = { canopy, cacao, bromeliad, liana, banyan, kapok, rhizome };
+  const icons = { canopy, cacao, bromeliad, liana, banyan, kapok, rhizome, monstera };
   export type LandscapeVariant = keyof typeof icons;
 </script>
 
