@@ -19,12 +19,15 @@
     ".svelte-kit/non-ambient.d.ts",
     ".svelte-kit/types/**/$types.d.ts",
     "vite.config.ts",
+    "vite.tools.config.ts",
     "vitest.config.ts",
     "vitest.setup.dom.ts",
     "src/**/*.js",
     "src/**/*.ts",
     "src/**/*.svelte",
     "examples/**/*.ts",
-    "examples/**/*.svelte"
+    "examples/**/*.svelte",
+    "tools/**/*.ts",
+    "tools/**/*.svelte"
   ]
 }
