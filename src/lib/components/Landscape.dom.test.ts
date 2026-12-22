@@ -4,7 +4,7 @@ import LandscapeBand from './LandscapeBand.svelte';
 import LandscapeMark from './LandscapeMark.svelte';
 import LandscapeScene from './LandscapeScene.svelte';
 
-const variants = ['canopy', 'cacao', 'bromeliad', 'liana', 'banyan', 'kapok', 'rhizome', 'monstera'] as const;
+const variants = ['canopy', 'cacao', 'bromeliad', 'liana', 'banyan', 'kapok', 'rhizome', 'monstera', 'heliconia'] as const;
 
 describe('dashboard landscapes', () => {
   it('keeps each gradient and tree reference inside its own band', async () => {

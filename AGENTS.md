@@ -1,4 +1,4 @@
-# `@frc2064/ui` Agent Design Playbook (`AGENTS.md`)
+# Heliconia (`@frc2064/ui`) Agent Design Playbook (`AGENTS.md`)
 
 > Drop a pointer to this file in every FRC 2064 app's `AGENTS.md` (e.g. Cacao, Banyan):
 > *"Before creating or editing UI, read `node_modules/@frc2064/ui/AGENTS.md` (and `DESIGN.md`) and follow every rule below."*
@@ -174,7 +174,9 @@
 
 ---
 
-### 3.5 Botanical dashboard identity
+### 3.5 Project naming and botanical dashboard identity
+
+**Naming convention:** Always name new FRC Team 2064 software projects after tropical plants or jungle flora (this UI library itself is **Heliconia**). Choose a distinct plant that isn't already taken by another team project, and pair it with its own botanical banner and circular mark in `@frc2064/ui`.
 
 Pair `LandscapeMark` in the `SiteHeader` brand snippet with `LandscapeBand` in place of the overview `PageHeader`. Use the same variant for both. Each design depicts its namesake plant, with pines for Canopy. Keep tools, robots, cameras and other activity symbols out of the art. Preserve a separate 2064 wordmark.
 
@@ -191,7 +193,7 @@ Pair `LandscapeMark` in the `SiteHeader` brand snippet with `LandscapeBand` in p
 <LandscapeBand variant="kapok" title="Pit dashboard" description="Competition schedule" />
 ```
 
-For a dense board, use `LandscapeScene` behind existing content in a positioned, clipped card. See **DESIGN.md §8** for all eight plant pairs, compact usage and icon export guidance. Verify the mark at 32px and check that the plant stays visible without obscuring text or actions at phone and desktop widths.
+For a dense board, use `LandscapeScene` behind existing content in a positioned, clipped card. See **DESIGN.md §8** for all nine plant pairs, compact usage and icon export guidance. Verify the mark at 32px and check that the plant stays visible without obscuring text or actions at phone and desktop widths.
 
 ---
 

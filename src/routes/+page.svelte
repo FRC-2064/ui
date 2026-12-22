@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { createTheme, ThemePicker, WavyDivider } from '$lib/index';
+  import { Banner, createTheme, LandscapeBand, ThemePicker, WavyDivider } from '$lib/index';
+  import heliconiaIcon from '$lib/landscapes/heliconia.svg';
   import index from '../../examples/index.json';
 
   const modules = import.meta.glob('../../examples/*/Example.svelte', {
@@ -18,6 +19,10 @@
   const inline = index.examples.filter((e) => !e.pageLevel);
 </script>
 
+<svelte:head>
+  <link rel="icon" type="image/svg+xml" href={heliconiaIcon} />
+</svelte:head>
+
 <div class="app-shell">
   {#each pageLevel as example (example.name)}
     {@const Example = byName[example.name]}
@@ -27,19 +32,21 @@
   {/each}
 
   <main class="mx-auto max-w-5xl space-y-12 px-4 py-8 pb-28 sm:px-6">
-    <header class="flex flex-wrap items-end justify-between gap-4">
-      <div class="min-w-0">
-        <div class="mb-2 flex items-center gap-2.5">
+    <header class="space-y-4">
+      <LandscapeBand
+        variant="heliconia"
+        title="Heliconia"
+        description="Team 2064's Svelte 5 component library (@frc2064/ui). Every component and composite reference page in examples/, rendered directly from source in Google Sans Flex."
+      >
+        <div class="flex flex-wrap items-center gap-2.5">
           <span class="brand-mark">2064</span>
           <span class="chip chip-on-canvas chip-sm type-num">v1.4 · Google Health M3 Expressive</span>
         </div>
-        <h1 class="type-display">@frc2064/ui</h1>
-        <p class="type-body mt-1 max-w-2xl" style="color: var(--color-on-surface-variant)">
-          Every component and composite reference page in <code class="type-mono text-xs">examples/</code>, rendered directly from source in Google Sans Flex.
-        </p>
-      </div>
-      <div class="w-full sm:w-64">
-        <ThemePicker {theme} />
+      </LandscapeBand>
+      <div class="flex justify-end">
+        <div class="w-full sm:w-64">
+          <ThemePicker {theme} />
+        </div>
       </div>
     </header>
 
@@ -64,6 +71,11 @@
               {example.blurb}
             </p>
           </div>
+          {#if example.name === 'landscapes'}
+            <Banner tone="info" title="Jungle flora naming convention">
+              Always name Team 2064 software projects after tropical plants or jungle flora (such as Heliconia, Canopy, Cacao, Bromeliad, Kapok, Monstera, Rhizome, Liana, and Banyan) and pair each project with its namesake botanical banner and circular mark.
+            </Banner>
+          {/if}
           <!-- data-shot is what scripts/capture-examples.mjs photographs. -->
           <div data-shot={example.name} class="py-2">
             <Example {...propsFor(example.needsTheme)} />

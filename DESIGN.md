@@ -1,4 +1,4 @@
-# How we use @frc2064/ui
+# How we use Heliconia (`@frc2064/ui`)
 
 ## 1. Putting a page together
 
@@ -137,14 +137,17 @@ For `2064.team`, `docs.2064.team` and outreach sites, load [brand.css](src/lib/s
 
 ---
 
-## 8. Botanical dashboard artwork
+## 8. Project naming and botanical dashboard artwork
+
+**Team naming convention:** Always name FRC Team 2064 software projects after tropical plants or jungle flora (for example, Heliconia for this UI library, Cacao for finance, Bromeliad for robot recording, Kapok for pit operations, Monstera for scouting, Rhizome for autonomous planning, Liana for controls, and Banyan for agent reviews). Pick a plant not already used by another team project.
 
 You should be able to tell which app you're opening from the shape of the plant, even if you take the color out of the icon. We use the plant the app is named after for both the banner and the icon, with pines for Canopy. Leave the robot, tools, text and numbers out of the drawing.
 
-![Eight landscape banners paired with their circular marks](examples/landscapes/preview.png)
+![Nine landscape banners paired with their circular marks](examples/landscapes/preview.png)
 
 | `variant` | Distinguishing shape | Palette |
 |---|---|---|
+| `heliconia` | Upright stacked lobster-claw bracts and broad paddle leaves | Coral crimson, gold and deep emerald |
 | `canopy` (default) | Layered pine forest and pointed peaks | Blue and deep teal |
 | `cacao` | Ribbed cacao pods hanging from a leafy branch | Amber and cocoa |
 | `bromeliad` | Arching rosette with a central flower spike | Violet and pink |

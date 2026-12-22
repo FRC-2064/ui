@@ -271,6 +271,19 @@
   --color-landscape-foreground: light-dark(#103e39, #082d2b);
 }
 
+[data-landscape="heliconia"] {
+  --color-landscape-base: var(--color-surface-container);
+  --color-landscape-sky: light-dark(#ffe2d9, #542d36);
+  --color-landscape-sun: light-dark(#ffc252, #ffe08a);
+  --color-landscape-far: light-dark(#f8b9aa, #7c3c47);
+  --color-landscape-middle: light-dark(#ea8d7f, #984b52);
+  --color-landscape-ridge: light-dark(#cf665e, #b35d5c);
+  --color-landscape-forest: light-dark(#7d3b46, #5d2c3a);
+  --color-landscape-foreground: light-dark(#194a3c, #14332a);
+  --color-landscape-bract: light-dark(#d83b36, #ff6b5b);
+  --color-landscape-tip: light-dark(#f7b731, #ffd66b);
+}
+
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
     --ease-emphasized: linear(

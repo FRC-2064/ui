@@ -2,6 +2,7 @@
   import { LandscapeBand, LandscapeMark } from '$lib/index';
 
   const apps = [
+    { variant: 'heliconia', title: 'Heliconia', description: 'UI component library and design system' },
     { variant: 'canopy', title: 'Canopy', description: 'Discord bot and calendar sync' },
     { variant: 'cacao', title: 'Cacao', description: 'Income and expenses' },
     { variant: 'bromeliad', title: 'Bromeliad', description: 'Robot recording' },

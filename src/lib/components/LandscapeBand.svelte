@@ -22,7 +22,8 @@
     liana: 'teal',
     kapok: 'teal',
     monstera: 'teal',
-    rhizome: 'neutral'
+    rhizome: 'neutral',
+    heliconia: 'neutral'
   };
 </script>
 

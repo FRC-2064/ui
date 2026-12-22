@@ -8,7 +8,7 @@ We [generate this page](../CONTRIBUTING.md#updating-the-screenshots) from the ex
 
 - [Cacao composite preview](#cacao-composite-preview) — Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finance & operations.
 - [Banyan composite preview](#banyan-composite-preview) — Mission control ring gauge, 14-day capsule bars, student cap range meters, system status tiles, and expandable activity stream.
-- [Dashboard landscapes](#dashboard-landscapes) — Each app pairs a responsive landscape with a circular mark drawn from the same scene.
+- [Dashboard landscapes](#dashboard-landscapes) — Team 2064 projects are always named after tropical plants or jungle flora, each pairing a responsive botanical landscape with a circular mark drawn from the same scene.
 - [Type](#type) — Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono for code.
 - [Buttons](#buttons) — Seven tonal emphasis levels, press corner-morph physics, and icon buttons.
 - [Status pills](#status-pills) — Filled semantic pills that auto-recess inside cards — zero outlined chips.
@@ -1137,7 +1137,7 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
 
 ## Dashboard landscapes
 
-Each app pairs a responsive landscape with a circular mark drawn from the same scene.
+Team 2064 projects are always named after tropical plants or jungle flora, each pairing a responsive botanical landscape with a circular mark drawn from the same scene.
 
 ![Dashboard landscapes](landscapes/preview.png)
 
@@ -1146,6 +1146,7 @@ Each app pairs a responsive landscape with a circular mark drawn from the same s
   import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
 
   const apps = [
+    { variant: 'heliconia', title: 'Heliconia', description: 'UI component library and design system' },
     { variant: 'canopy', title: 'Canopy', description: 'Discord bot and calendar sync' },
     { variant: 'cacao', title: 'Cacao', description: 'Income and expenses' },
     { variant: 'bromeliad', title: 'Bromeliad', description: 'Robot recording' },
@@ -2814,9 +2815,9 @@ Borderless SiteHeader on desktop, BottomNav on phones.
 <SiteHeader {items} {pathname}>
   {#snippet brand()}
     <a href="/" class="flex items-center gap-2.5 no-underline" style="color: var(--color-on-surface)">
-      <LandscapeMark />
+      <LandscapeMark variant="heliconia" />
       <span class="brand-mark type-num">2064</span>
-      <span class="type-title">UI Library</span>
+      <span class="type-title">Heliconia</span>
     </a>
   {/snippet}
   {#snippet actions()}

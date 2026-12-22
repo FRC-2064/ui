@@ -1,8 +1,8 @@
-# @frc2064/ui
+# Heliconia (`@frc2064/ui`)
 
 If you look at the list of expenses in Cacao and the list of runs in Banyan, there really isn't a whole lot that's different between the two. We want to be able to go through the list on a phone, see the cost of each item, and click on one to get more information. What changes is where we get that information and what we do with it.
 
-This is the Svelte 5 component library we use for Team 2064's apps. We keep the parts we tend to write more than once here. A good example of this is [DataGrid](examples/data-grid/Example.svelte). It handles the layout and gives you the column and direction to sort by. Your app handles sorting the actual data.
+Heliconia is the Svelte 5 component library (`@frc2064/ui`) we use for Team 2064's apps. We keep the parts we tend to write more than once here. A good example of this is [DataGrid](examples/data-grid/Example.svelte). It handles the layout and gives you the column and direction to sort by. Your app handles sorting the actual data.
 
 ![The demo in light and dark mode](media/hero.png)
 
@@ -106,9 +106,9 @@ If you pick dark mode on a computer that's set to light mode, you can end up wit
 
 In Astro you can import `prepaint` from `@frc2064/ui` and use `<script is:inline set:html={prepaint('cacao_theme_v1')}></script>` in the head. Choosing System clears the saved preference and lets the stylesheet follow the device setting.
 
-### The picture at the top of each dashboard
+### Project naming and the picture at the top of each dashboard
 
-Use the same plant for the home link and the page heading. The choices are `canopy` (the default), `cacao`, `bromeliad`, `liana`, `banyan`, `kapok`, `monstera` and `rhizome`.
+Team 2064 software projects are always named after tropical plants or jungle flora (with Heliconia for this UI library). Use the same plant for the home link and the page heading. The choices are `heliconia`, `canopy` (the default), `cacao`, `bromeliad`, `liana`, `banyan`, `kapok`, `monstera` and `rhizome`.
 
 ```svelte
 <script lang="ts">

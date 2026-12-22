@@ -17,9 +17,9 @@
 <SiteHeader {items} {pathname}>
   {#snippet brand()}
     <a href="/" class="flex items-center gap-2.5 no-underline" style="color: var(--color-on-surface)">
-      <LandscapeMark />
+      <LandscapeMark variant="heliconia" />
       <span class="brand-mark type-num">2064</span>
-      <span class="type-title">UI Library</span>
+      <span class="type-title">Heliconia</span>
     </a>
   {/snippet}
   {#snippet actions()}

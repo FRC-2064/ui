@@ -8,8 +8,9 @@
   import kapok from '../landscapes/kapok.svg';
   import monstera from '../landscapes/monstera.svg';
   import rhizome from '../landscapes/rhizome.svg';
+  import heliconia from '../landscapes/heliconia.svg';
 
-  const icons = { canopy, cacao, bromeliad, liana, banyan, kapok, rhizome, monstera };
+  const icons = { canopy, cacao, bromeliad, liana, banyan, kapok, rhizome, monstera, heliconia };
   export type LandscapeVariant = keyof typeof icons;
 </script>
 
