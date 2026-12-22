@@ -1,6 +1,6 @@
 <script lang="ts">
   import { LandscapeMark, LandscapeScene, StatusPill, type HeroTone } from '$lib/index';
-  import { ArrowUpRight, Code2, Globe, Server } from 'lucide-svelte';
+  import { ArrowUpRight, Code2, Globe, Play } from 'lucide-svelte';
   import type { TeamApp } from './apps';
 
   let { app }: { app: TeamApp } = $props();
@@ -13,9 +13,20 @@
   };
 
   const bg = $derived(toneBackground[app.tone]);
+
+  const primaryAriaLabel = $derived(
+    app.linkKind === 'live'
+      ? `Open ${app.name} at ${app.destinationLabel}`
+      : app.linkKind === 'demo'
+        ? `Open interactive demo for ${app.name} at ${app.destinationLabel}`
+        : `View ${app.name} on GitHub (${app.destinationLabel})`
+  );
 </script>
 
-{#snippet cardBody()}
+<article
+  class="app-card @container"
+  style={`background: ${bg}; color: var(--color-on-surface);`}
+>
   {#if app.variant}
     <LandscapeScene variant={app.variant} />
   {:else}
@@ -74,7 +85,17 @@
         {/if}
 
         <div class="min-w-0">
-          <h3 class="type-headline truncate">{app.name}</h3>
+          <h3 class="type-headline truncate">
+            <a
+              href={app.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-primary-link"
+              aria-label={primaryAriaLabel}
+            >
+              {app.name}
+            </a>
+          </h3>
           {#if app.runtimeTag}
             <p class="type-body-sm" style="color: var(--color-on-surface-variant)">
               {app.runtimeTag}
@@ -94,41 +115,34 @@
           <span class="type-mono">{app.destinationLabel}</span>
           <ArrowUpRight size={13} class="card-arrow shrink-0" aria-hidden="true" />
         </StatusPill>
-      {:else if app.linkKind === 'github'}
-        <StatusPill tone="neutral-canvas" size="sm" icon={Code2}>
+      {:else if app.linkKind === 'demo'}
+        <StatusPill tone="teal" size="sm" icon={Play}>
           <span class="type-mono">{app.destinationLabel}</span>
           <ArrowUpRight size={13} class="card-arrow shrink-0" aria-hidden="true" />
         </StatusPill>
       {:else}
-        <StatusPill tone="neutral-canvas" size="sm" icon={Server}>
-          <span>{app.destinationLabel}</span>
+        <StatusPill tone="neutral-canvas" size="sm" icon={Code2}>
+          <span class="type-mono">{app.destinationLabel}</span>
+          <ArrowUpRight size={13} class="card-arrow shrink-0" aria-hidden="true" />
         </StatusPill>
+      {/if}
+
+      {#if app.repoUrl && app.linkKind !== 'github'}
+        <a
+          href={app.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="repo-link chip chip-on-canvas chip-sm"
+          aria-label={`View ${app.name} source on GitHub`}
+          title={`View ${app.name} on GitHub`}
+        >
+          <Code2 size={12} class="shrink-0" aria-hidden="true" />
+          <span>GitHub</span>
+        </a>
       {/if}
     </div>
   </div>
-{/snippet}
-
-{#if app.href}
-  <a
-    href={app.href}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="app-card is-link @container"
-    style={`background: ${bg}; color: var(--color-on-surface);`}
-    aria-label={app.linkKind === 'live'
-      ? `Open ${app.name} at ${app.destinationLabel}`
-      : `View ${app.name} on GitHub (${app.destinationLabel})`}
-  >
-    {@render cardBody()}
-  </a>
-{:else}
-  <article
-    class="app-card @container"
-    style={`background: ${bg}; color: var(--color-on-surface);`}
-  >
-    {@render cardBody()}
-  </article>
-{/if}
+</article>
 
 <style>
   .app-card {
@@ -138,24 +152,57 @@
     border-radius: 24px;
     padding: 20px 22px;
     min-height: 176px;
-    text-decoration: none;
     transition:
       transform var(--dur-fast-spatial) var(--ease-fast-spatial),
       border-radius var(--dur-fast-spatial) var(--ease-fast-spatial),
       filter var(--dur-fast-effects) var(--ease-fast-effects);
   }
 
-  .app-card.is-link:hover {
+  .app-card:hover {
     transform: translateY(-2px);
     filter: brightness(1.03);
   }
 
-  .app-card.is-link:active {
+  .app-card:active {
     transform: translateY(0) scale(0.99);
     border-radius: 16px;
   }
 
-  .app-card.is-link:focus-visible {
+  .app-card:has(.card-primary-link:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .card-primary-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card-primary-link:focus-visible {
+    outline: none;
+  }
+
+  .card-primary-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .repo-link {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    transition:
+      background var(--dur-fast-effects) var(--ease-fast-effects),
+      transform var(--dur-fast-spatial) var(--ease-fast-spatial);
+  }
+
+  .repo-link:hover {
+    background: var(--color-surface-container-highest);
+  }
+
+  .repo-link:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
@@ -164,7 +211,7 @@
     transition: transform var(--dur-fast-spatial) var(--ease-fast-spatial);
   }
 
-  .app-card.is-link:hover :global(.card-arrow) {
+  .app-card:hover :global(.card-arrow) {
     transform: translate(1.5px, -1.5px);
   }
 

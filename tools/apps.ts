@@ -11,15 +11,15 @@ export interface TeamApp {
   variant?: LandscapeVariant;
   /** Ambient card backdrop matching LandscapeBand tones. */
   tone: HeroTone;
-  /** Primary destination opened when clicking the card. Null if self-hosted with no public repo yet. */
-  href: string | null;
-  /** Whether href opens a live web app or a GitHub repository. */
-  linkKind: 'live' | 'github' | 'self-hosted';
-  /** Short pill label shown in the card footer (domain or runtime target). */
+  /** Primary destination opened when clicking the card. */
+  href: string;
+  /** Whether href opens a live web app, an interactive demo, or a GitHub repo. */
+  linkKind: 'live' | 'demo' | 'github';
+  /** Short pill label shown in the card footer (domain or repo slug). */
   destinationLabel: string;
   /** Optional short secondary tag (e.g. "Pit PC", "Robot", "Discord bot"). */
   runtimeTag?: string;
-  /** Optional GitHub repository URL for live apps, for search metadata. */
+  /** Optional GitHub repository URL shown as a secondary link on live/demo cards. */
   repoUrl?: string;
   /** Extra keywords for search matching. */
   keywords?: string[];
@@ -66,7 +66,7 @@ export const TEAM_APPS: TeamApp[] = [
     keywords: ['bins', 'gridfinity', '3d print', 'stl', '3mf', 'bambu', 'packout', 'shop']
   },
 
-  // Pit, robot & driver-station apps (local -> GitHub)
+  // Pit, robot & driver-station apps (interactive demos on *.2064.team + GitHub)
   {
     id: 'kapok',
     name: 'Kapok',
@@ -74,24 +74,12 @@ export const TEAM_APPS: TeamApp[] = [
     category: 'field',
     variant: 'kapok',
     tone: 'teal',
-    href: 'https://github.com/FRC-2064/Kapok',
-    linkKind: 'github',
-    destinationLabel: 'FRC-2064/Kapok',
-    runtimeTag: 'Pit PC',
-    keywords: ['pit', 'tv', 'logs', 'tickets', 'checklists', 'transfers']
-  },
-  {
-    id: 'bromeliad',
-    name: 'Bromeliad',
-    description: 'Coprocessor service recording match camera streams on the robot.',
-    category: 'field',
-    variant: 'bromeliad',
-    tone: 'violet',
-    href: 'https://github.com/FRC-2064/Bromeliad',
-    linkKind: 'github',
-    destinationLabel: 'FRC-2064/Bromeliad',
-    runtimeTag: 'Robot',
-    keywords: ['camera', 'video', 'recording', 'ffmpeg', 'coprocessor']
+    href: 'https://pit.2064.team',
+    linkKind: 'demo',
+    destinationLabel: 'pit.2064.team',
+    runtimeTag: 'Pit PC · Demo',
+    repoUrl: 'https://github.com/FRC-2064/Kapok',
+    keywords: ['pit', 'tv', 'logs', 'tickets', 'checklists', 'transfers', 'demo']
   },
   {
     id: 'liana',
@@ -100,11 +88,12 @@ export const TEAM_APPS: TeamApp[] = [
     category: 'field',
     variant: 'liana',
     tone: 'teal',
-    href: 'https://github.com/FRC-2064/Liana',
-    linkKind: 'github',
-    destinationLabel: 'FRC-2064/Liana',
-    runtimeTag: 'Driver Station',
-    keywords: ['controls', 'driver station', 'nt4', 'networktables', 'telemetry', 'dashboard']
+    href: 'https://controls.2064.team',
+    linkKind: 'demo',
+    destinationLabel: 'controls.2064.team',
+    runtimeTag: 'Driver Station · Demo',
+    repoUrl: 'https://github.com/FRC-2064/Liana',
+    keywords: ['controls', 'driver station', 'nt4', 'networktables', 'telemetry', 'dashboard', 'demo']
   },
   {
     id: 'rhizome',
@@ -113,11 +102,25 @@ export const TEAM_APPS: TeamApp[] = [
     category: 'field',
     variant: 'rhizome',
     tone: 'neutral',
-    href: 'https://github.com/FRC-2064/Rhizome',
+    href: 'https://auto.2064.team',
+    linkKind: 'demo',
+    destinationLabel: 'auto.2064.team',
+    runtimeTag: 'Desktop · Demo',
+    repoUrl: 'https://github.com/FRC-2064/Rhizome',
+    keywords: ['auto', 'autonomous', 'path', 'simulation', 'waypoints', 'demo']
+  },
+  {
+    id: 'bromeliad',
+    name: 'Bromeliad',
+    description: 'Headless coprocessor service recording match camera streams on the robot.',
+    category: 'field',
+    variant: 'bromeliad',
+    tone: 'violet',
+    href: 'https://github.com/FRC-2064/Bromeliad',
     linkKind: 'github',
-    destinationLabel: 'FRC-2064/Rhizome',
-    runtimeTag: 'Desktop',
-    keywords: ['auto', 'autonomous', 'path', 'simulation', 'waypoints']
+    destinationLabel: 'FRC-2064/Bromeliad',
+    runtimeTag: 'Robot service',
+    keywords: ['camera', 'video', 'recording', 'ffmpeg', 'coprocessor']
   },
 
   // Bots & shared UI library
@@ -128,11 +131,12 @@ export const TEAM_APPS: TeamApp[] = [
     category: 'bots',
     variant: 'canopy',
     tone: 'blue',
-    href: 'https://github.com/FRC-2064/canopy',
-    linkKind: 'github',
-    destinationLabel: 'FRC-2064/canopy',
-    runtimeTag: 'Discord bot',
-    keywords: ['discord', 'calendar', 'schedule', 'meetings', 'bot']
+    href: 'https://canopy.2064.team',
+    linkKind: 'demo',
+    destinationLabel: 'canopy.2064.team',
+    runtimeTag: 'Discord bot · Demo',
+    repoUrl: 'https://github.com/FRC-2064/canopy',
+    keywords: ['discord', 'calendar', 'schedule', 'meetings', 'bot', 'demo']
   },
   {
     id: 'banyan',
@@ -141,11 +145,11 @@ export const TEAM_APPS: TeamApp[] = [
     category: 'bots',
     variant: 'banyan',
     tone: 'blue',
-    href: null,
-    linkKind: 'self-hosted',
-    destinationLabel: '#banyan · Databoi',
-    runtimeTag: 'Discord bot',
-    keywords: ['discord', 'bot', 'ai', 'agent', 'reviews', 'pr', 'databoi']
+    href: 'https://banyan.2064.team',
+    linkKind: 'demo',
+    destinationLabel: 'banyan.2064.team',
+    runtimeTag: 'Discord bot · Demo',
+    keywords: ['discord', 'bot', 'ai', 'agent', 'reviews', 'pr', 'databoi', 'demo']
   },
   {
     id: 'heliconia',
@@ -154,10 +158,11 @@ export const TEAM_APPS: TeamApp[] = [
     category: 'bots',
     variant: 'heliconia',
     tone: 'neutral',
-    href: 'https://github.com/FRC-2064/ui',
-    linkKind: 'github',
-    destinationLabel: 'FRC-2064/ui',
-    runtimeTag: 'UI library',
-    keywords: ['ui', 'components', 'design', 'svelte', 'theme', 'icons', 'banners']
+    href: 'https://ui.2064.team',
+    linkKind: 'live',
+    destinationLabel: 'ui.2064.team',
+    runtimeTag: 'UI library · Live showcase',
+    repoUrl: 'https://github.com/FRC-2064/ui',
+    keywords: ['ui', 'components', 'design', 'svelte', 'theme', 'icons', 'banners', 'showcase']
   }
 ];

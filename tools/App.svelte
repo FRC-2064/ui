@@ -20,13 +20,15 @@
 
   const scrolled = $derived(scrollY > 8);
 
-  const liveCount = TEAM_APPS.filter((a) => a.category === 'web').length;
+  const liveCount = TEAM_APPS.filter((a) => a.linkKind === 'live').length;
+  const demoCount = TEAM_APPS.filter((a) => a.linkKind === 'demo').length;
+  const webCount = TEAM_APPS.filter((a) => a.category === 'web').length;
   const fieldCount = TEAM_APPS.filter((a) => a.category === 'field').length;
   const botsCount = TEAM_APPS.filter((a) => a.category === 'bots').length;
 
   const filterOptions: FilterOption[] = [
     { value: 'all', label: 'All', count: TEAM_APPS.length },
-    { value: 'web', label: 'Web apps', count: liveCount, icon: Globe },
+    { value: 'web', label: 'Web apps', count: webCount, icon: Globe },
     { value: 'field', label: 'Pit & robot', count: fieldCount, icon: Cpu },
     { value: 'bots', label: 'Bots & UI', count: botsCount, icon: Bot }
   ];
@@ -110,7 +112,7 @@
   <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 pb-16 sm:px-6 sm:py-8">
     <PageHeader
       title="Team 2064 tools"
-      stat={`${TEAM_APPS.length} apps · ${liveCount} live on 2064.team`}
+      stat={`${TEAM_APPS.length} apps · ${liveCount} live · ${demoCount} interactive demos`}
     />
 
     <FilterBar
@@ -159,7 +161,7 @@
         <div id="section-field">
           <SectionHeader
             title="Pit & robot"
-            subtitle="Local tools for the pit PC, robot coprocessor, and driver station — opens GitHub"
+            subtitle="Local tools for the pit PC, driver station, and robot — interactive demos hosted on 2064.team"
           />
         </div>
         <div class="grid gap-3 md:grid-cols-2">
@@ -173,7 +175,7 @@
         <div id="section-bots">
           <SectionHeader
             title="Discord bots & design system"
-            subtitle="Self-hosted team bots and the shared Heliconia UI library"
+            subtitle="Interactive demos of our self-hosted Discord bots and the live Heliconia showcase"
           />
         </div>
         <div class="grid gap-3 md:grid-cols-2">
