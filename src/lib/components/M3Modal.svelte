@@ -4,6 +4,7 @@
   import { fade, scale } from 'svelte/transition';
   import { dur, fastSpatial, fastEffects, emphasizedAccel } from '../motion';
   import { focusTrap } from '../actions/focusTrap';
+  import { registerEscapeOverlay } from '../overlayStack';
 
   interface Props {
     open: boolean;
@@ -31,12 +32,14 @@
     '2xl': 'max-w-5xl'
   };
 
-  function handleKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape' && open) onclose();
-  }
+  $effect(() => {
+    if (!open) return;
+    return registerEscapeOverlay((e) => {
+      e.preventDefault();
+      onclose();
+    });
+  });
 </script>
-
-<svelte:window onkeydown={handleKeydown} />
 
 {#if open}
   <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 sm:p-6">
