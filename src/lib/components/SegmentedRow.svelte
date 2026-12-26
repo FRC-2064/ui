@@ -19,6 +19,7 @@
     detail?: Snippet;
     children?: Snippet;
     showChevron?: boolean;
+    listItem?: boolean;
     class?: string;
   }
 
@@ -37,6 +38,7 @@
     detail,
     children,
     showChevron,
+    listItem = true,
     class: className = ''
   }: Props = $props();
 
@@ -168,7 +170,7 @@
   </div>
 {:else}
   <div
-    role="listitem"
+    role={listItem ? 'listitem' : undefined}
     class={rowClasses}
     class:is-selected={selected}
     class:is-expanded={expanded}

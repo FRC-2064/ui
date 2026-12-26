@@ -199,6 +199,7 @@
             interactive={isRowInteractive(item)}
             expandable={Boolean(detail)}
             showChevron={false}
+            listItem={false}
             bind:expanded={
               () => expandedKey === rowKey(item),
               (next) => {
