@@ -193,7 +193,7 @@ Pair `LandscapeMark` in the `SiteHeader` brand snippet with `LandscapeBand` in p
 <LandscapeBand variant="kapok" title="Pit dashboard" description="Competition schedule" />
 ```
 
-For a dense board, use `LandscapeScene` behind existing content in a positioned, clipped card. See **DESIGN.md §8** for all nine plant pairs, compact usage and icon export guidance. Verify the mark at 32px and check that the plant stays visible without obscuring text or actions at phone and desktop widths.
+For a dense board, use `LandscapeScene` behind existing content in a positioned, clipped card. See **DESIGN.md §8** for the public plant pairs, compact usage and icon export guidance. Verify the mark at 32px and check that the plant stays visible without obscuring text or actions at phone and desktop widths.
 
 ---
 

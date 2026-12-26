@@ -139,11 +139,11 @@ For `2064.team`, `docs.2064.team` and outreach sites, load [brand.css](src/lib/s
 
 ## 8. Project naming and botanical dashboard artwork
 
-**Team naming convention:** Always name FRC Team 2064 software projects after tropical plants or jungle flora (for example, Heliconia for this UI library, Cacao for finance, Bromeliad for robot recording, Kapok for pit operations, Monstera for scouting, Rhizome for autonomous planning, Liana for controls, and Banyan for agent reviews). Pick a plant not already used by another team project.
+**Team naming convention:** Always name FRC Team 2064 software projects after tropical plants or jungle flora (for example, Heliconia for this UI library, Cacao for finance, Bromeliad for robot recording, Kapok for pit operations, Monstera for scouting, Liana for controls, and Banyan for agent reviews). Pick a plant not already used by another team project.
 
 You should be able to tell which app you're opening from the shape of the plant, even if you take the color out of the icon. We use the plant the app is named after for both the banner and the icon, with pines for Canopy. Leave the robot, tools, text and numbers out of the drawing.
 
-![Nine landscape banners paired with their circular marks](examples/landscapes/preview.png)
+![Eight landscape banners paired with their circular marks](examples/landscapes/preview.png)
 
 | `variant` | Distinguishing shape | Palette |
 |---|---|---|
@@ -155,7 +155,6 @@ You should be able to tell which app you're opening from the shape of the plant,
 | `banyan` | Wide crown, branching trunk and aerial roots | Indigo and periwinkle |
 | `kapok` | Tall umbrella crown and flared buttress roots | Rainforest green and honey |
 | `monstera` | Heart-shaped split leaf with interior openings | Lime and deep forest green |
-| `rhizome` | Ginger shoot and branching underground stem | Terracotta, plum and gold |
 
 ### Composition
 

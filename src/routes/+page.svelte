@@ -73,7 +73,7 @@
           </div>
           {#if example.name === 'landscapes'}
             <Banner tone="info" title="Jungle flora naming convention">
-              Always name Team 2064 software projects after tropical plants or jungle flora (such as Heliconia, Canopy, Cacao, Bromeliad, Kapok, Monstera, Rhizome, Liana, and Banyan) and pair each project with its namesake botanical banner and circular mark.
+              Always name Team 2064 software projects after tropical plants or jungle flora (such as Heliconia, Canopy, Cacao, Bromeliad, Kapok, Monstera, Liana, and Banyan) and pair each project with its namesake botanical banner and circular mark.
             </Banner>
           {/if}
           <!-- data-shot is what scripts/capture-examples.mjs photographs. -->

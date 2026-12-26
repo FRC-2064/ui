@@ -8,7 +8,6 @@
     { variant: 'bromeliad', title: 'Bromeliad', description: 'Robot recording' },
     { variant: 'kapok', title: 'Kapok', description: 'Pit operations and transfers' },
     { variant: 'monstera', title: 'Monstera', description: 'Match scouting and team analysis' },
-    { variant: 'rhizome', title: 'Rhizome', description: 'Autonomous route planning' },
     { variant: 'liana', title: 'Liana', description: 'Robot controls and telemetry' },
     { variant: 'banyan', title: 'Banyan', description: 'Code reviews and agent activity' }
   ] as const;

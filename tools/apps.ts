@@ -96,20 +96,6 @@ export const TEAM_APPS: TeamApp[] = [
     keywords: ['controls', 'driver station', 'nt4', 'networktables', 'telemetry', 'dashboard', 'demo']
   },
   {
-    id: 'rhizome',
-    name: 'Rhizome',
-    description: 'Autonomous route planning and offline field simulation.',
-    category: 'field',
-    variant: 'rhizome',
-    tone: 'neutral',
-    href: 'https://auto.2064.team',
-    linkKind: 'demo',
-    destinationLabel: 'auto.2064.team',
-    runtimeTag: 'Desktop · Demo',
-    repoUrl: 'https://github.com/FRC-2064/Rhizome',
-    keywords: ['auto', 'autonomous', 'path', 'simulation', 'waypoints', 'demo']
-  },
-  {
     id: 'bromeliad',
     name: 'Bromeliad',
     description: 'Headless coprocessor service recording match camera streams on the robot.',

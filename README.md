@@ -108,7 +108,7 @@ In Astro you can import `prepaint` from `@frc2064/ui` and use `<script is:inline
 
 ### Project naming and the picture at the top of each dashboard
 
-Team 2064 software projects are always named after tropical plants or jungle flora (with Heliconia for this UI library). Use the same plant for the home link and the page heading. The choices are `heliconia`, `canopy` (the default), `cacao`, `bromeliad`, `liana`, `banyan`, `kapok`, `monstera` and `rhizome`.
+Team 2064 software projects are always named after tropical plants or jungle flora (with Heliconia for this UI library). Use the same plant for the home link and the page heading. The gallery shows `heliconia`, `canopy` (the default), `cacao`, `bromeliad`, `liana`, `banyan`, `kapok` and `monstera`.
 
 ```svelte
 <script lang="ts">
