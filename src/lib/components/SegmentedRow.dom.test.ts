@@ -214,6 +214,21 @@ describe('SegmentedRow', () => {
     expect(anchor?.getAttribute('href')).toBe('/grants/42');
     expect(anchor?.classList.contains('is-interactive')).toBe(true);
   });
+
+  it('emits role="listitem" on non-interactive rows by default and omits it when listItem is false', () => {
+    const { target: defaultTarget } = render(SegmentedRow, {
+      title: 'Read-only item'
+    });
+    const defaultRow = defaultTarget.querySelector<HTMLElement>('.seg-row')!;
+    expect(defaultRow.getAttribute('role')).toBe('listitem');
+
+    const { target: unwrappedTarget } = render(SegmentedRow, {
+      title: 'Wrapped item',
+      listItem: false
+    });
+    const unwrappedRow = unwrappedTarget.querySelector<HTMLElement>('.seg-row')!;
+    expect(unwrappedRow.hasAttribute('role')).toBe(false);
+  });
 });
 
 describe('FilterBar', () => {
@@ -414,6 +429,120 @@ describe('DataGrid', () => {
     dirBtn.click();
     flushSync();
     expect(onsort).toHaveBeenCalledWith('amount', 'asc');
+  });
+
+  it('exposes exactly one listitem per record in a read-only three-row grid', () => {
+    const threeRows: Expense[] = [
+      { id: '1', vendor: 'McMaster-Carr', amount: 184.5 },
+      { id: '2', vendor: 'REV Robotics', amount: 420.0 },
+      { id: '3', vendor: 'WestCoast Products', amount: 95.25 }
+    ];
+    const row = createRawSnippet<[Expense, { expanded: boolean; toggle: () => void }]>(
+      (getItem) => ({
+        render: () => `<div>${getItem().vendor}</div>`
+      })
+    );
+
+    const { target } = render(DataGrid, {
+      columns,
+      rows: threeRows,
+      rowKey: (item: Expense) => item.id,
+      ariaLabel: 'Read-only expenses',
+      row
+    });
+
+    const list = target.querySelector<HTMLElement>('[role="list"]')!;
+    expect(list).not.toBeNull();
+
+    const listItems = Array.from(list.querySelectorAll<HTMLElement>('[role="listitem"]'));
+    expect(listItems).toHaveLength(3);
+    expect(list.querySelectorAll('[role="listitem"] [role="listitem"]')).toHaveLength(0);
+    expect(Array.from(list.children).every((child) => child.getAttribute('role') === 'listitem')).toBe(
+      true
+    );
+    expect(list.querySelectorAll('[role="button"]')).toHaveLength(0);
+  });
+
+  it('keeps one listitem per record while preserving controls on interactive and expandable rows', () => {
+    const threeRows: Expense[] = [
+      { id: '1', vendor: 'McMaster-Carr', amount: 184.5 },
+      { id: '2', vendor: 'REV Robotics', amount: 420.0 },
+      { id: '3', vendor: 'WestCoast Products', amount: 95.25 }
+    ];
+    const row = createRawSnippet<[Expense, { expanded: boolean; toggle: () => void }]>(
+      (getItem) => ({
+        render: () => `<div>${getItem().vendor}</div>`
+      })
+    );
+
+    // Interactive grid with onrowclick
+    const onrowclick = vi.fn();
+    const { target: interactiveTarget } = render(DataGrid, {
+      columns,
+      rows: threeRows,
+      rowKey: (item: Expense) => item.id,
+      interactive: true,
+      onrowclick,
+      row
+    });
+
+    const interactiveList = interactiveTarget.querySelector<HTMLElement>('[role="list"]')!;
+    expect(interactiveList.querySelectorAll('[role="listitem"]')).toHaveLength(3);
+    expect(interactiveList.querySelectorAll('[role="listitem"] [role="listitem"]')).toHaveLength(0);
+
+    const interactiveButtons = Array.from(
+      interactiveList.querySelectorAll<HTMLElement>('[role="listitem"] > [role="button"]')
+    );
+    expect(interactiveButtons).toHaveLength(3);
+    expect(interactiveButtons.every((btn) => btn.getAttribute('tabindex') === '0')).toBe(true);
+
+    interactiveButtons[1].click();
+    flushSync();
+    expect(onrowclick).toHaveBeenCalledTimes(1);
+    expect(onrowclick).toHaveBeenCalledWith(threeRows[1]);
+
+    // Expandable grid with detail snippet
+    const detail = createRawSnippet<[Expense, { close: () => void }]>((getItem) => ({
+      render: () => `<div data-testid="expand-detail">${getItem().vendor} details</div>`
+    }));
+    const { target: expandableTarget } = render(DataGrid, {
+      columns,
+      rows: threeRows,
+      rowKey: (item: Expense) => item.id,
+      row,
+      detail
+    });
+
+    const expandableList = expandableTarget.querySelector<HTMLElement>('[role="list"]')!;
+    expect(expandableList.querySelectorAll('[role="listitem"]')).toHaveLength(3);
+    expect(expandableList.querySelectorAll('[role="listitem"] [role="listitem"]')).toHaveLength(0);
+
+    const expandButtons = Array.from(
+      expandableList.querySelectorAll<HTMLElement>('[role="listitem"] > [role="button"]')
+    );
+    expect(expandButtons).toHaveLength(3);
+    expect(expandButtons.every((btn) => btn.getAttribute('aria-expanded') === 'false')).toBe(true);
+
+    expandButtons[2].click();
+    flushSync();
+    expect(expandButtons[2].getAttribute('aria-expanded')).toBe('true');
+    expect(expandableTarget.querySelector('[data-testid="expand-detail"]')?.textContent).toBe(
+      'WestCoast Products details'
+    );
+
+    // Mixed grid where only one row is interactive via predicate
+    const { target: mixedTarget } = render(DataGrid, {
+      columns,
+      rows: threeRows,
+      rowKey: (item: Expense) => item.id,
+      interactive: (item: Expense) => item.id === '2',
+      row
+    });
+
+    const mixedList = mixedTarget.querySelector<HTMLElement>('[role="list"]')!;
+    expect(mixedList.querySelectorAll('[role="listitem"]')).toHaveLength(3);
+    expect(mixedList.querySelectorAll('[role="listitem"] [role="listitem"]')).toHaveLength(0);
+    expect(mixedList.querySelectorAll('[role="button"]')).toHaveLength(1);
   });
 });
 
