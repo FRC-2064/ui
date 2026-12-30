@@ -127,7 +127,7 @@
       <EmptyState
         icon={Search}
         title="No matching tools"
-        description={`Nothing matched "${search.trim()}". Try searching for scouting, finance, pit, or Discord.`}
+        description={`Nothing matched "${search.trim()}". Try searching for bins, finance, pit, or Discord.`}
       >
         {#snippet action()}
           <button

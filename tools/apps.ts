@@ -41,19 +41,6 @@ export const TEAM_APPS: TeamApp[] = [
     keywords: ['finance', 'money', 'budget', 'expenses', 'grants', 'sponsors', 'reimbursements']
   },
   {
-    id: 'monstera',
-    name: 'Monstera',
-    description: 'Offline match scouting, team analysis, and QR transfers.',
-    category: 'web',
-    variant: 'monstera',
-    tone: 'teal',
-    href: 'https://scout.2064.team',
-    linkKind: 'live',
-    destinationLabel: 'scout.2064.team',
-    repoUrl: 'https://github.com/FRC-2064/Monstera',
-    keywords: ['scouting', 'matches', 'qr', 'teams', 'analysis']
-  },
-  {
     id: 'bins',
     name: 'Bin Studio',
     description: 'Gridfinity scoop bin generator and shop print list tracker.',
