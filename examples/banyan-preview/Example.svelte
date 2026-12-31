@@ -6,7 +6,7 @@
     Card,
     CodeBlock,
     MetricTile,
-    LandscapeBand,
+    PageHeader,
     ProportionBar,
     RangeMeter,
     RingGauge,
@@ -192,12 +192,8 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
 </script>
 
 <div class="space-y-6">
-  <LandscapeBand
-    variant="banyan"
-    title="Banyan mission control"
-    description="Live Vertex AI telemetry, student caps, and #banyan forum activity for FRC-2064."
-  >
-    <div class="flex flex-wrap items-center gap-2">
+  <PageHeader title="Mission control" stat="FRC-2064 · #banyan" compactMobile>
+    {#snippet actions()}
       <button type="button" class="btn btn-tonal" onclick={syncGitHubOrg}>
         <RefreshCw size={16} aria-hidden="true" />
         <span>Sync GitHub org</span>
@@ -214,8 +210,8 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
           <span>Emergency pause</span>
         </button>
       {/if}
-    </div>
-  </LandscapeBand>
+    {/snippet}
+  </PageHeader>
 
   {#snippet resumeBannerAction()}
     <button type="button" class="btn btn-sm btn-filled" onclick={togglePause}>

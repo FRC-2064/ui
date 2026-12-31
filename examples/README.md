@@ -9,7 +9,7 @@ We [generate this page](../CONTRIBUTING.md#updating-the-screenshots) from the ex
 - [Cacao composite preview](#cacao-composite-preview) — Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finance & operations.
 - [Banyan composite preview](#banyan-composite-preview) — Mission control ring gauge, 14-day capsule bars, student cap range meters, system status tiles, and expandable activity stream.
 - [Monstera mobile scouting preview](#monstera-mobile-scouting-preview) — Phone-first scouting workflow with compact PageHeader, responsive SegmentedToggle tabs, FilterDrawer bottom sheet, Directory cards-to-list, ActionMenu, and sticky mobile action bar.
-- [Dashboard landscapes](#dashboard-landscapes) — Team 2064 projects are always named after tropical plants or jungle flora, each pairing a responsive botanical landscape with a circular mark drawn from the same scene.
+- [Project landscapes](#project-landscapes) — Team 2064 projects are always named after tropical plants or jungle flora, each pairing a responsive botanical landscape with a circular mark drawn from the same scene.
 - [Type](#type) — Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono for code.
 - [Buttons](#buttons) — Seven tonal emphasis levels, press corner-morph physics, and icon buttons.
 - [Status text & pills](#status-text--pills) — Subtle Focus-default StatusText for dense lists alongside filled StatusPill badges for details and blockers.
@@ -46,7 +46,7 @@ Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finan
     M3Modal,
     M3Select,
     MetricTile,
-    LandscapeBand,
+    PageHeader,
     ProgressTile,
     Sparkline,
     StatusPill,
@@ -346,12 +346,8 @@ Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finan
 </script>
 
 <div class="space-y-6">
-  <LandscapeBand
-    title="Expenses & balances"
-    variant="cacao"
-    description="$21,230 across 2 accounts · 2026–2027 season"
-  >
-    <div class="flex flex-wrap items-center gap-2">
+  <PageHeader title="Expenses & balances" stat="$21,230 across 2 accounts · 2026–2027 season" compactMobile>
+    {#snippet actions()}
       <button type="button" class="btn btn-tonal" onclick={syncBank}>
         <RefreshCw size={16} aria-hidden="true" />
         <span>Sync bank</span>
@@ -360,8 +356,8 @@ Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finan
         <Plus size={18} aria-hidden="true" />
         <span>New request</span>
       </button>
-    </div>
-  </LandscapeBand>
+    {/snippet}
+  </PageHeader>
 
   <div class="grid gap-3 sm:grid-cols-3">
     <MetricTile
@@ -672,7 +668,7 @@ Mission control ring gauge, 14-day capsule bars, student cap range meters, syste
     Card,
     CodeBlock,
     MetricTile,
-    LandscapeBand,
+    PageHeader,
     ProportionBar,
     RangeMeter,
     RingGauge,
@@ -858,12 +854,8 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
 </script>
 
 <div class="space-y-6">
-  <LandscapeBand
-    variant="banyan"
-    title="Banyan mission control"
-    description="Live Vertex AI telemetry, student caps, and #banyan forum activity for FRC-2064."
-  >
-    <div class="flex flex-wrap items-center gap-2">
+  <PageHeader title="Mission control" stat="FRC-2064 · #banyan" compactMobile>
+    {#snippet actions()}
       <button type="button" class="btn btn-tonal" onclick={syncGitHubOrg}>
         <RefreshCw size={16} aria-hidden="true" />
         <span>Sync GitHub org</span>
@@ -880,8 +872,8 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
           <span>Emergency pause</span>
         </button>
       {/if}
-    </div>
-  </LandscapeBand>
+    {/snippet}
+  </PageHeader>
 
   {#snippet resumeBannerAction()}
     <button type="button" class="btn btn-sm btn-filled" onclick={togglePause}>
@@ -2111,11 +2103,11 @@ Phone-first scouting workflow with compact PageHeader, responsive SegmentedToggl
 
 [mobile-scouting/Example.svelte](mobile-scouting/Example.svelte)
 
-## Dashboard landscapes
+## Project landscapes
 
 Team 2064 projects are always named after tropical plants or jungle flora, each pairing a responsive botanical landscape with a circular mark drawn from the same scene.
 
-![Dashboard landscapes](landscapes/preview.png)
+![Project landscapes](landscapes/preview.png)
 
 ```svelte
 <script lang="ts">

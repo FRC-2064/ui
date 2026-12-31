@@ -258,26 +258,29 @@ Use **Focus** (`StatusText` with `fallback`) by default on everyday browsing lis
 
 Use `M3Drawer` with `mobileBottom` for bottom sheets on phones (`side="right"` on desktop), `M3Modal` with `hideDescriptionOnMobile` and `.form-actions` / `.form-actions-end` / `.form-actions-cancel` for narrow dialog footers, `NavItem.mobileLabel` / `NavItem.hideOnMobile` to tailor `BottomNav`, and `.mobile-action-bar` for sticky thumb-reach match/batch action docks.
 
-### 3.6 Project naming and botanical dashboard identity
+### 3.6 Project identity and dashboard headings
 
 **Naming convention:** Always name new FRC Team 2064 software projects after tropical plants or jungle flora (this UI library itself is **Heliconia**). Choose a distinct plant that isn't already taken by another team project, and pair it with its own botanical banner and circular mark in `@frc2064/ui`.
 
-Pair `LandscapeMark` in the `SiteHeader` brand snippet with `LandscapeBand` in place of the overview `PageHeader`. Use the same variant for both. Each design depicts its namesake plant, with pines for Canopy. Keep tools, robots, cameras and other activity symbols out of the art. Preserve a separate 2064 wordmark.
+Keep `LandscapeMark` and the separate `TeamWordmark` in the `SiteHeader` brand snippet. Use the matching `LandscapeBand` for project introductions and sign-in pages, and `LandscapeScene` for directory cards. Each design depicts its namesake plant, with pines for Canopy. Keep tools, robots, cameras and other activity symbols out of the art.
+
+On working dashboards, forms, queues and monitoring screens, skip the decorative banner. Start with a useful `PageHeader` and place actions alongside it. Promote the first section title when a separate dashboard heading would repeat the navigation. Preserve operational warnings and alerts.
 
 ```svelte
 <script lang="ts">
-  import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
+  import { LandscapeMark, PageHeader, TeamWordmark } from '@frc2064/ui';
 </script>
 
 <a href="/" class="flex items-center gap-2">
   <LandscapeMark variant="kapok" />
+  <TeamWordmark />
   <span class="type-title">Kapok</span>
 </a>
 
-<LandscapeBand variant="kapok" title="Pit dashboard" description="Competition schedule" />
+<PageHeader title="Pit dashboard" stat="Competition schedule" compactMobile />
 ```
 
-For a dense board, use `LandscapeScene` behind existing content in a positioned, clipped card. See **DESIGN.md §8** for the public plant pairs, compact usage and icon export guidance. Verify the mark at 32px and check that the plant stays visible without obscuring text or actions at phone and desktop widths.
+See **DESIGN.md §8** for plant pairs and icon export guidance. Verify the mark at 32px and check text and actions at phone and desktop widths.
 
 ---
 

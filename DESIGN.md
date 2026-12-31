@@ -162,7 +162,7 @@ For `2064.team`, `docs.2064.team` and outreach sites, load [brand.css](src/lib/s
 
 ---
 
-## 8. Project naming and botanical dashboard artwork
+## 8. Project naming and botanical artwork
 
 **Team naming convention:** Always name FRC Team 2064 software projects after tropical plants or jungle flora (for example, Heliconia for this UI library, Cacao for finance, Bromeliad for robot recording, Kapok for pit operations, Monstera for scouting, Liana for controls, and Banyan for agent reviews). Pick a plant not already used by another team project.
 
@@ -189,11 +189,18 @@ You should be able to tell which app you're opening from the shape of the plant,
 - Keep the 2064 wordmark separate. Use `TeamWordmark` for the official Panther Project artwork. Its default alt text includes the team number. Use `.type-num` alone for dynamic team numbers.
 - The default `LandscapeMark` is 32px across. Set `size` to change it. Leave `alt` empty beside the app name or supply it when the mark stands alone.
 
-### Overview with a home link and an action
+### Where the artwork belongs
+
+- Use `LandscapeBand` on a project introduction or sign-in screen. It supplies the page’s `h1`. In a project directory, put `LandscapeScene` behind the project card.
+- On dashboards, forms, queues and monitoring screens, keep the circular mark in the site header. Lead with the first useful heading and controls. Use `PageHeader` with `compactMobile` and put essential context in `stat`, which stays visible on phones.
+- If navigation already identifies the dashboard, promote the first section heading to the page’s `h1`. In Cacao, “Account balances” leads straight into the totals. The season picker sits beside “Income and expenses” because it only filters that section.
+- Keep operational `Banner` messages for warnings, errors and other information that needs attention.
+
+### Dashboard with a home link and an action
 
 ```svelte
 <script lang="ts">
-  import { LandscapeBand, LandscapeMark, TeamWordmark } from '@frc2064/ui';
+  import { LandscapeMark, PageHeader, TeamWordmark } from '@frc2064/ui';
 
   const variant = 'cacao';
 </script>
@@ -205,28 +212,21 @@ You should be able to tell which app you're opening from the shape of the plant,
   <span class="type-title">Cacao</span>
 </a>
 
-<!-- Use as the page's h1. Actions wrap below the description. -->
-<LandscapeBand {variant} title="Dashboard" description="Income and expenses">
-  <div class="flex flex-wrap gap-2">
+<PageHeader title="Account balances" stat="Current balances across all seasons" compactMobile>
+  {#snippet actions()}
     <a href="/money" class="btn btn-tonal">View expenses</a>
-  </div>
-</LandscapeBand>
+  {/snippet}
+</PageHeader>
 ```
 
-### A compact card without a second heading
+### Project introduction
 
 ```svelte
 <script lang="ts">
-  import { Card, LandscapeScene } from '@frc2064/ui';
+  import { LandscapeBand } from '@frc2064/ui';
 </script>
 
-<Card class="@container relative overflow-hidden">
-  <LandscapeScene variant="liana" class="opacity-75" />
-  <div class="relative">
-    <p class="type-label">Match time</p>
-    <p class="type-metric-hero type-num">1:42</p>
-  </div>
-</Card>
+<LandscapeBand variant="cacao" title="Cacao" description="Team finances and grants" />
 ```
 
 Use `@frc2064/ui/landscapes/<variant>.svg` for the favicon and as the source for manifest and home-screen icons. Keep the square source intact for operating-system masks. To add a plant, create its scene and icon in `src/lib/landscapes`, register both and the ambient tone in the landscape components, then add a gallery entry in `examples/landscapes/Example.svelte`.
