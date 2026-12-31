@@ -7,7 +7,6 @@
     CodeBlock,
     EmptyState,
     Fab,
-    StatusPill,
     Switch,
     WavyDivider,
     type AvatarTone
@@ -51,12 +50,7 @@
 <div class="space-y-6">
   <div class="grid gap-3 md:grid-cols-2">
     <Card padding="md" class="space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <p class="type-title">Switches</p>
-        <StatusPill tone={allowPro ? 'success' : 'neutral'} size="sm">
-          {allowPro ? 'Pro enabled' : 'Flash only'}
-        </StatusPill>
-      </div>
+      <p class="type-title">Switches</p>
 
       <div class="space-y-4">
         <Switch
@@ -87,9 +81,9 @@
       <div class="space-y-4">
         <div class="flex items-center justify-between gap-2">
           <p class="type-title">Checkboxes</p>
-          <StatusPill tone={completedChecks === 3 ? 'success' : 'neutral'} size="sm" class="type-num">
+          <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
             {completedChecks} of 3 complete
-          </StatusPill>
+          </span>
         </div>
 
         <div class="space-y-3.5">

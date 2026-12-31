@@ -69,3 +69,9 @@ One issue you can run into is getting a successful production build and then get
 [tsconfig.json](tsconfig.json) sets `target` to `ES2022` and `module` to `ESNext` explicitly. That keeps the compiler from rewriting private fields as ES5 helpers if the generated SvelteKit config is missing in a fresh clone. The `include` list replaces the one in the generated config, so keep both `src/` and `examples/` in it.
 
 The [team favicon](assets/favicon.svg) is a 256px PNG inside an SVG. The command for regenerating it is in a comment in the file. If we get a vector copy of the mark, replacing that file keeps the same import path for every app.
+
+## Checking an app after a UI release
+
+Apps pin a release archive in their own manifest and lockfile. Check the app's default branch and run `npm ls @frc2064/ui` in the frontend directory to confirm the installed version. Build the same target the site serves. A hosted demo can use `npm run build:demo` while the normal build goes into a local application or robot binary.
+
+Check the deployment for the app's domain. Compare the JavaScript and CSS filenames in the live HTML with those in the intended build. If the site still points to an older archive, check the publish step for that demo. A successful library release or application test run alone does not publish a static demo.

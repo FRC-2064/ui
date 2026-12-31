@@ -6,7 +6,6 @@
     EmptyState,
     FilterBar,
     FilterPopover,
-    StatusPill,
     StatusText,
     type DataGridColumn,
     type FilterOption,
@@ -341,7 +340,7 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-2">
-          <StatusPill tone={item.statusTone} size="sm">{item.statusLabel}</StatusPill>
+          <StatusText label={item.statusLabel} tone={item.statusTone} />
           <span class="type-body-sm" style="color: var(--color-on-surface-variant)">
             {item.category} · <span class="type-mono">{item.reference}</span>
           </span>

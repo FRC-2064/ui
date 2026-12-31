@@ -6,7 +6,7 @@
     ProportionBar,
     RingGauge,
     Sparkline,
-    StatusPill,
+    StatusText,
     StatusTile,
     type ProportionSegment,
     type SparklinePoint
@@ -54,12 +54,11 @@
         displayValue="$34.80"
         label="Monthly cap"
         sublabel="of $50.00"
-        badge="70%"
         tone="info"
         size={160}
         strokeWidth={14}
       />
-      <StatusPill tone="success" size="sm" class="type-num">On pace · 11 days left</StatusPill>
+      <StatusText label="On pace" tone="success" fallback="11 days left" />
     </Card>
 
     <MetricTile

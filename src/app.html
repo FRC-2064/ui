@@ -3,6 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        const theme = localStorage.getItem('ui_demo_theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch {}
+    </script>
     <!-- Opens the font connections before the CSS that needs them has even
          been parsed. The stylesheet request itself comes from fonts.css. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -7,7 +7,7 @@
     { "name": "landscapes", "title": "Dashboard landscapes", "blurb": "Team 2064 projects are always named after tropical plants or jungle flora, each pairing a responsive botanical landscape with a circular mark drawn from the same scene.", "capture": "element" },
     { "name": "type", "title": "Type", "blurb": "Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono for code.", "capture": "element" },
     { "name": "buttons", "title": "Buttons", "blurb": "Seven tonal emphasis levels, press corner-morph physics, and icon buttons.", "capture": "element" },
-    { "name": "chips", "title": "Status text & pills", "blurb": "Subtle Focus-default StatusText for dense lists alongside filled StatusPill badges for details and blockers.", "capture": "element" },
+    { "name": "chips", "title": "Status text & pills", "blurb": "Try a bank outage to see how a metric flags a problem in its existing caption. Reserve filled pills for blockers.", "capture": "element" },
     { "name": "surfaces", "title": "Surfaces & hero band", "blurb": "Borderless tonal card layering and ambient domain-tinted HeroBand transitions.", "capture": "element" },
     { "name": "segmented-list", "title": "Segmented list", "blurb": "Google Health stacked rows (20px outer / 4px inner / 3px gap) with expandable detail and trailing pill CTA.", "capture": "element" },
     { "name": "data-grid", "title": "Responsive DataGrid & filters", "blurb": "Borderless sortable multi-column segmented grid replacing bordered tables, paired with FilterBar and FilterPopover.", "capture": "element" },

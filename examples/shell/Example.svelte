@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BottomNav, LandscapeMark, SiteHeader, StatusPill, ThemeToggle, createTheme, type NavItem } from '$lib/index';
+  import { BottomNav, LandscapeMark, SiteHeader, ThemeToggle, createTheme, type NavItem } from '$lib/index';
   import { LayoutDashboard, Users, Wallet, GitBranch } from 'lucide-svelte';
 
   let { theme = createTheme({ key: 'ui_demo_theme' }) } = $props();
@@ -23,7 +23,6 @@
     </a>
   {/snippet}
   {#snippet actions()}
-    <StatusPill tone="success" size="sm"><span class="type-num">v1.4</span></StatusPill>
     <ThemeToggle {theme} />
   {/snippet}
 </SiteHeader>

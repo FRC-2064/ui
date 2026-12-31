@@ -36,11 +36,11 @@
       <LandscapeBand
         variant="heliconia"
         title="Heliconia"
-        description="Team 2064's Svelte 5 component library (@frc2064/ui). Every component and composite reference page in examples/, rendered directly from source in Google Sans Flex."
+        description="Team 2064’s Svelte 5 component library"
       >
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="brand-mark">2064</span>
-          <span class="chip chip-on-canvas chip-sm type-num">v1.4 · Google Health M3 Expressive</span>
+          <span class="type-label type-num">Material 3 Expressive</span>
         </div>
       </LandscapeBand>
       <div class="flex justify-end">
@@ -50,13 +50,16 @@
       </div>
     </header>
 
-    <nav class="flex flex-wrap gap-1.5" aria-label="Jump to section">
-      {#each inline as example (example.name)}
-        <a href={`#${example.name}`} class="filter-chip no-underline">
-          {example.title}
-        </a>
-      {/each}
-    </nav>
+    <details>
+      <summary class="type-title w-fit cursor-pointer py-3">Jump to an example</summary>
+      <nav class="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Jump to section">
+        {#each inline as example (example.name)}
+          <a href={`#${example.name}`} class="type-body py-3 hover:underline">
+            {example.title}
+          </a>
+        {/each}
+      </nav>
+    </details>
 
     {#each inline as example, i (example.name)}
       {@const Example = byName[example.name]}

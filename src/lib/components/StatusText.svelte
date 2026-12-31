@@ -27,6 +27,8 @@
     tone?: StatusTone;
     fallback?: string;
     mode?: StatusTextMode;
+    /** Let a dashboard caption wrap. Dense rows truncate by default. */
+    wrap?: boolean;
     icon?: ComponentType;
     title?: string;
     class?: string;
@@ -38,6 +40,7 @@
     tone = 'neutral',
     fallback,
     mode = 'focus',
+    wrap = false,
     icon,
     title,
     class: className = '',
@@ -92,7 +95,7 @@
   data-state={showFallback ? 'fallback' : isAttention ? 'attention' : 'status'}
 >
   {#if showFallback}
-    <span class="truncate">{trimmedFallback}</span>
+    <span class:truncate={!wrap} class:wrap-anywhere={wrap}>{trimmedFallback}</span>
     {#if hasLabel && trimmedLabel !== trimmedFallback}
       <span class="sr-only">
         {#if trimmedLabel}
@@ -112,7 +115,7 @@
         aria-hidden="true"
       />
     {/if}
-    <span class="truncate">
+    <span class:truncate={!wrap} class:wrap-anywhere={wrap}>
       {#if trimmedLabel}
         {trimmedLabel}
       {:else}

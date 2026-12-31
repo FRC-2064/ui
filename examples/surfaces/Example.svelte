@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Card, HeroBand, SectionHeader, StatusPill } from '$lib/index';
+  import { Card, HeroBand, SectionHeader } from '$lib/index';
 </script>
 
 <div class="space-y-4">
@@ -33,7 +33,7 @@
           Domain-tinted backdrop curving seamlessly into the main canvas sheet
         </p>
       </div>
-      <StatusPill tone="violet">2026–2027</StatusPill>
+      <span class="type-label type-num shrink-0">2026–2027</span>
     </div>
 
     {#snippet sheet()}

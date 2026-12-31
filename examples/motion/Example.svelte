@@ -1,7 +1,7 @@
 <script lang="ts">
   import { flip } from 'svelte/animate';
   import { fly, scale } from 'svelte/transition';
-  import { SegmentedList, SegmentedRow, StatusPill } from '$lib/index';
+  import { SegmentedList, SegmentedRow, StatusText } from '$lib/index';
   import { listItem } from '$lib/motion';
 
   let rows = $state([
@@ -23,12 +23,10 @@
 <SegmentedList ariaLabel="Animated expense rows">
   {#each rows as row (row.id)}
     <div animate:flip={listItem.flip} in:fly={listItem.in} out:scale={listItem.out}>
-      <SegmentedRow title={row.name} subtitle={row.vendor}>
+      <SegmentedRow title={row.name}>
+        <StatusText label={row.status} tone={row.tone} fallback={row.vendor} />
         {#snippet trailing()}
-          <div class="flex items-center gap-2.5">
-            <StatusPill tone={row.tone} size="sm">{row.status}</StatusPill>
-            <span class="type-title type-num">{row.cost}</span>
-          </div>
+          <span class="type-title type-num">{row.cost}</span>
         {/snippet}
       </SegmentedRow>
     </div>

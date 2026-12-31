@@ -12,7 +12,7 @@ Our dashboards follow Google Health's take on Material 3 Expressive. There are a
 - Keep related rows close together. We use a 3px gap between rows, 10–12px between cards and 24px between sections. Skip the divider lines.
 - Use sentence case for titles, labels and buttons. The amount should be just as easy to read as the name of the part. Keep the numbers in the same font as the rest of the page and use `.type-num` so the digits line up.
 - Use blue for actions and active navigation, teal and violet for charts and goals, and keep the botanical banners and marks as the expressive visual anchor.
-- Spend semantic color deliberately (**Focus default**): in dense lists and directories, keep routine states quiet with `StatusText` (showing dates or normal context instead of green/neutral pills) and reserve vivid warning/error icons or filled `StatusPill` badges for exceptions, blockers, and expanded detail views. Keep Panther Red on the team logo in dashboards. The public site has its own colors and type in section 7.
+- Keep routine status in the space already used for a date or caption. Give a problem one colored icon and a short reason. Keep Panther Red on the team logo in dashboards. The public site has its own colors and type in section 7.
 
 ## 2. Colors
 
@@ -104,7 +104,7 @@ Use the presets from `@frc2064/ui/motion` or the matching CSS variables.
 | Whether Discord, GitHub and Vertex are online | A two-column grid of `StatusTile` components |
 | How much of the budget went to each category | `ProportionBar` |
 | Status in a list, grid, or directory | `StatusText` — default **Focus** mode replaces routine statuses with dates/context and flags warnings/errors with one colored icon + short reason; use `mode="inline"` on audit/comparison views |
-| Status inside expanded details or a consequential blocker | A filled `StatusPill` (avoid wrapping routine success states, categories, or dates in colored pills) |
+| A blocker in a focused view | Use a filled `StatusPill` sparingly for a state like “Transfer blocked”. Use `StatusText` for routine detail. |
 | Enabling a repository or choosing several items | `Switch` for a setting that takes effect immediately or `Checkbox` for a form |
 | Separating days in an activity feed | `WavyDivider` |
 | A message that needs to stay on the page | `Banner` |
@@ -113,15 +113,16 @@ Use the presets from `@frc2064/ui/motion` or the matching CSS variables.
 
 ### Showing status without visual clutter (Focus default)
 
-Material 3 Expressive gets its personality from our botanical `LandscapeBand` / `LandscapeMark` artwork, tactile corner morphs, tonal surfaces, and animated charts — not from filling every row in a list with bright colored pills.
+A total labeled “Across 2 accounts” already explains its scope. Adding an “All accounts” badge costs a line and makes the card look actionable. If one bank goes offline, the same space can say “Partial total · Bank excluded”. Try the [bank outage example](examples/chips/Example.svelte).
 
-Choose the information before choosing the component:
-
+- **Metrics** use one wrapping caption below the number, before any chart. With no `note`, `MetricTile` shows the `status` as text. With a note, routine colored states such as “Live synced” remain available to screen readers and on hover. Neutral metadata such as a verification date stays visible alongside the note. A warning or error leads with one icon and the reason, followed by any distinct note. Put essential facts like battery duration and predicted points in the note when upgrading.
+- **Service health and ranges** keep the actual state visible. `StatusTile` uses a quiet service icon and `RangeMeter` keeps the colored fill. Only the exception icon draws attention to the status. Use `StatusText wrap` for longer captions and the default truncation in dense rows.
+- **Counts** describe quantity. Use plain numbers beside tabs and filters. A bottom navigation count has a neutral backing for legibility over the icon. Keep the selected control easy to recognize.
 - **Focus (default for browsing lists and dashboards):** Keep identity and the primary value fixed. Use `StatusText` with `fallback` so routine rows show calm metadata (like a date, match number, or short context) while exceptions (`warning`, `error`) swap that slot for a colored icon and short reason (`Missing receipt`, `Pending review`, `Sync failed`). Always expose the exact state inside the expanded row or detail view (and via `.sr-only` when `fallback` is shown). Never hide failures, stale/unknown data, or safety/offline warnings.
 - **Monitoring screens:** Where health is the main question (for example service status in Canopy), omit `fallback` on `StatusText` so healthy items still read explicitly (`Online`, `Synced`) in calm secondary text while only degraded or failed services carry strong color.
 - **Inline (`mode="inline"` on `StatusText`):** Use on audit or reconciliation screens where people compare every state at a glance. Color moves to small icons rather than heavy pills.
 - **Queue (grouped by next step):** Use only on dedicated approval or triage queues where clearing work is the entire task, keeping chronological order inside browsing lists and keeping folded records searchable.
-- **Reserve `StatusPill` for emphasis:** Use filled `StatusPill` inside focused row details, header summaries, or rare consequential blockers. Don't repeat the same fact in a heading count, a status pill, and a trailing action, and keep plain categories, sources, and dates as neutral metadata text rather than colored pills.
+- **Reserve `StatusPill` for blockers.** In details, give the reader the exact status and the next step. Skip pills for dates, sources, categories, versions and healthy services. State a fact once, even when there is room for a count, a label and an action.
 - **Calm reactive feedback:** Confirm user actions immediately and return focus to the affected record or next valid target. Avoid flashing transient banners for fast background syncs; surface real failures and stale data promptly.
 
 ### A couple of things that tend to come up with DataGrid

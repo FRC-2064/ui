@@ -12,7 +12,7 @@ We [generate this page](../CONTRIBUTING.md#updating-the-screenshots) from the ex
 - [Dashboard landscapes](#dashboard-landscapes) — Team 2064 projects are always named after tropical plants or jungle flora, each pairing a responsive botanical landscape with a circular mark drawn from the same scene.
 - [Type](#type) — Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono for code.
 - [Buttons](#buttons) — Seven tonal emphasis levels, press corner-morph physics, and icon buttons.
-- [Status text & pills](#status-text--pills) — Subtle Focus-default StatusText for dense lists alongside filled StatusPill badges for details and blockers.
+- [Status text & pills](#status-text--pills) — Try a bank outage to see how a metric flags a problem in its existing caption. Reserve filled pills for blockers.
 - [Surfaces & hero band](#surfaces--hero-band) — Borderless tonal card layering and ambient domain-tinted HeroBand transitions.
 - [Segmented list](#segmented-list) — Google Health stacked rows (20px outer / 4px inner / 3px gap) with expandable detail and trailing pill CTA.
 - [Responsive DataGrid & filters](#responsive-datagrid--filters) — Borderless sortable multi-column segmented grid replacing bordered tables, paired with FilterBar and FilterPopover.
@@ -49,7 +49,6 @@ Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finan
     LandscapeBand,
     ProgressTile,
     Sparkline,
-    StatusPill,
     StatusText,
     WavyDivider,
     toasts,
@@ -481,9 +480,7 @@ Balances bento, filter bar, and responsive segmented DataGrid for FRC 2064 finan
       {#snippet detail(item, { close })}
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <StatusPill tone={statusMeta[item.status].tone} size="sm">
-              {statusMeta[item.status].label}
-            </StatusPill>
+            <StatusText label={statusMeta[item.status].label} tone={statusMeta[item.status].tone} />
             <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
               {item.dateLabel} · Requested by {item.requestedBy}
             </span>
@@ -679,7 +676,6 @@ Mission control ring gauge, 14-day capsule bars, student cap range meters, syste
     SectionHeader,
     SegmentedList,
     SegmentedRow,
-    StatusPill,
     StatusText,
     StatusTile,
     Switch,
@@ -883,27 +879,11 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
     </div>
   </LandscapeBand>
 
-  {#snippet resumeBannerAction()}
-    <button type="button" class="btn btn-sm btn-filled" onclick={togglePause}>
-      <Play size={14} aria-hidden="true" />
-      <span>Resume Banyan</span>
-    </button>
-  {/snippet}
-
-  <Banner
-    tone={paused ? 'error' : 'success'}
-    title={paused ? 'Emergency pause active' : 'Banyan is live in #banyan'}
-    action={paused ? resumeBannerAction : undefined}
-  >
-    {#if paused}
-      New Discord forum threads and <span class="type-mono">/code</span> PR jobs are paused. Active jobs have drained cleanly.
-    {:else}
-      Vertex AI context caching is active across <span class="type-num">{syncedRepos}</span> indexed repos.
-      {requireMentorApproval
-        ? ' Mentor approval is required before /code opens a PR.'
-        : ' Students within cap headroom can open draft /code PRs directly.'}
-    {/if}
-  </Banner>
+  {#if paused}
+    <Banner tone="error" title="Emergency pause active">
+      New Discord threads and <span class="type-mono">/code</span> jobs are paused. Active jobs have finished.
+    </Banner>
+  {/if}
 
   <div class="grid gap-3 lg:grid-cols-12">
     <Card class="flex flex-col items-center justify-center gap-3 text-center lg:col-span-4">
@@ -925,8 +905,6 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
       label="Runs this week"
       value={48}
       unit="runs · 72% cached"
-      status={paused ? 'Paused' : 'Bot live'}
-      statusTone={paused ? 'error' : 'success'}
     >
       {#snippet chart()}
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -1067,7 +1045,7 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
     {#each forumRuns as run (run.id)}
       {@const status = runStatus(run)}
       <SegmentedRow
-        meta={`${run.repo} · ${run.time}`}
+        meta={run.repo}
         title={run.student}
         subtitle={run.prompt}
         expandable
@@ -1087,7 +1065,7 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
         {#snippet detail()}
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <StatusPill tone={status.tone} size="sm">{status.label}</StatusPill>
+              <StatusText label={status.label} tone={status.tone} />
               <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
                 {run.telemetry}
               </span>
@@ -2235,62 +2213,51 @@ Seven tonal emphasis levels, press corner-morph physics, and icon buttons.
 
 ## Status text & pills
 
-Subtle Focus-default StatusText for dense lists alongside filled StatusPill badges for details and blockers.
+Try a bank outage to see how a metric flags a problem in its existing caption. Reserve filled pills for blockers.
 
 ![Status text & pills](chips/preview.png)
 
 ```svelte
 <script lang="ts">
-  import { StatusPill, StatusText, Card } from '@frc2064/ui';
-  import { Check, AlertTriangle, Sparkles } from 'lucide-svelte';
+  import { MetricTile, StatusPill, StatusText, Switch } from '@frc2064/ui';
+
+  let offline = $state(false);
 </script>
 
 <div class="space-y-4">
-  <Card padding="sm" class="space-y-3">
-    <p class="type-label" style="color: var(--color-on-surface-variant)">
-      StatusText — Focus default for dense lists (only warnings and errors pull color)
-    </p>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-      <StatusText label="Cleared" tone="success" fallback="Nov 24" />
-      <StatusText label="Pending review" tone="warning" fallback="Nov 26" />
-      <StatusText label="Sync failed" tone="error" fallback="2 min ago" />
-      <StatusText label="Online" tone="success" />
-    </div>
+  <Switch label="Simulate a bank outage" size="sm" bind:checked={offline} />
 
-    <p class="type-label pt-1" style="color: var(--color-on-surface-variant)">
-      Inline mode — audits and side-by-side status comparison
-    </p>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-      <StatusText label="Cleared" tone="success" mode="inline" />
-      <StatusText label="In transit" tone="info" mode="inline" />
-      <StatusText label="Missing receipt" tone="warning" mode="inline" />
-      <StatusText label="Rejected" tone="error" mode="inline" />
-    </div>
-  </Card>
+  <div class="grid gap-3 sm:grid-cols-3" aria-live="polite">
+    <MetricTile
+      label="Total on hand"
+      value={offline ? '$6,410' : '$21,230'}
+      note={offline ? 'Bank excluded' : 'Across 2 accounts'}
+      status={offline ? 'Partial total' : 'All accounts'}
+      statusTone={offline ? 'warning' : 'primary'}
+    />
+    <MetricTile
+      label="Hack Club Bank"
+      value={offline ? null : '$14,820'}
+      note={offline ? undefined : 'Updated 2 min ago'}
+      status={offline ? 'Sync failed' : 'Live synced'}
+      statusTone={offline ? 'error' : 'success'}
+    />
+    <MetricTile label="Region 15 account" value="$6,410" note="Verified Nov 28" />
+  </div>
 
-  <div class="space-y-2">
-    <p class="type-label" style="color: var(--color-on-surface-variant)">
-      StatusPill — reserved for expanded row details and consequential blockers
-    </p>
-    <div class="flex flex-wrap items-center gap-2">
-      <StatusPill tone="success" icon={Check}>In range</StatusPill>
-      <StatusPill tone="warning" icon={AlertTriangle}>Near cap</StatusPill>
-      <StatusPill tone="error">Over limit</StatusPill>
-      <StatusPill tone="info" icon={Sparkles}>Code PR</StatusPill>
-      <StatusPill tone="primary">Approved</StatusPill>
-      <StatusPill tone="teal">Active</StatusPill>
-      <StatusPill tone="violet">Grant</StatusPill>
-      <StatusPill tone="neutral-canvas">On canvas</StatusPill>
-      <StatusPill tone="success" size="sm">Small</StatusPill>
-    </div>
-
-    <!-- Inside a card, neutral pills automatically recess to surface canvas tone. -->
-    <Card padding="sm" class="flex flex-wrap items-center gap-2">
-      <span class="type-body-sm" style="color: var(--color-on-surface-variant)">Inside a card:</span>
-      <StatusPill tone="neutral" size="sm">44 left</StatusPill>
-      <StatusPill tone="neutral" size="sm">No data</StatusPill>
-      <StatusPill tone="warning" size="sm">Awaiting approval</StatusPill>
-    </Card>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <span class="type-label">Expense list</span>
+    <StatusText label="Cleared" tone="success" fallback="Nov 24" />
+    <StatusText label="Missing receipt" tone="warning" fallback="Nov 26" />
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <span class="type-label">Reconciliation</span>
+    <StatusText label="Cleared" tone="success" mode="inline" />
+    <StatusText label="Rejected" tone="error" mode="inline" />
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <span class="type-label">Payment details</span>
+    <StatusPill tone="error" size="sm">Transfer blocked</StatusPill>
   </div>
 </div>
 ```
@@ -2305,7 +2272,7 @@ Borderless tonal card layering and ambient domain-tinted HeroBand transitions.
 
 ```svelte
 <script lang="ts">
-  import { Card, HeroBand, SectionHeader, StatusPill } from '@frc2064/ui';
+  import { Card, HeroBand, SectionHeader } from '@frc2064/ui';
 </script>
 
 <div class="space-y-4">
@@ -2339,7 +2306,7 @@ Borderless tonal card layering and ambient domain-tinted HeroBand transitions.
           Domain-tinted backdrop curving seamlessly into the main canvas sheet
         </p>
       </div>
-      <StatusPill tone="violet">2026–2027</StatusPill>
+      <span class="type-label type-num shrink-0">2026–2027</span>
     </div>
 
     {#snippet sheet()}
@@ -2368,7 +2335,6 @@ Google Health stacked rows (20px outer / 4px inner / 3px gap) with expandable de
     SectionHeader,
     SegmentedList,
     SegmentedRow,
-    StatusPill,
     StatusText,
     type AvatarTone,
     type StatusTone
@@ -2562,7 +2528,7 @@ Google Health stacked rows (20px outer / 4px inner / 3px gap) with expandable de
         {#snippet detail()}
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <StatusPill tone={item.statusTone} size="sm">{item.status}</StatusPill>
+              <StatusText label={item.status} tone={item.statusTone} />
               <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
                 {item.meta}
               </span>
@@ -2631,7 +2597,6 @@ Borderless sortable multi-column segmented grid replacing bordered tables, paire
     EmptyState,
     FilterBar,
     FilterPopover,
-    StatusPill,
     StatusText,
     type DataGridColumn,
     type FilterOption,
@@ -2966,7 +2931,7 @@ Borderless sortable multi-column segmented grid replacing bordered tables, paire
         </p>
 
         <div class="flex flex-wrap items-center gap-2">
-          <StatusPill tone={item.statusTone} size="sm">{item.statusLabel}</StatusPill>
+          <StatusText label={item.statusLabel} tone={item.statusTone} />
           <span class="type-body-sm" style="color: var(--color-on-surface-variant)">
             {item.category} · <span class="type-mono">{item.reference}</span>
           </span>
@@ -3009,7 +2974,7 @@ Bento KPI tiles, filled progress cards, circular ring gauges, status tiles, and 
     ProportionBar,
     RingGauge,
     Sparkline,
-    StatusPill,
+    StatusText,
     StatusTile,
     type ProportionSegment,
     type SparklinePoint
@@ -3057,12 +3022,11 @@ Bento KPI tiles, filled progress cards, circular ring gauges, status tiles, and 
         displayValue="$34.80"
         label="Monthly cap"
         sublabel="of $50.00"
-        badge="70%"
         tone="info"
         size={160}
         strokeWidth={14}
       />
-      <StatusPill tone="success" size="sm" class="type-num">On pace · 11 days left</StatusPill>
+      <StatusText label="On pace" tone="success" fallback="11 days left" />
     </Card>
 
     <MetricTile
@@ -3298,7 +3262,6 @@ M3 Expressive switches, checkboxes, banners, avatars, copyable code blocks, wavy
     CodeBlock,
     EmptyState,
     Fab,
-    StatusPill,
     Switch,
     WavyDivider,
     type AvatarTone
@@ -3342,12 +3305,7 @@ M3 Expressive switches, checkboxes, banners, avatars, copyable code blocks, wavy
 <div class="space-y-6">
   <div class="grid gap-3 md:grid-cols-2">
     <Card padding="md" class="space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <p class="type-title">Switches</p>
-        <StatusPill tone={allowPro ? 'success' : 'neutral'} size="sm">
-          {allowPro ? 'Pro enabled' : 'Flash only'}
-        </StatusPill>
-      </div>
+      <p class="type-title">Switches</p>
 
       <div class="space-y-4">
         <Switch
@@ -3378,9 +3336,9 @@ M3 Expressive switches, checkboxes, banners, avatars, copyable code blocks, wavy
       <div class="space-y-4">
         <div class="flex items-center justify-between gap-2">
           <p class="type-title">Checkboxes</p>
-          <StatusPill tone={completedChecks === 3 ? 'success' : 'neutral'} size="sm" class="type-num">
+          <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
             {completedChecks} of 3 complete
-          </StatusPill>
+          </span>
         </div>
 
         <div class="space-y-3.5">
@@ -3788,7 +3746,7 @@ Shared M3 Expressive spatial and effects easings on a reordering segmented list.
 <script lang="ts">
   import { flip } from 'svelte/animate';
   import { fly, scale } from 'svelte/transition';
-  import { SegmentedList, SegmentedRow, StatusPill } from '@frc2064/ui';
+  import { SegmentedList, SegmentedRow, StatusText } from '@frc2064/ui';
   import { listItem } from '@frc2064/ui/motion';
 
   let rows = $state([
@@ -3810,12 +3768,10 @@ Shared M3 Expressive spatial and effects easings on a reordering segmented list.
 <SegmentedList ariaLabel="Animated expense rows">
   {#each rows as row (row.id)}
     <div animate:flip={listItem.flip} in:fly={listItem.in} out:scale={listItem.out}>
-      <SegmentedRow title={row.name} subtitle={row.vendor}>
+      <SegmentedRow title={row.name}>
+        <StatusText label={row.status} tone={row.tone} fallback={row.vendor} />
         {#snippet trailing()}
-          <div class="flex items-center gap-2.5">
-            <StatusPill tone={row.tone} size="sm">{row.status}</StatusPill>
-            <span class="type-title type-num">{row.cost}</span>
-          </div>
+          <span class="type-title type-num">{row.cost}</span>
         {/snippet}
       </SegmentedRow>
     </div>
@@ -3833,7 +3789,7 @@ Borderless SiteHeader on desktop, BottomNav on phones.
 
 ```svelte
 <script lang="ts">
-  import { BottomNav, LandscapeMark, SiteHeader, StatusPill, ThemeToggle, createTheme, type NavItem } from '@frc2064/ui';
+  import { BottomNav, LandscapeMark, SiteHeader, ThemeToggle, createTheme, type NavItem } from '@frc2064/ui';
   import { LayoutDashboard, Users, Wallet, GitBranch } from 'lucide-svelte';
 
   let { theme = createTheme({ key: 'ui_demo_theme' }) } = $props();
@@ -3857,7 +3813,6 @@ Borderless SiteHeader on desktop, BottomNav on phones.
     </a>
   {/snippet}
   {#snippet actions()}
-    <StatusPill tone="success" size="sm"><span class="type-num">v1.4</span></StatusPill>
     <ThemeToggle {theme} />
   {/snippet}
 </SiteHeader>

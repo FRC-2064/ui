@@ -85,7 +85,7 @@
       {/if}
       <span>{option.label}</span>
       {#if option.badge !== undefined && option.badge > 0}
-        <span class={`segmented-badge ${active ? '' : 'segmented-badge-alert'}`}>
+        <span class="segmented-badge type-num">
           {option.badge}
         </span>
       {/if}

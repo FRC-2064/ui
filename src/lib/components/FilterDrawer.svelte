@@ -120,12 +120,7 @@
   <SlidersHorizontal size={16} aria-hidden="true" />
   <span>{label}</span>
   {#if changes > 0}
-    <span
-      class="type-num inline-flex min-w-[18px] items-center justify-center rounded-full px-1.5 text-[11px] leading-[18px] font-semibold"
-      style="background: var(--color-primary); color: var(--color-on-primary);"
-    >
-      {changes}
-    </span>
+    <span class="type-label-sm type-num">{changes}</span>
   {/if}
 </button>
 

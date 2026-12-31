@@ -4,6 +4,7 @@
 
 <script lang="ts">
   import type { ComponentType } from 'svelte';
+  import StatusText from './StatusText.svelte';
   import { EMPTY_METRIC, isEmptyMetric } from '../viz';
 
   interface Props {
@@ -26,62 +27,24 @@
     class: className = ''
   }: Props = $props();
 
-  const toneStyles: Record<
-    StatusTileTone,
-    { statusColor: string; iconBg: string; iconColor: string }
-  > = {
-    success: {
-      statusColor: 'var(--color-success)',
-      iconBg: 'var(--color-success-container)',
-      iconColor: 'var(--color-on-success-container)'
-    },
-    warning: {
-      statusColor: 'var(--color-warning)',
-      iconBg: 'var(--color-warning-container)',
-      iconColor: 'var(--color-on-warning-container)'
-    },
-    error: {
-      statusColor: 'var(--color-error)',
-      iconBg: 'var(--color-error-container)',
-      iconColor: 'var(--color-on-error-container)'
-    },
-    primary: {
-      statusColor: 'var(--color-primary)',
-      iconBg: 'var(--color-primary-container)',
-      iconColor: 'var(--color-on-primary-container)'
-    },
-    muted: {
-      statusColor: 'var(--color-on-surface-variant)',
-      iconBg: 'var(--color-surface-container-high)',
-      iconColor: 'var(--color-on-surface-variant)'
-    }
-  };
-
-  const styleTokens = $derived(toneStyles[statusTone]);
   const displayStatus = $derived(isEmptyMetric(status) ? EMPTY_METRIC : status);
 </script>
 
 {#snippet content()}
   {#if Icon}
-    <span
-      class="inline-grid size-9 shrink-0 place-items-center rounded-full"
-      style={`background: ${styleTokens.iconBg}; color: ${styleTokens.iconColor};`}
-      aria-hidden="true"
-    >
-      <Icon size={18} />
-    </span>
+    <Icon size={18} class="shrink-0 max-[360px]:hidden" style="color: var(--color-on-surface-variant)" aria-hidden="true" />
   {/if}
 
   <div class="min-w-0 flex-1">
-    <div class="type-title truncate" style="color: var(--color-on-surface)">
+    <div class="type-title type-num wrap-anywhere" style="color: var(--color-on-surface)">
       {title}
     </div>
-    <div
-      class="type-body-sm type-num truncate font-medium"
-      style={`color: ${styleTokens.statusColor}`}
-    >
-      {displayStatus}
-    </div>
+    <StatusText
+      label={displayStatus}
+      tone={statusTone === 'muted' ? 'neutral' : statusTone}
+      class="type-num flex"
+      wrap
+    />
   </div>
 {/snippet}
 
@@ -97,7 +60,7 @@
   <button
     type="button"
     {onclick}
-    class={`status-tile card-interactive w-full border-0 text-left ${className}`}
+    class={`status-tile card-interactive w-full text-left ${className}`}
   >
     {@render content()}
   </button>
