@@ -2152,10 +2152,14 @@ Sentence-case Google Sans Flex hierarchy, tabular figures, and JetBrains Mono fo
 ![Type](type/preview.png)
 
 ```svelte
+<script lang="ts">
+  import { TeamWordmark } from '@frc2064/ui';
+</script>
+
 <!-- Sentence-case Google Sans Flex scale. JetBrains Mono is reserved for code/IDs. -->
 <div class="space-y-2">
   <div class="flex items-center gap-3 pb-1">
-    <span class="brand-mark">2064</span>
+    <TeamWordmark />
     <span class="type-body-sm" style="color: var(--color-on-surface-variant)">
       Brand lockup only — Panther Red (#CD2030) never appears on UI controls
     </span>
@@ -3833,7 +3837,7 @@ Borderless SiteHeader on desktop, BottomNav on phones.
 
 ```svelte
 <script lang="ts">
-  import { BottomNav, LandscapeMark, SiteHeader, StatusPill, ThemeToggle, createTheme, type NavItem } from '@frc2064/ui';
+  import { BottomNav, LandscapeMark, SiteHeader, StatusPill, TeamWordmark, ThemeToggle, createTheme, type NavItem } from '@frc2064/ui';
   import { LayoutDashboard, Users, Wallet, GitBranch } from 'lucide-svelte';
 
   let { theme = createTheme({ key: 'ui_demo_theme' }) } = $props();
@@ -3852,7 +3856,7 @@ Borderless SiteHeader on desktop, BottomNav on phones.
   {#snippet brand()}
     <a href="/" class="flex items-center gap-2.5 no-underline" style="color: var(--color-on-surface)">
       <LandscapeMark variant="heliconia" />
-      <span class="brand-mark type-num">2064</span>
+      <TeamWordmark />
       <span class="type-title">Heliconia</span>
     </a>
   {/snippet}

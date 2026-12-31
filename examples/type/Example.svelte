@@ -1,7 +1,11 @@
+<script lang="ts">
+  import { TeamWordmark } from '$lib/index';
+</script>
+
 <!-- Sentence-case Google Sans Flex scale. JetBrains Mono is reserved for code/IDs. -->
 <div class="space-y-2">
   <div class="flex items-center gap-3 pb-1">
-    <span class="brand-mark">2064</span>
+    <TeamWordmark />
     <span class="type-body-sm" style="color: var(--color-on-surface-variant)">
       Brand lockup only — Panther Red (#CD2030) never appears on UI controls
     </span>

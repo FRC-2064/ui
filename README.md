@@ -112,11 +112,12 @@ Team 2064 software projects are always named after tropical plants or jungle flo
 
 ```svelte
 <script lang="ts">
-  import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
+  import { LandscapeBand, LandscapeMark, TeamWordmark } from '@frc2064/ui';
 </script>
 
 <a href="/" class="flex items-center gap-2">
   <LandscapeMark variant="cacao" />
+  <TeamWordmark />
   <span class="type-title">Cacao</span>
 </a>
 

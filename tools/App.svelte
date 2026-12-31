@@ -5,6 +5,7 @@
     FilterBar,
     PageHeader,
     SectionHeader,
+    TeamWordmark,
     ThemeToggle,
     type FilterOption
   } from '$lib/index';
@@ -70,7 +71,7 @@
   <header class="site-header sticky top-0 z-30" class:is-scrolled={scrolled}>
     <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
       <a href="/" class="flex items-center gap-2.5 no-underline" style="color: inherit;">
-        <span class="brand-mark">2064</span>
+        <TeamWordmark />
         <div class="leading-tight">
           <span class="type-title block">Tools</span>
         </div>

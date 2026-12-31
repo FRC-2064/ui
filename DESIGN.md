@@ -74,7 +74,7 @@ For dashboards we use Google Sans Flex with optical sizes 6–144, weights 300�
 The easiest place to see how the corner sizes work is a [segmented list](examples/segmented-list/Example.svelte). The top of the first row and the bottom of the last row have 20px corners. The sides facing each other have 4px corners. Press, select or expand a row and its corners round out to 16px.
 
 - `--shape-xs: 4px` — inner touching corners of `SegmentedRow`
-- `--shape-s: 8px` — compact inputs, brand crest
+- `--shape-s: 8px` — compact inputs
 - `--shape-m: 12px` — filled inputs, pressed buttons
 - `--shape-l: 16px` — `Fab`, `Banner`, `CodeBlock`, `Toast`, active or expanded `SegmentedRow`
 - `--shape-card: 20px` — `Card`, `MetricTile`, `ProgressTile`, `SegmentedList` outer corners
@@ -186,13 +186,14 @@ You should be able to tell which app you're opening from the shape of the plant,
 - Start with a 720 × 220 SVG. Use a soft sky, a round sun, a few flat layers of distant terrain and one clear foreground plant. Keep fine details sparse. Use the `--color-landscape-*` roles from `ui.css` for both themes.
 - Place the main silhouette near the right edge, around x = 640. The artwork fades out toward the text and crops from the left in narrow containers. Keep the plant recognizable at 390px and 1280px and check longer titles and wrapped actions in both themes.
 - Simplify the same plant for a square 512 × 512 SVG. Keep its defining shape inside the central circle and extend the sky and ground to every edge. Check the circular crop at 32px and the favicon at 16px. Use a stable palette in standalone icons so they also work outside the app.
-- Keep the 2064 wordmark separate. Give the home link a clear accessible name. The default `LandscapeMark` is 32px across. Set `size` to change it. Leave `alt` empty beside the app name or supply it when the mark stands alone.
+- Keep the 2064 wordmark separate. Use `TeamWordmark` for the official Panther Project artwork. Its default alt text includes the team number. Use `.type-num` alone for dynamic team numbers.
+- The default `LandscapeMark` is 32px across. Set `size` to change it. Leave `alt` empty beside the app name or supply it when the mark stands alone.
 
 ### Overview with a home link and an action
 
 ```svelte
 <script lang="ts">
-  import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
+  import { LandscapeBand, LandscapeMark, TeamWordmark } from '@frc2064/ui';
 
   const variant = 'cacao';
 </script>
@@ -200,6 +201,7 @@ You should be able to tell which app you're opening from the shape of the plant,
 <!-- Place this link in the SiteHeader brand snippet. -->
 <a href="/dashboard" class="flex items-center gap-2">
   <LandscapeMark {variant} />
+  <TeamWordmark />
   <span class="type-title">Cacao</span>
 </a>
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BottomNav, LandscapeMark, SiteHeader, StatusPill, ThemeToggle, createTheme, type NavItem } from '$lib/index';
+  import { BottomNav, LandscapeMark, SiteHeader, StatusPill, TeamWordmark, ThemeToggle, createTheme, type NavItem } from '$lib/index';
   import { LayoutDashboard, Users, Wallet, GitBranch } from 'lucide-svelte';
 
   let { theme = createTheme({ key: 'ui_demo_theme' }) } = $props();
@@ -18,7 +18,7 @@
   {#snippet brand()}
     <a href="/" class="flex items-center gap-2.5 no-underline" style="color: var(--color-on-surface)">
       <LandscapeMark variant="heliconia" />
-      <span class="brand-mark type-num">2064</span>
+      <TeamWordmark />
       <span class="type-title">Heliconia</span>
     </a>
   {/snippet}
