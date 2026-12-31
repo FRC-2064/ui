@@ -7,6 +7,7 @@
     FilterBar,
     FilterPopover,
     StatusPill,
+    StatusText,
     type DataGridColumn,
     type FilterOption,
     type StatusTone
@@ -298,7 +299,7 @@
       </span>
 
       <div>
-        <StatusPill tone={item.statusTone} size="sm">{item.statusLabel}</StatusPill>
+        <StatusText label={item.statusLabel} tone={item.statusTone} fallback={item.date} />
       </div>
 
       <div class="flex items-center justify-between gap-2 md:justify-end">
@@ -340,13 +341,10 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-2">
-          <StatusPill tone="neutral" size="sm">{item.category}</StatusPill>
-          <StatusPill tone="neutral" size="sm">
-            <span class="type-mono">{item.reference}</span>
-          </StatusPill>
-          {#if item.needsMentor}
-            <StatusPill tone="warning" size="sm">Awaiting treasurer approval</StatusPill>
-          {/if}
+          <StatusPill tone={item.statusTone} size="sm">{item.statusLabel}</StatusPill>
+          <span class="type-body-sm" style="color: var(--color-on-surface-variant)">
+            {item.category} · <span class="type-mono">{item.reference}</span>
+          </span>
         </div>
       </div>
     {/snippet}

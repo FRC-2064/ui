@@ -25,6 +25,12 @@
      * back to. Callers that can bind should bind.
      */
     onchange?: (value: string) => void;
+    /**
+     * Opt into responsive mobile view-tab behavior (`.segmented-tabs`):
+     * stretches full-width below `768px` and hides icons below `545px` when 3+
+     * options are present so phone sub-navigation fits cleanly without clipping.
+     */
+    responsive?: boolean;
     class?: string;
     ariaLabel?: string;
   }
@@ -33,6 +39,7 @@
     options,
     value = $bindable(),
     onchange,
+    responsive = false,
     class: className = '',
     ariaLabel
   }: Props = $props();
@@ -54,7 +61,12 @@
   });
 </script>
 
-<div class={`segmented ${className}`} bind:this={segEl} role="group" aria-label={ariaLabel}>
+<div
+  class={`segmented ${responsive ? 'segmented-tabs' : ''} ${className}`.trim()}
+  bind:this={segEl}
+  role="group"
+  aria-label={ariaLabel}
+>
   <div class="segmented-indicator" class:is-ready={indReady} bind:this={indEl} aria-hidden="true"></div>
   {#each options as option (option.value)}
     {@const active = option.value === value}

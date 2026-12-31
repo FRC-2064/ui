@@ -12,6 +12,7 @@
     ProgressTile,
     Sparkline,
     StatusPill,
+    StatusText,
     WavyDivider,
     toasts,
     type DataGridColumn,
@@ -328,8 +329,7 @@
     <MetricTile
       label="Hack Club Bank"
       value="$14,820"
-      status={bankStatus}
-      statusTone="success"
+      note={bankStatus}
     >
       {#snippet chart()}
         <Sparkline points={hcbTrend} tone="success" height={48} />
@@ -339,9 +339,7 @@
     <MetricTile
       label="Region 15 account"
       value="$6,410"
-      note="District PO reserve · 2 open POs"
-      status="Verified Nov 28"
-      statusTone="neutral"
+      note="District PO reserve · Verified Nov 28"
     />
 
     <ProgressTile
@@ -412,7 +410,7 @@
         <div class="min-w-0">
           <p class="type-title truncate">{item.title}</p>
           <p class="type-body-sm type-num truncate" style="color: var(--color-on-surface-variant)">
-            {item.vendor} · {item.dateLabel} · {item.source === 'logged' ? 'Logged' : 'Bank only'}
+            {item.vendor} · {item.source === 'logged' ? 'Logged' : 'Bank only'}
           </p>
         </div>
 
@@ -423,10 +421,12 @@
           {item.category}
         </span>
 
-        <div class="flex items-center gap-1.5">
-          <StatusPill tone={statusMeta[item.status].tone} size="sm">
-            {statusMeta[item.status].label}
-          </StatusPill>
+        <div class="flex items-center">
+          <StatusText
+            label={statusMeta[item.status].label}
+            tone={statusMeta[item.status].tone}
+            fallback={item.dateLabel}
+          />
         </div>
 
         <div class="flex items-center justify-between gap-2 md:justify-end">
@@ -442,6 +442,15 @@
 
       {#snippet detail(item, { close })}
         <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <StatusPill tone={statusMeta[item.status].tone} size="sm">
+              {statusMeta[item.status].label}
+            </StatusPill>
+            <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
+              {item.dateLabel} · Requested by {item.requestedBy}
+            </span>
+          </div>
+
           <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div class="min-w-0">
               <dt class="type-label-sm" style="color: var(--color-on-surface-subtle)">Vendor</dt>
@@ -457,16 +466,14 @@
             </div>
             <div class="min-w-0">
               <dt class="type-label-sm" style="color: var(--color-on-surface-subtle)">Linked grant</dt>
-              <dd class="mt-0.5">
-                <StatusPill tone={item.grant === 'Unassigned' ? 'neutral-canvas' : 'violet'} size="sm">
-                  {item.grant}
-                </StatusPill>
+              <dd class="type-body mt-0.5 truncate" style="color: var(--color-on-surface-variant)">
+                {item.grant}
               </dd>
             </div>
           </dl>
 
           <p class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
-            {item.notes} · Requested by {item.requestedBy}.
+            {item.notes}
           </p>
 
           <div class="flex flex-wrap items-center justify-between gap-2">

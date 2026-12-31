@@ -61,7 +61,7 @@
     {#each inline as example, i (example.name)}
       {@const Example = byName[example.name]}
       {#if Example}
-        {#if i === 2}
+        {#if i === 3}
           <WavyDivider label="Component primitives" />
         {/if}
         <section id={example.name} class="scroll-mt-20 space-y-3">

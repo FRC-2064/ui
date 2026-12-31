@@ -8,6 +8,8 @@
     icon?: ComponentType;
     tone?: 'default' | 'warning';
   }
+
+  export type FilterMobileOptionsMode = 'wrap' | 'scroll' | 'select';
 </script>
 
 <script lang="ts">
@@ -18,6 +20,15 @@
     options?: FilterOption[];
     value?: string;
     onchange?: (value: string) => void;
+    /** Accessible label for the filter option group or mobile select. */
+    optionsLabel?: string;
+    /**
+     * How `options` adapt on phone screens (`< 768px`):
+     * - `'wrap'` (default): wrapping chip rows
+     * - `'scroll'`: single horizontal scrollable chip strip
+     * - `'select'`: compact native pill `<select>` with counts
+     */
+    mobileOptions?: FilterMobileOptionsMode;
     search?: string;
     searchPlaceholder?: string;
     showSearch?: boolean;
@@ -29,6 +40,8 @@
     options = [],
     value = $bindable<string>('all'),
     onchange,
+    optionsLabel = 'Filter options',
+    mobileOptions = 'wrap',
     search = $bindable<string | undefined>(undefined),
     searchPlaceholder = 'Search…',
     showSearch,
@@ -64,9 +77,32 @@
   }
 </script>
 
-<div class={`flex flex-wrap items-center justify-between gap-3 ${className}`.trim()}>
+<div class={`flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 ${className}`.trim()}>
   {#if options.length > 0}
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter options">
+    {#if mobileOptions === 'select'}
+      <select
+        class="select-input select-inline type-num max-w-full min-w-0 flex-1 md:hidden"
+        aria-label={optionsLabel}
+        {value}
+        onchange={(e) => selectOption(e.currentTarget.value)}
+      >
+        {#each options as option (option.value)}
+          <option value={option.value}>
+            {option.count !== undefined ? `${option.label} (${option.count})` : option.label}
+          </option>
+        {/each}
+      </select>
+    {/if}
+
+    <div
+      class={mobileOptions === 'select'
+        ? 'hidden flex-wrap items-center gap-1.5 md:flex'
+        : mobileOptions === 'scroll'
+          ? 'filter-chips-scroll flex items-center gap-1.5 md:flex-wrap'
+          : 'flex flex-wrap items-center gap-1.5'}
+      role="group"
+      aria-label={optionsLabel}
+    >
       {#each options as option (option.value)}
         {@const active = option.value === value}
         <button
@@ -94,9 +130,9 @@
   {/if}
 
   {#if hasSearch || trailing}
-    <div class="flex flex-1 flex-wrap items-center justify-end gap-2 sm:flex-initial">
+    <div class="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 sm:flex-initial">
       {#if hasSearch}
-        <div class="relative min-w-[200px] flex-1 sm:max-w-xs">
+        <div class="relative min-w-[min(140px,100%)] flex-1 sm:min-w-[200px] sm:max-w-xs">
           <Search
             size={16}
             aria-hidden="true"

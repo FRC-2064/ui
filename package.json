@@ -1,6 +1,6 @@
 {
   "name": "@frc2064/ui",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Heliconia — Google Health-inspired Material 3 Expressive design system & Svelte 5 component library for FRC Team 2064",
   "license": "MIT",
   "repository": {
@@ -42,6 +42,10 @@
     "./nav": {
       "types": "./dist/nav.d.ts",
       "default": "./dist/nav.js"
+    },
+    "./viewport": {
+      "types": "./dist/viewport.d.ts",
+      "default": "./dist/viewport.js"
     },
     "./components/*": {
       "types": "./dist/components/*.d.ts",

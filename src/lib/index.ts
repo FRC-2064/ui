@@ -4,6 +4,17 @@ export { createTheme, type ThemePreference, type ThemeOptions, type ThemeStore }
 export { prepaint } from './prepaint';
 export { initialsOf } from './initials';
 export { isActive, type NavItem } from './nav';
+export {
+  MOBILE_BREAKPOINT,
+  MOBILE_QUERY,
+  NARROW_PHONE_QUERY,
+  COARSE_POINTER_QUERY,
+  createMediaQuery,
+  phone,
+  narrowPhone,
+  coarsePointer,
+  type ReactiveMediaQuery
+} from './viewport';
 export { trackPill } from './actions/pill';
 export { focusTrap } from './actions/focusTrap';
 export { inView, type InViewOptions } from './actions/inView';
@@ -52,8 +63,15 @@ export { default as SegmentedToggle, type SegmentedOption } from './components/S
 export { default as SegmentedList } from './components/SegmentedList.svelte';
 export { default as SegmentedRow } from './components/SegmentedRow.svelte';
 export { default as DataGrid, type DataGridColumn } from './components/DataGrid.svelte';
-export { default as FilterBar, type FilterOption } from './components/FilterBar.svelte';
+export { default as Directory } from './components/Directory.svelte';
+export {
+  default as FilterBar,
+  type FilterOption,
+  type FilterMobileOptionsMode
+} from './components/FilterBar.svelte';
 export { default as FilterPopover } from './components/FilterPopover.svelte';
+export { default as FilterDrawer } from './components/FilterDrawer.svelte';
+export { default as ActionMenu, type ActionMenuItem } from './components/ActionMenu.svelte';
 
 // Metrics & data-viz
 export { default as MetricTile, type MetricStatusTone } from './components/MetricTile.svelte';
@@ -80,9 +98,10 @@ export { default as Fab } from './components/Fab.svelte';
 
 // Feedback & overlays
 export { default as StatusPill, type StatusTone, type StatusPillSize } from './components/StatusPill.svelte';
+export { default as StatusText, type StatusTextMode } from './components/StatusText.svelte';
 export { default as Banner, type BannerTone } from './components/Banner.svelte';
 export { default as Avatar, type AvatarSize, type AvatarTone } from './components/Avatar.svelte';
 export { default as CodeBlock } from './components/CodeBlock.svelte';
 export { default as M3Modal } from './components/M3Modal.svelte';
-export { default as M3Drawer } from './components/M3Drawer.svelte';
+export { default as M3Drawer, type DrawerSide } from './components/M3Drawer.svelte';
 export { default as Toast } from './components/Toast.svelte';

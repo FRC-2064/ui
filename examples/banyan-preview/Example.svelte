@@ -14,6 +14,7 @@
     SegmentedList,
     SegmentedRow,
     StatusPill,
+    StatusText,
     StatusTile,
     Switch,
     WavyDivider,
@@ -411,14 +412,21 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
         {/snippet}
 
         {#snippet trailing()}
-          <div class="text-right">
+          <div class="flex flex-col items-end gap-0.5 text-right">
             <p class="type-title type-num">{run.cost}</p>
-            <StatusPill tone={status.tone} size="sm">{status.label}</StatusPill>
+            <StatusText label={status.label} tone={status.tone} fallback={run.time} />
           </div>
         {/snippet}
 
         {#snippet detail()}
           <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <StatusPill tone={status.tone} size="sm">{status.label}</StatusPill>
+              <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
+                {run.telemetry}
+              </span>
+            </div>
+
             <CodeBlock label={run.traceLabel} code={run.trace} />
 
             <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -431,16 +439,10 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
                   <span>Tool calls</span>
                 </span>
                 {#each run.tools as tool (tool)}
-                  <StatusPill tone="neutral-canvas" size="sm">
-                    <span class="type-mono">{tool}</span>
-                  </StatusPill>
+                  <span class="type-mono type-body-sm" style="color: var(--color-on-surface-variant)">
+                    {tool}
+                  </span>
                 {/each}
-                <span
-                  class="type-body-sm type-num pl-1"
-                  style="color: var(--color-on-surface-variant)"
-                >
-                  {run.telemetry}
-                </span>
               </div>
 
               {#if run.needsApproval && requireMentorApproval}

@@ -7,7 +7,7 @@
   const pathname = '/money';
 
   const items: NavItem[] = [
-    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/dashboard', label: 'Dashboard', mobileLabel: 'Home', icon: LayoutDashboard },
     { href: '/money', label: 'Expenses', icon: Wallet, badge: 3 },
     { href: '/repos', label: 'Repos', icon: GitBranch },
     { href: '/team', label: 'Team', icon: Users }

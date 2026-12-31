@@ -5,6 +5,10 @@ import type { ComponentType } from 'svelte';
 export interface NavItem {
   href: string;
   label: string;
+  /** Optional shorter label for `BottomNav` on narrow phone screens. */
+  mobileLabel?: string;
+  /** Omit this item from `BottomNav` (for example, an admin tab moved to a header icon). */
+  hideOnMobile?: boolean;
   icon?: ComponentType;
   /**
    * A resolved count, not a key. What a badge counts is the app's business --

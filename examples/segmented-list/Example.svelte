@@ -6,6 +6,7 @@
     SegmentedList,
     SegmentedRow,
     StatusPill,
+    StatusText,
     type AvatarTone,
     type StatusTone
   } from '$lib/index';
@@ -185,14 +186,25 @@
         {/snippet}
 
         {#snippet trailing()}
-          <div class="flex flex-col items-end gap-1">
+          <div class="flex flex-col items-end gap-0.5 text-right">
             <span class="type-title type-num">{item.metric}</span>
-            <StatusPill tone={item.statusTone} size="sm">{item.status}</StatusPill>
+            <StatusText
+              label={item.status}
+              tone={item.statusTone}
+              fallback={item.meta.split(' · ')[1] ?? item.meta}
+            />
           </div>
         {/snippet}
 
         {#snippet detail()}
           <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <StatusPill tone={item.statusTone} size="sm">{item.status}</StatusPill>
+              <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
+                {item.meta}
+              </span>
+            </div>
+
             <div class="grid gap-3 sm:grid-cols-3">
               {#each item.breakdown as field (field.label)}
                 <div class="min-w-0">

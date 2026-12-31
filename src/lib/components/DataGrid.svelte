@@ -24,6 +24,11 @@
     sortBy?: string;
     sortDir?: 'asc' | 'desc';
     onsort?: (key: string, dir: 'asc' | 'desc') => void;
+    /**
+     * Hide the built-in mobile sort dropdown above the list (for example when
+     * `FilterDrawer` already exposes sorting alongside filters on phones).
+     */
+    hideMobileSort?: boolean;
     expandedKey?: string | null;
     interactive?: boolean | ((row: T) => boolean);
     onrowclick?: (row: T) => void;
@@ -43,6 +48,7 @@
     sortBy = $bindable<string | undefined>(undefined),
     sortDir = $bindable<'asc' | 'desc'>('desc'),
     onsort,
+    hideMobileSort = false,
     expandedKey = $bindable<string | null>(null),
     interactive = false,
     onrowclick,
@@ -102,7 +108,7 @@
 </script>
 
 <div class={`dg-root ${className}`.trim()} style={`--dg-cols: ${resolvedCols}`}>
-  {#if sortableColumns.length > 0}
+  {#if sortableColumns.length > 0 && !hideMobileSort}
     <div class="mb-2.5 flex items-center justify-end gap-2 md:hidden">
       <select
         class="select-input select-inline type-label"

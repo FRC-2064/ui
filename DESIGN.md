@@ -11,7 +11,8 @@ Our dashboards follow Google Health's take on Material 3 Expressive. There are a
 - Give the page and each card a slightly different background. Leave borders and shadows off cards, lists, headers and the bottom navigation. Save `--elev-2` and `--elev-3` for floating controls and overlays like `Fab`, `M3Modal`, `M3Drawer`, `Toast` and `FilterPopover`.
 - Keep related rows close together. We use a 3px gap between rows, 10–12px between cards and 24px between sections. Skip the divider lines.
 - Use sentence case for titles, labels and buttons. The amount should be just as easy to read as the name of the part. Keep the numbers in the same font as the rest of the page and use `.type-num` so the digits line up.
-- Use blue for actions and active navigation, teal and violet for categories or goals, and a filled `StatusPill` with a label like “Pending review” for status. Keep Panther Red on the team logo in dashboards. The public site has its own colors and type in section 7.
+- Use blue for actions and active navigation, teal and violet for charts and goals, and keep the botanical banners and marks as the expressive visual anchor.
+- Spend semantic color deliberately (**Focus default**): in dense lists and directories, keep routine states quiet with `StatusText` (showing dates or normal context instead of green/neutral pills) and reserve vivid warning/error icons or filled `StatusPill` badges for exceptions, blockers, and expanded detail views. Keep Panther Red on the team logo in dashboards. The public site has its own colors and type in section 7.
 
 ## 2. Colors
 
@@ -94,6 +95,7 @@ Use the presets from `@frc2064/ui/motion` or the matching CSS variables.
 | What you're working on | What we use |
 | --- | --- |
 | A list of requests or runs | `SegmentedList` with a `SegmentedRow` for each record. Use `DataGrid` for aligned columns and sort controls. |
+| A directory of contacts, sponsors, or pit robots | `Directory` — multi-column `Card` grid on desktop that collapses to an expandable `SegmentedList` on phones |
 | Expanding a row to see a receipt or edit an item | `SegmentedRow` with `expandable` or the `detail` snippet on `DataGrid` |
 | Current balance and how it's changed | `MetricTile` with an optional `Sparkline` and status |
 | Progress toward a fundraising goal | `ProgressTile` for a horizontal fill or `RingGauge` for a circle |
@@ -101,11 +103,26 @@ Use the presets from `@frc2064/ui/motion` or the matching CSS variables.
 | Runs per day, including stacked counts | `CapsuleBarChart` |
 | Whether Discord, GitHub and Vertex are online | A two-column grid of `StatusTile` components |
 | How much of the budget went to each category | `ProportionBar` |
-| Status or category | A filled `StatusPill` |
+| Status in a list, grid, or directory | `StatusText` — default **Focus** mode replaces routine statuses with dates/context and flags warnings/errors with one colored icon + short reason; use `mode="inline"` on audit/comparison views |
+| Status inside expanded details or a consequential blocker | A filled `StatusPill` (avoid wrapping routine success states, categories, or dates in colored pills) |
 | Enabling a repository or choosing several items | `Switch` for a setting that takes effect immediately or `Checkbox` for a form |
 | Separating days in an activity feed | `WavyDivider` |
 | A message that needs to stay on the page | `Banner` |
-| A form or a panel of filters | `M3Modal` for one task or `M3Drawer` for details alongside the page |
+| A form or a panel of filters | `M3Modal` for one task, `M3Drawer` (with `mobileBottom` for a phone sheet) for details, `FilterPopover` on desktop, or `FilterDrawer` on phones |
+| Overflow row or header actions on a phone | `ActionMenu` (`⋯` icon trigger with keyboard navigation and viewport clamping) |
+
+### Showing status without visual clutter (Focus default)
+
+Material 3 Expressive gets its personality from our botanical `LandscapeBand` / `LandscapeMark` artwork, tactile corner morphs, tonal surfaces, and animated charts — not from filling every row in a list with bright colored pills.
+
+Choose the information before choosing the component:
+
+- **Focus (default for browsing lists and dashboards):** Keep identity and the primary value fixed. Use `StatusText` with `fallback` so routine rows show calm metadata (like a date, match number, or short context) while exceptions (`warning`, `error`) swap that slot for a colored icon and short reason (`Missing receipt`, `Pending review`, `Sync failed`). Always expose the exact state inside the expanded row or detail view (and via `.sr-only` when `fallback` is shown). Never hide failures, stale/unknown data, or safety/offline warnings.
+- **Monitoring screens:** Where health is the main question (for example service status in Canopy), omit `fallback` on `StatusText` so healthy items still read explicitly (`Online`, `Synced`) in calm secondary text while only degraded or failed services carry strong color.
+- **Inline (`mode="inline"` on `StatusText`):** Use on audit or reconciliation screens where people compare every state at a glance. Color moves to small icons rather than heavy pills.
+- **Queue (grouped by next step):** Use only on dedicated approval or triage queues where clearing work is the entire task, keeping chronological order inside browsing lists and keeping folded records searchable.
+- **Reserve `StatusPill` for emphasis:** Use filled `StatusPill` inside focused row details, header summaries, or rare consequential blockers. Don't repeat the same fact in a heading count, a status pill, and a trailing action, and keep plain categories, sources, and dates as neutral metadata text rather than colored pills.
+- **Calm reactive feedback:** Confirm user actions immediately and return focus to the affected record or next valid target. Avoid flashing transient banners for fast background syncs; surface real failures and stale data promptly.
 
 ### A couple of things that tend to come up with DataGrid
 
@@ -117,10 +134,18 @@ Setting `sortable: true` gives you the controls. Bind `sortBy` and `sortDir` or 
 
 Start with `max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8` on the page container. Use `space-y-6` between sections and `gap-2.5` or `gap-3` in a grid. The segmented list already sets `--seg-gap`.
 
-1. Try the page at 390px and 1280px in both themes. Below `md`, `BottomNav` takes over for the tabs in `SiteHeader`. Wrap the page in `.app-shell` so the last item clears the navigation and the phone's safe area. Check that a long title doesn't make the whole page scroll sideways.
-2. Check the sizes of the controls on a touchscreen. The coarse pointer rules in `ui.css` make regular buttons 46px high and icon buttons 48px square. Small buttons are 38px high and small icon buttons are 40px square.
-3. Tab through the page. Keep the 2px `var(--color-primary)` focus outline visible and give icon-only buttons both a `title` and an `aria-label`. Use `lucide-svelte` for icons.
-4. Open a modal or drawer. Tab and Shift+Tab should stay inside it. The focus action makes sibling containers under the body inert. Escape calls `onclose`, so make sure the handler actually closes the panel. Check that focus returns to the control you opened it with.
+1. Try the page at 320px, 390px and 1280px in both themes. Below `md`, `BottomNav` takes over for the tabs in `SiteHeader` (use `mobileLabel` or `hideOnMobile` on `NavItem` when a desktop tab needs a shorter phone label or belongs in the header). Wrap the page in `.app-shell` so the last item clears the navigation and the phone's safe area. Check that a long title doesn't make the whole page scroll sideways.
+2. Reach for the built-in mobile adaptations instead of writing one-off phone CSS in each app:
+   - **`PageHeader` with `compactMobile`** tightens spacing and switches to `.type-headline` below `768px`, keeping the title and actions on one row and hiding long prose descriptions while leaving the desktop header unchanged.
+   - **`phone` / `narrowPhone` / `coarsePointer` (`@frc2064/ui/viewport`)** give Svelte 5 reactive media queries aligned with the `768px` breakpoint when DOM structure changes (for example swapping `FilterPopover` for `FilterDrawer`). Prefer CSS for layout-only changes.
+   - **`FilterDrawer` + `DataGrid` `hideMobileSort`** fold sorting and secondary filters into a bottom-sheet drawer on phones with an active change count and `Show N results` CTA. Use `FilterBar` with `mobileOptions="scroll"` or `mobileOptions="select"` when a single chip row needs to stay compact on narrow screens.
+   - **`Directory`** renders a borderless `Card` grid on desktop and collapses to an expandable `SegmentedList` on phones from one set of `summary` and `details` snippets.
+   - **`SegmentedToggle` with `responsive`** (or `.segmented-tabs`) stretches view tabs across the phone width and drops icons below `545px` when three or more tabs are shown.
+   - **`ActionMenu`** folds secondary header or row buttons into a clamped `⋯` menu.
+   - **`M3Drawer` with `mobileBottom` (or `side="bottom"`)**, **`M3Modal` with `hideDescriptionOnMobile` and `.form-actions`**, and **`.mobile-action-bar`** handle `100dvh`, `overscroll-behavior: contain`, and `env(safe-area-inset-*)` automatically. See the [Monstera mobile scouting preview](examples/mobile-scouting/Example.svelte) for a full phone-first workflow.
+3. Check the sizes of the controls on a touchscreen. The coarse pointer rules in `ui.css` make regular buttons 46px high, icon buttons 48px square, keep inputs at `>= 16px` to prevent iOS focus zoom, and apply `touch-action: manipulation` to remove double-tap delay. Small buttons are 38px high and small icon buttons are 40px square.
+4. Tab through the page. Keep the 2px `var(--color-primary)` focus outline visible and give icon-only buttons both a `title` and an `aria-label`. Use `lucide-svelte` for icons.
+5. Open a modal or drawer. Tab and Shift+Tab should stay inside it. The focus action makes sibling containers under the body inert. Escape calls `onclose`, so make sure the handler actually closes the panel. Check that focus returns to the control you opened it with.
 
 ---
 

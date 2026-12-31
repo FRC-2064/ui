@@ -639,6 +639,7 @@ body {
     font-variation-settings: "ROND" 35;
     white-space: nowrap;
     text-decoration: none;
+    touch-action: manipulation;
     cursor: pointer;
     transition:
       border-radius var(--dur-fast-spatial) var(--ease-fast-spatial),
@@ -736,6 +737,7 @@ body {
     background: transparent;
     color: var(--color-on-surface-variant);
     text-decoration: none;
+    touch-action: manipulation;
     cursor: pointer;
     transition:
       border-radius var(--dur-fast-spatial) var(--ease-fast-spatial),
@@ -803,6 +805,7 @@ body {
     letter-spacing: 0.005em;
     font-variation-settings: "ROND" 40;
     white-space: nowrap;
+    touch-action: manipulation;
     cursor: pointer;
     transition:
       border-radius var(--dur-fast-spatial) var(--ease-fast-spatial),
@@ -892,6 +895,7 @@ body {
     font-weight: 500;
     white-space: nowrap;
     text-decoration: none;
+    touch-action: manipulation;
     cursor: pointer;
     transition:
       background-color var(--dur-fast-effects) var(--ease-fast-effects),
@@ -1111,6 +1115,24 @@ body {
     color: var(--color-on-violet-fill);
   }
 
+  /* ── Subtle Inline Status Text (Focus Default for Dense Lists) ────────── */
+  .status-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    color: var(--color-on-surface-variant);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 17px;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .status-text.is-attention {
+    color: var(--color-on-surface);
+    font-weight: 500;
+  }
+
   /* ── Tonal Filter Chip (Zero Outline!) ────────────────────────────────── */
   .filter-chip {
     position: relative;
@@ -1129,6 +1151,7 @@ body {
     font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
+    touch-action: manipulation;
     cursor: pointer;
     transition:
       background-color var(--dur-fast-effects) var(--ease-fast-effects),
@@ -1527,6 +1550,7 @@ body {
     padding: 8px 2px;
     color: var(--color-on-surface-variant);
     text-decoration: none;
+    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
   .bottom-nav-indicator {
@@ -1589,6 +1613,42 @@ body {
     line-height: 16px;
     text-align: center;
   }
+
+  /* ── Opt-In Responsive Mobile Helpers ─────────────────────────────────── */
+  .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .form-actions-end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .mobile-action-bar {
+    position: sticky;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--shape-xl);
+    background: var(--color-surface-container-high);
+    color: var(--color-on-surface);
+    box-shadow: var(--elev-2);
+  }
+  @media (min-width: 768px) {
+    .mobile-action-bar {
+      bottom: 16px;
+      padding: 12px 16px;
+    }
+  }
 }
 
 /* ── Scrollbars ─────────────────────────────────────────────────────────── */
@@ -1620,6 +1680,82 @@ body {
 @media (max-width: 767.98px) {
   .app-shell {
     padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  .site-header {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Opt-in responsive view tabs (`SegmentedToggle responsive` / `.segmented-tabs`) */
+  .segmented.segmented-tabs {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .segmented.segmented-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .segmented.segmented-tabs .segmented-item {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+
+  /* Opt-in horizontal scrollable filter chips (`FilterBar mobileOptions="scroll"`) */
+  .filter-chips-scroll {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .filter-chips-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-chips-scroll .filter-chip {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 0.75rem;
+  }
+
+  /* Prevent iOS Safari from zooming the viewport when a form control focuses. */
+  :is(.text-input, .select-input, .textarea-input):focus {
+    font-size: max(16px, 1rem);
+  }
+}
+
+@media (max-width: 544.98px) {
+  .segmented.segmented-tabs:has(.segmented-item:nth-of-type(3)) .segmented-item svg {
+    display: none;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .form-actions {
+    flex-wrap: wrap;
+  }
+  .form-actions-end {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .form-actions .btn {
+    padding-inline: 0.75rem;
+    white-space: normal;
+  }
+  .form-actions-cancel {
+    display: none;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .bottom-nav-indicator {
+    width: 48px;
+  }
+  .bottom-nav-label {
+    font-size: 11px;
   }
 }
 
@@ -1699,5 +1835,10 @@ body {
   }
   .filter-chip {
     height: 40px;
+  }
+  .text-input:not(.input-compact),
+  .select-input:not(.input-compact),
+  .textarea-input {
+    font-size: max(16px, 1rem);
   }
 }

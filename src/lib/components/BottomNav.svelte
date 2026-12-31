@@ -12,12 +12,20 @@
   }
 
   let { items, pathname }: Props = $props();
+
+  const visibleItems = $derived(items.filter((item) => !item.hideOnMobile));
 </script>
 
 <nav class="bottom-nav md:hidden" aria-label="Views">
-  {#each items as item (item.href)}
+  {#each visibleItems as item (item.href)}
     {@const active = isActive(pathname, item.href)}
-    <a href={item.href} class="bottom-nav-item" aria-current={active ? 'page' : undefined}>
+    {@const displayLabel = item.mobileLabel ?? item.label}
+    <a
+      href={item.href}
+      class="bottom-nav-item"
+      aria-current={active ? 'page' : undefined}
+      aria-label={item.mobileLabel ? item.label : undefined}
+    >
       <span class="bottom-nav-indicator" class:is-active={active}>
         {#if item.icon}
           <item.icon size={20} />
@@ -26,7 +34,7 @@
           <span class="bottom-nav-badge">{item.badge}</span>
         {/if}
       </span>
-      <span class="bottom-nav-label">{item.label}</span>
+      <span class="bottom-nav-label">{displayLabel}</span>
     </a>
   {/each}
 </nav>
