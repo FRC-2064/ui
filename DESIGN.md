@@ -55,8 +55,8 @@ For dashboards we use Google Sans Flex with optical sizes 6–144, weights 300�
 | Utility | Size / Line-Height | Weight | Roundness (`ROND`) | Role |
 |---|---|---|---|---|
 | `.type-metric-hero` | `40px / 44px` | `400` | `50` | Totals and ring labels |
-| `.type-metric` | `28px / 34px` | `400` | `40` | `MetricTile` values |
-| `.type-display` | `28px / 34px` | `500` | `35` | `PageHeader` titles |
+| `.type-metric` | `25px / 31px` | `400` | `40` | `MetricTile` values |
+| `.type-display` | `26px / 34px` | `500` | `35` | `PageHeader` titles |
 | `.type-headline` | `20px / 26px` | `500` | `30` | `SectionHeader`, `M3Modal` / `M3Drawer` titles |
 | `.type-title-lg` | `18px / 24px` | `500` | `0` | Featured card titles |
 | `.type-title` | `15px / 22px` | `500` | `0` | `SegmentedRow` titles, card headings |
@@ -77,7 +77,7 @@ The easiest place to see how the corner sizes work is a [segmented list](example
 - `--shape-s: 8px` — compact inputs
 - `--shape-m: 12px` — filled inputs, pressed buttons
 - `--shape-l: 16px` — `Fab`, `Banner`, `CodeBlock`, `Toast`, active or expanded `SegmentedRow`
-- `--shape-card: 20px` — `Card`, `MetricTile`, `ProgressTile`, `SegmentedList` outer corners
+- `--shape-card: 15px` — `Card`, `MetricTile`, `ProgressTile`, `StatusTile`
 - `--shape-xl: 28px` — `M3Modal`, `M3Drawer` inner edge, `HeroBand` sheet transition
 - `--shape-full: 999px` — buttons, `StatusPill`, filter chips, `Switch`, `Avatar`, `RangeMeter` / `CapsuleBarChart` bars
 

@@ -56,10 +56,10 @@
       iconColor: 'var(--color-teal)'
     },
     blue: {
-      track: 'var(--color-primary-container)',
-      fill: 'color-mix(in srgb, var(--color-primary) 26%, var(--color-primary-container))',
-      text: 'var(--color-on-primary-container)',
-      muted: 'color-mix(in srgb, var(--color-on-primary-container) 78%, transparent)',
+      track: 'var(--color-surface-container)',
+      fill: 'color-mix(in srgb, var(--color-primary) 16%, var(--color-surface-container))',
+      text: 'var(--color-on-surface)',
+      muted: 'var(--color-on-surface-variant)',
       well: 'var(--color-ambient-blue)',
       iconColor: 'var(--color-primary)'
     },

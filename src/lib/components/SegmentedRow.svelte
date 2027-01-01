@@ -52,7 +52,7 @@
     selected ? 'color: inherit; opacity: 0.8' : 'color: var(--color-on-surface-variant)'
   );
   const rowClasses = $derived(
-    `seg-row px-4 py-3.5 sm:px-5 ${isLink ? 'block no-underline' : ''} ${className}`.trim()
+    `seg-row px-4 py-3 ${isLink ? 'block no-underline' : ''} ${className}`.trim()
   );
 
   function isFromInteractiveDescendant(e: Event, root: HTMLElement): boolean {

@@ -75,7 +75,7 @@
     {/if}
   </div>
 {:else}
-  <div class={`mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 ${className}`.trim()}>
+  <div class={`mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 ${className}`.trim()}>
     <div class="min-w-0">
       {#if caption}
         <p class="type-body-sm mb-1" style="color: var(--color-on-surface-variant)">{caption}</p>
@@ -111,7 +111,7 @@
 
   @media (min-width: 768px) {
     .page-header-title {
-      font-size: 28px;
+      font-size: 26px;
       line-height: 34px;
       font-weight: 500;
       letter-spacing: -0.02em;

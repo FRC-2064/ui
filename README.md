@@ -19,13 +19,13 @@ The [examples](examples/README.md) have the code for each of the components on t
 
 ## Using it in an app
 
-The app needs Svelte 5, Tailwind CSS 4 and `lucide-svelte`. You can check the exact peer dependency versions in [package.json](package.json). Pick the version you need from the [releases](https://github.com/FRC-2064/ui/releases). For example, this installs 1.5.0 with npm.
+The app needs Svelte 5, Tailwind CSS 4 and `lucide-svelte`. You can check the exact peer dependency versions in [package.json](package.json). Pick the version you need from the [releases](https://github.com/FRC-2064/ui/releases). For example, this installs 1.6.0 with npm.
 
 ```sh
-npm install https://github.com/FRC-2064/ui/releases/download/v1.5.0/frc2064-ui-1.5.0.tgz
+npm install https://github.com/FRC-2064/ui/releases/download/v1.6.0/frc2064-ui-1.6.0.tgz
 ```
 
-You can also use `npm install github:FRC-2064/ui#v1.5.0` to build from that tag. To try the version in this checkout, run `npm pack` here and install the resulting `.tgz` in your app.
+You can also use `npm install github:FRC-2064/ui#v1.6.0` to build from that tag. To try the version in this checkout, run `npm pack` here and install the resulting `.tgz` in your app.
 
 In the app's main stylesheet, put the font import first. If you already have Tailwind set up, you only need to import it once. The `@source` in `ui.css` tells Tailwind where to find our components in `node_modules`.
 
@@ -110,20 +110,18 @@ In Astro you can import `prepaint` from `@frc2064/ui` and use `<script is:inline
 
 Name each Team 2064 project after a tropical plant or jungle flora. Use its circular `LandscapeMark` in the site header. Save the matching `LandscapeBand` for a project introduction or sign-in screen. The [gallery](DESIGN.md#8-project-naming-and-botanical-artwork) shows the available plants.
 
-The example below works with v1.5.0. If you install the unreleased build from this checkout, you can use `TeamWordmark` in place of the image and its asset import.
 
 On a working dashboard, use `PageHeader` for the first useful heading, a stat and any actions. If the first section already tells people where they are, use that heading as the page title.
 
 ```svelte
 <script lang="ts">
-  import { LandscapeMark, PageHeader } from '@frc2064/ui';
-  import wordmark from '@frc2064/ui/assets/wordmark.png';
+  import { LandscapeMark, PageHeader, TeamWordmark } from '@frc2064/ui';
 </script>
 
 <!-- In the SiteHeader brand snippet -->
 <a href="/" class="flex items-center gap-2">
   <LandscapeMark variant="cacao" />
-  <img src={wordmark} alt="2064 Panther Project" class="h-7 w-auto" />
+  <TeamWordmark />
   <span class="type-title">Cacao</span>
 </a>
 

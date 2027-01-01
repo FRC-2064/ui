@@ -83,10 +83,10 @@
 
     <div
       class={mobileOptions === 'select'
-        ? 'hidden flex-wrap items-center gap-1.5 md:flex'
+        ? 'filter-options hidden flex-wrap items-center gap-1.5 md:flex'
         : mobileOptions === 'scroll'
-          ? 'filter-chips-scroll flex items-center gap-1.5 md:flex-wrap'
-          : 'flex flex-wrap items-center gap-1.5'}
+          ? 'filter-options filter-chips-scroll flex items-center gap-1.5 md:flex-wrap'
+          : 'filter-options flex flex-wrap items-center gap-1.5'}
       role="group"
       aria-label={optionsLabel}
     >
@@ -112,7 +112,7 @@
   {/if}
 
   {#if hasSearch || trailing}
-    <div class="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 sm:flex-initial">
+    <div class:has-search={hasSearch} class="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 sm:flex-initial">
       {#if hasSearch}
         <div class="relative min-w-[min(140px,100%)] flex-1 sm:min-w-[200px] sm:max-w-xs">
           <Search
@@ -155,6 +155,7 @@
 </div>
 
 <style>
+  .has-search { min-width: min(180px, 100%); }
   .filter-search-input {
     padding-left: 2.5rem;
     padding-right: 1rem;

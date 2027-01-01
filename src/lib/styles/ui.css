@@ -133,7 +133,7 @@
   --shape-s: 8px;
   --shape-m: 12px;
   --shape-l: 16px;
-  --shape-card: 20px;
+  --shape-card: 15px;
   --shape-xl: 28px;
   --shape-2xl: 32px;
   --shape-full: 999px;
@@ -508,8 +508,8 @@ body {
     font-variation-settings: "ROND" 50;
   }
   .type-metric {
-    font-size: 28px;
-    line-height: 34px;
+    font-size: 25px;
+    line-height: 31px;
     font-weight: 400;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
@@ -517,7 +517,7 @@ body {
     font-variation-settings: "ROND" 40;
   }
   .type-display {
-    font-size: 28px;
+    font-size: 26px;
     line-height: 34px;
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -1148,6 +1148,13 @@ body {
       color var(--dur-fast-effects) var(--ease-fast-effects),
       border-radius var(--dur-fast-spatial) var(--ease-fast-spatial);
   }
+  .filter-options .filter-chip {
+    border-radius: 10px;
+    padding-inline: 11px;
+  }
+  .filter-options .filter-chip[aria-pressed="false"] {
+    background: transparent;
+  }
   .filter-chip::after {
     content: "";
     position: absolute;
@@ -1459,7 +1466,7 @@ body {
     gap: 6px;
   }
   .status-tile {
-    border-radius: 18px;
+    border-radius: var(--shape-card);
     background: var(--color-surface-container);
     padding: 14px 16px;
     display: flex;
@@ -1500,9 +1507,22 @@ body {
   .site-header.is-scrolled {
     background: var(--color-surface-container-low);
   }
-  /* Leave room for the full wordmark beside the desktop tabs. */
-  .site-header:has(.brand-mark) nav .segmented-item {
+  /* Only the navigation adopts neutral tabs. In-page toggles keep their accent. */
+  .site-header nav .segmented {
+    background: transparent;
+  }
+  .site-header nav .segmented-item {
     padding-inline: 10px;
+    border-radius: 10px;
+  }
+  .site-header nav .segmented-indicator,
+  .site-header nav .segmented-item.is-active {
+    background: var(--color-surface-container-high);
+    color: var(--color-on-surface);
+    border-radius: 10px;
+  }
+  .site-header nav .segmented:has(.segmented-indicator.is-ready) .segmented-item.is-active {
+    background: transparent;
   }
 
   .bottom-nav {
