@@ -110,17 +110,20 @@ In Astro you can import `prepaint` from `@frc2064/ui` and use `<script is:inline
 
 Name each Team 2064 project after a tropical plant or jungle flora. Use its circular `LandscapeMark` in the site header. Save the matching `LandscapeBand` for a project introduction or sign-in screen. The [gallery](DESIGN.md#8-project-naming-and-botanical-artwork) shows the available plants.
 
+The example below works with v1.5.0. If you install the unreleased build from this checkout, you can use `TeamWordmark` in place of the image and its asset import.
+
 On a working dashboard, use `PageHeader` for the first useful heading, a stat and any actions. If the first section already tells people where they are, use that heading as the page title.
 
 ```svelte
 <script lang="ts">
-  import { LandscapeMark, PageHeader, TeamWordmark } from '@frc2064/ui';
+  import { LandscapeMark, PageHeader } from '@frc2064/ui';
+  import wordmark from '@frc2064/ui/assets/wordmark.png';
 </script>
 
 <!-- In the SiteHeader brand snippet -->
 <a href="/" class="flex items-center gap-2">
   <LandscapeMark variant="cacao" />
-  <TeamWordmark />
+  <img src={wordmark} alt="2064 Panther Project" class="h-7 w-auto" />
   <span class="type-title">Cacao</span>
 </a>
 
