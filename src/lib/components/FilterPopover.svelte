@@ -3,6 +3,7 @@
   import { SlidersHorizontal, X } from 'lucide-svelte';
   import { scale } from 'svelte/transition';
   import { dur, fastSpatial, emphasizedAccel } from '../motion';
+  import { registerEscapeOverlay } from '../overlayStack';
 
   interface Props {
     activeCount?: number;
@@ -34,12 +35,13 @@
     }
   }
 
-  function handleKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape' && open) {
+  $effect(() => {
+    if (!open) return;
+    return registerEscapeOverlay((e) => {
       e.preventDefault();
       close(true);
-    }
-  }
+    });
+  });
 
   function handleWindowClick(e: MouseEvent) {
     if (!open || !rootEl) return;
@@ -51,7 +53,7 @@
   }
 </script>
 
-<svelte:window onkeydown={handleKeydown} onclick={handleWindowClick} />
+<svelte:window onclick={handleWindowClick} />
 
 <div class={`relative inline-block ${className}`.trim()} bind:this={rootEl}>
   <button

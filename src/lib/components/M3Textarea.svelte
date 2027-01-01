@@ -31,9 +31,8 @@
     oninput
   }: Props = $props();
 
-  const generatedId = $derived(
-    id || (label ? `txt_${label.toLowerCase().replace(/[^a-z0-9]/g, '_')}` : undefined)
-  );
+  const uid = $props.id();
+  const generatedId = $derived(id || `${uid}-textarea`);
 </script>
 
 <div class={`field ${className}`}>

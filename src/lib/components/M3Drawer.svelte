@@ -9,6 +9,7 @@
   import { dur, defaultSpatial, fastEffects, emphasizedAccel } from '../motion';
   import { focusTrap } from '../actions/focusTrap';
   import { phone } from '../viewport';
+  import { registerEscapeOverlay } from '../overlayStack';
 
   interface Props {
     open: boolean;
@@ -82,12 +83,14 @@
         : 'z-10 flex h-dvh max-h-dvh w-screen max-w-xl flex-col overflow-hidden [overflow-wrap:anywhere] focus:outline-none sm:rounded-l-[28px]'
   );
 
-  function handleKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape' && open) onclose();
-  }
+  $effect(() => {
+    if (!open) return;
+    return registerEscapeOverlay((e) => {
+      e.preventDefault();
+      onclose();
+    });
+  });
 </script>
-
-<svelte:window onkeydown={handleKeydown} />
 
 {#if open}
   <div class="fixed inset-0 z-50 overflow-hidden">

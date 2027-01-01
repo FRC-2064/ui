@@ -36,9 +36,8 @@
     onchange
   }: Props = $props();
 
-  const selectId = $derived(
-    id || (label ? `sel_${label.toLowerCase().replace(/[^a-z0-9]/g, '_')}` : undefined)
-  );
+  const uid = $props.id();
+  const selectId = $derived(id || `${uid}-select`);
 </script>
 
 <div class={`field ${className}`}>

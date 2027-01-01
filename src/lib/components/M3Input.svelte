@@ -39,9 +39,8 @@
     oninput
   }: Props = $props();
 
-  const generatedId = $derived(
-    id || (label ? `inp_${label.toLowerCase().replace(/[^a-z0-9]/g, '_')}` : undefined)
-  );
+  const uid = $props.id();
+  const generatedId = $derived(id || `${uid}-input`);
 </script>
 
 <div class={`field ${className}`}>
