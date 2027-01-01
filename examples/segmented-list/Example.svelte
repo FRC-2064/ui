@@ -5,7 +5,6 @@
     SectionHeader,
     SegmentedList,
     SegmentedRow,
-    StatusPill,
     StatusText,
     type AvatarTone,
     type StatusTone
@@ -199,7 +198,7 @@
         {#snippet detail()}
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <StatusPill tone={item.statusTone} size="sm">{item.status}</StatusPill>
+              <StatusText label={item.status} tone={item.statusTone} />
               <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
                 {item.meta}
               </span>

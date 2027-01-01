@@ -12,13 +12,16 @@
 
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import StatusText from './StatusText.svelte';
   import { EMPTY_METRIC, isEmptyMetric } from '../viz';
 
   interface Props {
     label: string;
     value?: string | number | null;
     unit?: string;
+    /** Primary caption. Put always-visible facts such as verification dates here. */
     note?: string;
+    /** Neutral details and alerts stay visible. Routine colored states yield to the note. */
     status?: string;
     statusTone?: MetricStatusTone;
     chart?: Snippet;
@@ -40,23 +43,21 @@
     class: className = ''
   }: Props = $props();
 
-  const chipToneClass: Record<MetricStatusTone, string> = {
-    neutral: '',
-    primary: 'chip-primary',
-    success: 'chip-success',
-    warning: 'chip-warning',
-    error: 'chip-error',
-    info: 'chip-info',
-    teal: 'chip-teal',
-    violet: 'chip-violet'
-  };
+  const detail = $derived(note?.trim());
+  const stateLabel = $derived(status?.trim());
+  const attention = $derived(statusTone === 'warning' || statusTone === 'error');
+  // A neutral label can carry independent context, e.g. a verification date or offline state.
+  const showBoth = $derived(
+    (attention || statusTone === 'neutral') && stateLabel && detail && stateLabel !== detail
+  );
+  const caption = $derived(showBoth ? `${stateLabel} · ${detail}` : stateLabel);
 
   const empty = $derived(isEmptyMetric(value));
   const isInteractive = $derived(interactive || Boolean(onclick));
 </script>
 
 {#snippet tileContent()}
-  <span class="type-label text-balance" style="color: var(--color-on-surface-variant)">
+  <span class="type-label type-num text-balance" style="color: var(--color-on-surface-variant)">
     {label}
   </span>
 
@@ -74,30 +75,27 @@
         {value}
       </span>
       {#if unit}
-        <span class="type-body-sm" style="color: var(--color-on-surface-variant)">
+        <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
           {unit}
         </span>
       {/if}
     {/if}
   </div>
 
-  {#if note}
-    <span class="type-body-sm type-num" style="color: var(--color-on-surface-subtle)">
-      {note}
-    </span>
+  {#if detail || stateLabel}
+    <StatusText
+      label={caption}
+      tone={statusTone}
+      fallback={showBoth ? undefined : detail}
+      title={!showBoth && detail && detail !== stateLabel ? stateLabel : undefined}
+      class="type-num"
+      wrap
+    />
   {/if}
 
   {#if chart}
     <div class="mt-2 w-full">
       {@render chart()}
-    </div>
-  {/if}
-
-  {#if status}
-    <div class="mt-auto pt-1.5">
-      <span class={`chip chip-sm type-num ${chipToneClass[statusTone]}`}>
-        {status}
-      </span>
     </div>
   {/if}
 {/snippet}
@@ -106,7 +104,7 @@
   <button
     type="button"
     {onclick}
-    class={`metric-tile card-interactive w-full min-w-0 border-0 text-left ${className}`}
+    class={`metric-tile card-interactive w-full min-w-0 text-left ${className}`}
   >
     {@render tileContent()}
   </button>

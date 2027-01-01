@@ -4,6 +4,7 @@
 
 <script lang="ts">
   import { EMPTY_METRIC, rangePosition } from '../viz';
+  import StatusText from './StatusText.svelte';
   import { inView } from '../actions/inView';
 
   interface Props {
@@ -37,12 +38,12 @@
   let revealed = $state(false);
   const shown = $derived(!animate || revealed);
 
-  const toneTokens: Record<RangeMeterTone, { fill: string; chip: string }> = {
-    success: { fill: 'var(--color-success)', chip: 'chip-success' },
-    warning: { fill: 'var(--color-warning)', chip: 'chip-warning' },
-    error: { fill: 'var(--color-error)', chip: 'chip-error' },
-    info: { fill: 'var(--color-primary)', chip: 'chip-info' },
-    neutral: { fill: 'var(--color-secondary)', chip: '' }
+  const fills: Record<RangeMeterTone, string> = {
+    success: 'var(--color-success)',
+    warning: 'var(--color-warning)',
+    error: 'var(--color-error)',
+    info: 'var(--color-primary)',
+    neutral: 'var(--color-secondary)'
   };
 
   const hasValidRange = $derived(Number.isFinite(min) && Number.isFinite(max) && max > min);
@@ -62,7 +63,6 @@
     return width > 0 ? { left, width } : null;
   });
 
-  const tokens = $derived(toneTokens[statusTone]);
   const displayValueText = $derived(
     valueText !== undefined ? valueText : Number.isNaN(value) ? EMPTY_METRIC : undefined
   );
@@ -90,9 +90,7 @@
     </div>
 
     {#if status}
-      <span class={`chip chip-sm type-num shrink-0 ${tokens.chip}`}>
-        {status}
-      </span>
+      <StatusText label={status} tone={statusTone} class="type-num" wrap />
     {/if}
   </div>
 
@@ -110,7 +108,7 @@
         <span
           class="range-meter-fill"
           class:is-shown={shown}
-          style={`width: ${renderedPos}%; background: ${tokens.fill};`}
+          style={`width: ${renderedPos}%; background: ${fills[statusTone]};`}
           aria-hidden="true"
         ></span>
       {/if}

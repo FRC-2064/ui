@@ -13,7 +13,6 @@
     SectionHeader,
     SegmentedList,
     SegmentedRow,
-    StatusPill,
     StatusText,
     StatusTile,
     Switch,
@@ -213,27 +212,11 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
     {/snippet}
   </PageHeader>
 
-  {#snippet resumeBannerAction()}
-    <button type="button" class="btn btn-sm btn-filled" onclick={togglePause}>
-      <Play size={14} aria-hidden="true" />
-      <span>Resume Banyan</span>
-    </button>
-  {/snippet}
-
-  <Banner
-    tone={paused ? 'error' : 'success'}
-    title={paused ? 'Emergency pause active' : 'Banyan is live in #banyan'}
-    action={paused ? resumeBannerAction : undefined}
-  >
-    {#if paused}
-      New Discord forum threads and <span class="type-mono">/code</span> PR jobs are paused. Active jobs have drained cleanly.
-    {:else}
-      Vertex AI context caching is active across <span class="type-num">{syncedRepos}</span> indexed repos.
-      {requireMentorApproval
-        ? ' Mentor approval is required before /code opens a PR.'
-        : ' Students within cap headroom can open draft /code PRs directly.'}
-    {/if}
-  </Banner>
+  {#if paused}
+    <Banner tone="error" title="Emergency pause active">
+      New Discord threads and <span class="type-mono">/code</span> jobs are paused. Active jobs have finished.
+    </Banner>
+  {/if}
 
   <div class="grid gap-3 lg:grid-cols-12">
     <Card class="flex flex-col items-center justify-center gap-3 text-center lg:col-span-4">
@@ -255,8 +238,6 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
       label="Runs this week"
       value={48}
       unit="runs · 72% cached"
-      status={paused ? 'Paused' : 'Bot live'}
-      statusTone={paused ? 'error' : 'success'}
     >
       {#snippet chart()}
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -397,7 +378,7 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
     {#each forumRuns as run (run.id)}
       {@const status = runStatus(run)}
       <SegmentedRow
-        meta={`${run.repo} · ${run.time}`}
+        meta={run.repo}
         title={run.student}
         subtitle={run.prompt}
         expandable
@@ -417,7 +398,7 @@ reply:  Measured 8.4:1 (dark) and 11.2:1 (light) contrast ratios — passes AAA 
         {#snippet detail()}
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <StatusPill tone={status.tone} size="sm">{status.label}</StatusPill>
+              <StatusText label={status.label} tone={status.tone} />
               <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
                 {run.telemetry}
               </span>

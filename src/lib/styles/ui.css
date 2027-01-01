@@ -14,8 +14,8 @@
      gaps, spatial spring morph to 16px on press/select/expand) replacing
      bordered data tables.
    - Full Google Health cool-neutral graphite (dark) & cool daylight (light)
-     surfaces with cool blue primary, activity teal, analysis violet, and rich
-     filled semantic status pills.
+     surfaces with cool blue primary, activity teal, analysis violet and
+     small semantic icons for exceptions.
    - Panther Red (#CD2030) is reserved strictly for the 2064 crest / wordmark
      lockup and never appears on UI buttons, chips, or focus rings.
    - Calm sentence-case Google Sans Flex typography with tabular numerals;
@@ -926,22 +926,14 @@ body {
   .segmented:has(.segmented-indicator.is-ready) .segmented-item.is-active {
     background: transparent;
   }
-  .segmented-badge {
-    padding: 0 6px;
-    border-radius: var(--shape-full);
-    background: var(--color-surface-container-high);
-    color: var(--color-on-surface-variant);
+  .segmented-badge,
+  .badge-count {
     font-size: 11px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
   .segmented-badge-alert {
-    background: var(--color-error-container);
-    color: var(--color-on-error-container);
-  }
-  .segmented-item.is-active .segmented-badge {
-    background: var(--color-on-primary-container);
-    color: var(--color-primary-container);
+    color: var(--color-error);
   }
 
   /* ── Borderless Tonal Cards & Surfaces ────────────────────────────────────
@@ -1113,7 +1105,7 @@ body {
     color: var(--color-on-violet-fill);
   }
 
-  /* ── Subtle Inline Status Text (Focus Default for Dense Lists) ────────── */
+  /* ── Subtle Inline Status Text (Focus default) ────────── */
   .status-text {
     display: inline-flex;
     align-items: center;
@@ -1178,22 +1170,6 @@ body {
   .filter-chip[aria-pressed="true"] {
     background: var(--color-primary-container);
     color: var(--color-on-primary-container);
-  }
-
-  /* ── Numeric Count Badge ──────────────────────────────────────────────── */
-  .badge-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 5px;
-    border-radius: var(--shape-full);
-    background: var(--color-error-container);
-    color: var(--color-on-error-container);
-    font-size: 11px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
   }
 
   /* ── Filled Tonal Form Fields (Zero Resting Border) ───────────────────── */
@@ -1555,6 +1531,10 @@ body {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
+  .bottom-nav-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
   .bottom-nav-indicator {
     position: relative;
     display: grid;
@@ -1607,8 +1587,8 @@ body {
     min-width: 16px;
     padding: 0 4px;
     border-radius: var(--shape-full);
-    background: var(--color-error-container);
-    color: var(--color-on-error-container);
+    background: var(--color-surface-container-highest);
+    color: var(--color-on-surface);
     font-size: 10px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;

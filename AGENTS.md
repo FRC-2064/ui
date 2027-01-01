@@ -21,7 +21,8 @@
 - **NO duplicated mobile/desktop markup.** Never write a `md:hidden` card loop plus a `hidden md:block` table loop for the same dataset — use one responsive `DataGrid` or `SegmentedList`.
 - **NO Roboto, NO ALL-CAPS eyebrows, NO italic display headings.** Use calm sentence-case **Google Sans Flex** (`.type-display`, `.type-headline`, `.type-title`, `.type-body`, `.type-label`) and `.type-num` on every number. Keep `JetBrains Mono` (`.type-mono`) strictly for code, slugs, branches, model IDs, and JSON.
 - **NO Panther Red (`#CD2030`) on UI controls, badges, active tabs, or focus rings.** Reserve `.brand-mark` / `#CD2030` exclusively for the 2064 crest/wordmark lockup.
-- **NO outlined status chips, NO emojis as UI icons, and NO pill spam in dense lists.** Follow the **Focus** default: use `StatusText` in lists, grids, and directories so routine rows display calm context/dates (`fallback`) while warnings and errors surface with one semantic colored icon + short reason. Reserve filled `StatusPill` (`success`, `warning`, `error`, `info`, `primary`, `teal`, `violet`, `neutral`) for expanded details, focused headers, or consequential blockers — never wrap routine `Cleared`/`Completed`/`Online` rows, categories, or dates in colored pills, and never repeat the same status across a heading count, pill, and action. Keep `lucide-svelte` vector icons everywhere.
+- **Keep routine states quiet.** Use `StatusText` with a date or context as `fallback` in browsing lists. Warnings and errors get one colored icon and a short reason. Reserve filled `StatusPill` for consequential blockers in focused views. Keep dates, categories, counts, and healthy states as text even in expanded details. Avoid outlined chips and emoji icons. Use `lucide-svelte`.
+- **One caption per metric.** Put important facts in `MetricTile.note`. A routine colored `status` yields to the note. A neutral detail or warning/error shares the caption with the note. Keep failures and offline states visible. Use plain counts in navigation and filters. Skip any label that repeats a heading, action or value.
 - **NO `auto` tracks in `DataGrid` `gridTemplate`.** Because each `SegmentedRow` is an independent CSS Grid, an `auto` column computes different widths per row and misaligns columns. Always use fixed `px` or `minmax(0, Nfr)` tracks (e.g. `172px` for an Actions column).
 - **NO app-local `.panel`, `.banner-*`, `.table-input`, `.m3-checkbox`, `.hero-surface`, `.view-tabs`, or `[role="dialog"]` override CSS.** Use the library components (`Card`, `Banner`, `M3Input`, `Checkbox`, `Switch`, `HeroBand`, `PageHeader` with `compactMobile`, `FilterDrawer`, `Directory`, `ActionMenu`, `SegmentedToggle` with `responsive`, `M3Drawer` with `mobileBottom`) and opt-in utilities (`.form-actions`, `.mobile-action-bar`). If a pattern genuinely repeats across apps, add it upstream in `@frc2064/ui`.
 - **NO custom chart animation timers or counting-number gimmicks.** `RingGauge`, `ProgressTile`, `RangeMeter`, `CapsuleBarChart`, `Sparkline`, and `ProportionBar` ship built-in viewport-triggered Google Health sweep-in animations (`animate={true}` by default, `prefers-reduced-motion` aware). Keep numerals calm and steady while strokes/fills sweep in.
@@ -68,7 +69,7 @@
 
 ```svelte
 <script lang="ts">
-  import { SectionHeader, SegmentedList, SegmentedRow, StatusText, StatusPill, Avatar, CodeBlock } from '@frc2064/ui';
+  import { SectionHeader, SegmentedList, SegmentedRow, StatusText, Avatar, CodeBlock } from '@frc2064/ui';
   import { Plus } from 'lucide-svelte';
 </script>
 
@@ -77,7 +78,7 @@
 <SegmentedList ariaLabel="Recent runs">
   {#each runs as run (run.id)}
     <SegmentedRow
-      meta={`${run.repo} · ${run.time}`}
+      meta={run.repo}
       title={run.student}
       subtitle={run.prompt}
       expandable
@@ -94,7 +95,7 @@
       {/snippet}
       {#snippet detail()}
         <div class="space-y-3">
-          <StatusPill tone={run.statusTone} size="sm">{run.statusLabel}</StatusPill>
+          <StatusText label={run.statusLabel} tone={run.statusTone} />
           <CodeBlock label="Prompt" code={run.fullPrompt} />
         </div>
       {/snippet}
@@ -307,7 +308,7 @@ Before finishing any UI change, verify all 8 checks:
 3. **Typography:** Sentence-case headings in `Google Sans Flex`, `.type-num` on every figure, `JetBrains Mono` only on code/IDs/slugs.
 4. **Segmented rhythm:** Stacked items use `SegmentedList` / `DataGrid` (`3px` gap, `20px` outer / `4px` inner corners).
 5. **Mobile & Desktop:** Check `320px`, `390px`, and `1280px` — zero horizontal scroll, `BottomNav` replaces `SiteHeader` tabs below `md`, single markup block per list, dialogs/sheets respect `100dvh` and safe areas.
-6. **Focus color discipline:** Exceptions (`warning`/`error`) stand out via `StatusText` icons; routine list rows avoid green/category pills; `#CD2030` appears only on the 2064 logo lockup; botanical landscapes and charts keep their expressive palette.
+6. **Focus color discipline:** Exceptions (`warning`/`error`) stand out via `StatusText` icons; metrics, lists and navigation avoid routine pills; `#CD2030` appears only on the 2064 logo lockup; botanical landscapes and charts keep their expressive palette.
 7. **Accessibility:** Visible keyboard focus rings, icon-only buttons carry `title` + `aria-label`, dialogs use `M3Modal` / `M3Drawer` (built-in focus trap + Escape).
 8. **Typecheck & tests:** Run `npm run check` and `npm test`.
 

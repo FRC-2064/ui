@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { LandscapeMark, LandscapeScene, StatusPill, type HeroTone } from '$lib/index';
+  import { LandscapeMark, LandscapeScene, type HeroTone } from '$lib/index';
   import { ArrowUpRight, Code2, Globe, Play } from 'lucide-svelte';
   import type { TeamApp } from './apps';
 
@@ -13,6 +13,7 @@
   };
 
   const bg = $derived(toneBackground[app.tone]);
+  const DestinationIcon = $derived(app.linkKind === 'live' ? Globe : app.linkKind === 'demo' ? Play : Code2);
 
   const primaryAriaLabel = $derived(
     app.linkKind === 'live'
@@ -110,29 +111,18 @@
     </div>
 
     <div class="copy flex flex-wrap items-center gap-2">
-      {#if app.linkKind === 'live'}
-        <StatusPill tone="primary" size="sm" icon={Globe}>
-          <span class="type-mono">{app.destinationLabel}</span>
-          <ArrowUpRight size={13} class="card-arrow shrink-0" aria-hidden="true" />
-        </StatusPill>
-      {:else if app.linkKind === 'demo'}
-        <StatusPill tone="teal" size="sm" icon={Play}>
-          <span class="type-mono">{app.destinationLabel}</span>
-          <ArrowUpRight size={13} class="card-arrow shrink-0" aria-hidden="true" />
-        </StatusPill>
-      {:else}
-        <StatusPill tone="neutral-canvas" size="sm" icon={Code2}>
-          <span class="type-mono">{app.destinationLabel}</span>
-          <ArrowUpRight size={13} class="card-arrow shrink-0" aria-hidden="true" />
-        </StatusPill>
-      {/if}
+      <span class="inline-flex min-w-0 items-center gap-1.5 type-body-sm">
+        <DestinationIcon size={14} class="shrink-0" aria-hidden="true" />
+        <span>{app.destinationLabel}</span>
+        <ArrowUpRight size={13} class="card-arrow shrink-0" aria-hidden="true" />
+      </span>
 
       {#if app.repoUrl && app.linkKind !== 'github'}
         <a
           href={app.repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="repo-link chip chip-on-canvas chip-sm"
+          class="repo-link btn btn-text btn-sm"
           aria-label={`View ${app.name} source on GitHub`}
           title={`View ${app.name} on GitHub`}
         >

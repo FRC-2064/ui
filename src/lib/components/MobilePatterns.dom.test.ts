@@ -365,6 +365,7 @@ describe('BottomNav, DataGrid, FilterBar & SegmentedToggle mobile props', () => 
     expect(links[0].getAttribute('aria-label')).toBe('Dashboard');
     expect(links[0].getAttribute('aria-current')).toBe('page');
     expect(links[1].textContent).toContain('Expenses');
+    expect(links[1].getAttribute('aria-label')).toBe('Expenses (2)');
   });
 
   it('omits mobile sort dropdown in DataGrid when hideMobileSort is true', () => {
@@ -422,7 +423,7 @@ describe('BottomNav, DataGrid, FilterBar & SegmentedToggle mobile props', () => 
     const { target } = render(SegmentedToggle, {
       options: [
         { value: 'a', label: 'Match' },
-        { value: 'b', label: 'Pits' },
+        { value: 'b', label: 'Pits', badge: 3 },
         { value: 'c', label: 'Ranks' }
       ],
       value: 'a',
@@ -432,5 +433,7 @@ describe('BottomNav, DataGrid, FilterBar & SegmentedToggle mobile props', () => 
 
     const container = target.querySelector('.segmented')!;
     expect(container.classList.contains('segmented-tabs')).toBe(true);
+    expect(container.querySelector('.segmented-badge')?.textContent?.trim()).toBe('3');
+    expect(container.querySelector('.segmented-badge-alert')).toBeNull();
   });
 });

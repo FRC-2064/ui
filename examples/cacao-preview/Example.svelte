@@ -11,7 +11,6 @@
     PageHeader,
     ProgressTile,
     Sparkline,
-    StatusPill,
     StatusText,
     WavyDivider,
     toasts,
@@ -439,9 +438,7 @@
       {#snippet detail(item, { close })}
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <StatusPill tone={statusMeta[item.status].tone} size="sm">
-              {statusMeta[item.status].label}
-            </StatusPill>
+            <StatusText label={statusMeta[item.status].label} tone={statusMeta[item.status].tone} />
             <span class="type-body-sm type-num" style="color: var(--color-on-surface-variant)">
               {item.dateLabel} · Requested by {item.requestedBy}
             </span>

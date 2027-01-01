@@ -62,19 +62,6 @@
     }
     return undefined;
   }
-
-  function countStyle(active: boolean, tone?: 'default' | 'warning'): string {
-    if (tone === 'warning') {
-      if (active) {
-        return 'background: color-mix(in srgb, var(--color-on-warning-container) 14%, transparent); color: inherit;';
-      }
-      return 'background: var(--color-warning-container); color: var(--color-on-warning-container);';
-    }
-    if (active) {
-      return 'background: color-mix(in srgb, var(--color-on-primary-container) 14%, transparent); color: inherit;';
-    }
-    return 'background: var(--color-surface-container-high); color: var(--color-on-surface-variant);';
-  }
 </script>
 
 <div class={`flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 ${className}`.trim()}>
@@ -117,12 +104,7 @@
           {/if}
           <span>{option.label}</span>
           {#if option.count !== undefined}
-            <span
-              class="type-num inline-flex min-w-[18px] items-center justify-center rounded-full px-1.5 text-[11px] leading-[18px] font-semibold"
-              style={countStyle(active, option.tone)}
-            >
-              {option.count}
-            </span>
+            <span class="type-label-sm type-num">{option.count}</span>
           {/if}
         </button>
       {/each}

@@ -11,7 +11,7 @@
     pathname: string;
     /** Brand lockup slot (e.g. 2064 crest + app name). */
     brand?: Snippet;
-    /** Right-hand controls: status pill, theme toggle, avatar, sign-out. */
+    /** Right-hand controls such as theme, avatar and sign-out. */
     actions?: Snippet;
   }
 
@@ -65,7 +65,7 @@
             {/if}
             <span>{item.label}</span>
             {#if item.badge}
-              <span class={`segmented-badge ${active ? '' : 'segmented-badge-alert'}`}>
+              <span class="segmented-badge type-num">
                 {item.badge}
               </span>
             {/if}
