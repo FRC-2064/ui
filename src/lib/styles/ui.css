@@ -577,21 +577,19 @@ body {
     font-family: var(--font-mono);
   }
 
-  /* Brand Crest Lockup ONLY — never use on page titles or UI labels. */
-  .brand-mark {
-    display: inline-grid;
-    place-items: center;
-    padding: 0 8px;
-    height: 28px;
-    border-radius: var(--shape-s);
-    background: var(--color-brand-red);
-    color: #FFFFFF;
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    user-select: none;
+  /* Existing SiteHeader snippets use a text span. Keep its accessible name
+     and leave variable team numbers outside the site header alone. */
+  @media screen and (forced-colors: none) {
+    .site-header span.brand-mark {
+      display: inline-block;
+      flex: none;
+      height: 28px;
+      aspect-ratio: 576 / 213;
+      background: url("@frc2064/ui/assets/wordmark.png") center / contain no-repeat;
+      overflow: clip;
+      white-space: nowrap;
+      text-indent: 100%;
+    }
   }
 
   /* ── State Layer ──────────────────────────────────────────────────────── */
@@ -1525,6 +1523,10 @@ body {
   }
   .site-header.is-scrolled {
     background: var(--color-surface-container-low);
+  }
+  /* Leave room for the full wordmark beside the desktop tabs. */
+  .site-header:has(.brand-mark) nav .segmented-item {
+    padding-inline: 10px;
   }
 
   .bottom-nav {

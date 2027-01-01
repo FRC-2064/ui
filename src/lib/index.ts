@@ -33,6 +33,7 @@ export {
 } from './viz';
 
 // Shell & navigation
+export { default as TeamWordmark } from './components/TeamWordmark.svelte';
 export { default as SiteHeader } from './components/SiteHeader.svelte';
 export { default as BottomNav } from './components/BottomNav.svelte';
 export { default as PageHeader } from './components/PageHeader.svelte';

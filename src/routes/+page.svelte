@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { Banner, createTheme, LandscapeBand, ThemePicker, WavyDivider } from '$lib/index';
+  import { Banner, createTheme, LandscapeBand, TeamWordmark, ThemePicker, WavyDivider } from '$lib/index';
   import heliconiaIcon from '$lib/landscapes/heliconia.svg';
   import index from '../../examples/index.json';
 
@@ -39,7 +39,7 @@
         description="Team 2064's Svelte 5 component library (@frc2064/ui). Every component and composite reference page in examples/, rendered directly from source in Google Sans Flex."
       >
         <div class="flex flex-wrap items-center gap-2.5">
-          <span class="brand-mark">2064</span>
+          <TeamWordmark />
           <span class="chip chip-on-canvas chip-sm type-num">v1.4 · Google Health M3 Expressive</span>
         </div>
       </LandscapeBand>
@@ -73,7 +73,7 @@
           </div>
           {#if example.name === 'landscapes'}
             <Banner tone="info" title="Jungle flora naming convention">
-              Always name Team 2064 software projects after tropical plants or jungle flora (such as Heliconia, Canopy, Cacao, Bromeliad, Kapok, Monstera, Liana, and Banyan) and pair each project with its namesake botanical banner and circular mark.
+              Name Team 2064 projects after tropical plants or jungle flora. Use the artwork on project cards and sign-in pages. Keep the circular mark in the header so dashboards can start with data and actions.
             </Banner>
           {/if}
           <!-- data-shot is what scripts/capture-examples.mjs photographs. -->

@@ -106,26 +106,33 @@ If you pick dark mode on a computer that's set to light mode, you can end up wit
 
 In Astro you can import `prepaint` from `@frc2064/ui` and use `<script is:inline set:html={prepaint('cacao_theme_v1')}></script>` in the head. Choosing System clears the saved preference and lets the stylesheet follow the device setting.
 
-### Project naming and the picture at the top of each dashboard
+### Project artwork and dashboard headings
 
-Team 2064 software projects are always named after tropical plants or jungle flora (with Heliconia for this UI library). Use the same plant for the home link and the page heading. The gallery shows `heliconia`, `canopy` (the default), `cacao`, `bromeliad`, `liana`, `banyan`, `kapok` and `monstera`.
+Name each Team 2064 project after a tropical plant or jungle flora. Use its circular `LandscapeMark` in the site header. Save the matching `LandscapeBand` for a project introduction or sign-in screen. The [gallery](DESIGN.md#8-project-naming-and-botanical-artwork) shows the available plants.
+
+The example below works with v1.5.0. If you install the unreleased build from this checkout, you can use `TeamWordmark` in place of the image and its asset import.
+
+On a working dashboard, use `PageHeader` for the first useful heading, a stat and any actions. If the first section already tells people where they are, use that heading as the page title.
 
 ```svelte
 <script lang="ts">
-  import { LandscapeBand, LandscapeMark } from '@frc2064/ui';
+  import { LandscapeMark, PageHeader } from '@frc2064/ui';
+  import wordmark from '@frc2064/ui/assets/wordmark.png';
 </script>
 
+<!-- In the SiteHeader brand snippet -->
 <a href="/" class="flex items-center gap-2">
   <LandscapeMark variant="cacao" />
+  <img src={wordmark} alt="2064 Panther Project" class="h-7 w-auto" />
   <span class="type-title">Cacao</span>
 </a>
 
-<LandscapeBand variant="cacao" title="Dashboard" description="Season finances">
-  <a href="/money" class="btn btn-tonal">View expenses</a>
-</LandscapeBand>
+<PageHeader title="Account balances" stat="Current balances across all seasons" compactMobile>
+  {#snippet actions()}
+    <a href="/money" class="btn btn-tonal">View expenses</a>
+  {/snippet}
+</PageHeader>
 ```
-
-`LandscapeBand` already has an `h1`. If all you need is the background, use `LandscapeScene`. The [gallery](DESIGN.md#8-botanical-dashboard-artwork) shows how to fit one in a smaller card and where to get the app icons.
 
 ## Working on the library
 
